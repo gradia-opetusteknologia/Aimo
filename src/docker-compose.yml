@@ -1,0 +1,74 @@
+services:
+  # PostgreSQL database
+  postgres:
+    image: postgres:17
+    container_name: ostu-postgres
+    environment:
+      POSTGRES_DB: ostubot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: localpw123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ostu-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ostubot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Processing App
+  processing-app:
+    build:
+      context: .
+      dockerfile: ProcessingApp/Dockerfile
+    container_name: ostu-processing-app
+    env_file:
+      - ProcessingApp/.env.docker
+    ports:
+      - "8082:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ostu-network
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:8080/health',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # UI App
+  ui-app:
+    build:
+      context: .
+      dockerfile: UIApp/Dockerfile
+    container_name: ostu-ui-app
+    env_file:
+      - UIApp/.env.docker
+    ports:
+      - "8081:8080"
+    depends_on:
+      processing-app:
+        condition: service_healthy
+    networks:
+      - ostu-network
+    extra_hosts:
+      - "host.containers.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:8080/health',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+volumes:
+  postgres_data:
+
+networks:
+  ostu-network:
+    driver: bridge

@@ -1,0 +1,7 @@
+# Normalize all text files to LF in the repo and on checkout.
+# Git autodetects binary files via `text=auto` and leaves them alone.
+* text=auto eol=lf
+
+# Windows-only shell scripts must keep CRLF (add exceptions here if/when needed)
+*.bat text eol=crlf
+*.cmd text eol=crlf

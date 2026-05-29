@@ -1,0 +1,16 @@
+{
+  "name": "@ostu/shared",
+  "private": true,
+  "workspaces": [
+    "models",
+    "utils"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "glob": "^13.0.6",
+    "typescript": "5.9.3"
+  }
+}

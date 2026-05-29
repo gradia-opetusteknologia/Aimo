@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Eperusteet cache JSON files
+ProcessingApp/app/eperusteet/*.json
+
+# Python bytecode cache (from apply_license_header.py and similar tools)
+__pycache__/
+*.pyc
+
+# Biome cache
+**/.biomejs-cache/
+

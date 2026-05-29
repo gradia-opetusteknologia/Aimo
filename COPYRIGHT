@@ -1,0 +1,42 @@
+Aimo
+Copyright (C) 2025-2026 Atostek Oy <https://www.atostek.com/>
+
+This file lists the copyright holders of the Aimo project as a whole.
+It complements, and does NOT replace, the per-file copyright and license
+notices embedded in the individual source files of this repository.
+
+License
+-------
+
+Aimo is free software: you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+Aimo is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public
+License for more details.
+
+You should have received a copy of the GNU Lesser General Public
+License along with Aimo. If not, see <https://www.gnu.org/licenses/>.
+
+The full texts of the licenses are distributed with this project:
+
+  * LGPL-3.0-or-later : see LICENSE
+  * GPL-3.0-or-later  : see LICENSE.GPL  (referenced by the LGPL)
+
+SPDX-License-Identifier: LGPL-3.0-or-later
+
+Copyright holders
+-----------------
+
+  Copyright (C) 2025-2026 Atostek Oy <https://www.atostek.com/>
+
+Third-party components
+----------------------
+
+Aimo depends on third-party software (npm packages, fonts, etc.) which
+remain under their respective licenses and copyrights. Those are not
+re-licensed by this COPYRIGHT file; see each dependency's own license
+metadata (e.g. node_modules/<package>/LICENSE) for details.

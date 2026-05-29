@@ -1,0 +1,278 @@
+{
+  "id": "0d2ecbe1-71ec-4109-877b-5837d49f0006",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.haastattelu_analytiikka": {
+      "name": "haastattelu_analytiikka",
+      "schema": "",
+      "columns": {
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "aloitusaika": {
+          "name": "aloitusaika",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "viimeisin_aktiivisuus": {
+          "name": "viimeisin_aktiivisuus",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tyokokemus_vuodet": {
+          "name": "tyokokemus_vuodet",
+          "type": "numeric(5, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kieli": {
+          "name": "kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "peruskoulu_vuosi": {
+          "name": "peruskoulu_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ammatillinen_vuosi": {
+          "name": "ammatillinen_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ammatillinen_kesken": {
+          "name": "ammatillinen_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "lukio_vuosi": {
+          "name": "lukio_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lukio_kesken": {
+          "name": "lukio_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "korkeakoulu_vuosi": {
+          "name": "korkeakoulu_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "korkeakoulu_kesken": {
+          "name": "korkeakoulu_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ulkomaan_opinnot": {
+          "name": "ulkomaan_opinnot",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_tyokokemuksella": {
+          "name": "tunnistettu_tyokokemuksella",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_koulutuksella": {
+          "name": "tunnistettu_koulutuksella",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_muulla": {
+          "name": "tunnistettu_muulla",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "muu_osaaminen": {
+          "name": "muu_osaaminen",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.haastattelut": {
+      "name": "haastattelut",
+      "schema": "",
+      "columns": {
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "suunnitelma": {
+          "name": "suunnitelma",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "historia": {
+          "name": "historia",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "raportti": {
+          "name": "raportti",
+          "type": "json",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "raportti_pdf": {
+          "name": "raportti_pdf",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "haastattelut_thread_id_haastattelu_analytiikka_thread_id_fk": {
+          "name": "haastattelut_thread_id_haastattelu_analytiikka_thread_id_fk",
+          "tableFrom": "haastattelut",
+          "tableTo": "haastattelu_analytiikka",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "thread_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tunnistustulokset": {
+      "name": "tunnistustulokset",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutkinnon_osa_id": {
+          "name": "tutkinnon_osa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tunnistus_taso": {
+          "name": "tunnistus_taso",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tunnistustulokset_thread_id_haastattelu_analytiikka_thread_id_fk": {
+          "name": "tunnistustulokset_thread_id_haastattelu_analytiikka_thread_id_fk",
+          "tableFrom": "tunnistustulokset",
+          "tableTo": "haastattelu_analytiikka",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "thread_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

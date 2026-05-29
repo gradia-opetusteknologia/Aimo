@@ -1,0 +1,8 @@
+/* Global typography is controlled by MUI theme */
+
+html,
+body {
+
+  /* Background and text colors are controlled by MUI theme/CssBaseline */
+  color-scheme: light;
+}
