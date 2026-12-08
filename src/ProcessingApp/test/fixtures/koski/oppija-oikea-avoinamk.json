@@ -1,0 +1,405 @@
+{
+  "jakolinkki": { "voimassaAsti": "2026-07-16" },
+  "henkilö": {
+    "oid": "",
+    "syntymäaika": "2000-01-01",
+    "etunimet": "Oikea",
+    "kutsumanimi": "Oikea",
+    "sukunimi": "Avoin-AMK",
+    "äidinkieli": {
+      "koodiarvo": "FI",
+      "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+      "lyhytNimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+      "koodistoUri": "kieli",
+      "koodistoVersio": 1
+    }
+  },
+  "opiskeluoikeudet": [
+    {
+      "lähdejärjestelmänId": {
+        "id": "2600548",
+        "lähdejärjestelmä": {
+          "koodiarvo": "virta",
+          "nimi": { "fi": "virta" },
+          "koodistoUri": "lahdejarjestelma",
+          "koodistoVersio": 1
+        }
+      },
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.57572539237",
+        "oppilaitosnumero": {
+          "koodiarvo": "02504",
+          "nimi": {
+            "fi": "Jyväskylän ammattikorkeakoulu",
+            "sv": "Jyväskylän ammattikorkeakoulu",
+            "en": "Jamk University of Applied Sciences"
+          },
+          "lyhytNimi": {
+            "fi": "Jyväskylän ammattikorkeakoulu",
+            "sv": "Jyväskylän ammattikorkeakoulu",
+            "en": "Jamk University of Applied Sciences"
+          },
+          "koodistoUri": "oppilaitosnumero",
+          "koodistoVersio": 1
+        },
+        "nimi": {
+          "fi": "Jyväskylän ammattikorkeakoulu",
+          "sv": "Jyväskylän ammattikorkeakoulu",
+          "en": "Jamk University of Applied Sciences"
+        },
+        "kotipaikka": {
+          "koodiarvo": "179",
+          "nimi": { "fi": "Jyväskylä", "sv": "Jyväskylä" },
+          "koodistoUri": "kunta",
+          "koodistoVersio": 2
+        }
+      },
+      "päättymispäivä": "2026-12-31",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2026-01-01",
+            "nimi": { "fi": "Avoin AMK", "en": "Open Studies" },
+            "tila": {
+              "koodiarvo": "1",
+              "nimi": { "fi": "aktiivinen", "sv": "aktiv", "en": "active" },
+              "koodistoUri": "virtaopiskeluoikeudentila",
+              "koodistoVersio": 1
+            }
+          }
+        ]
+      },
+      "lisätiedot": {
+        "virtaOpiskeluoikeudenTyyppi": {
+          "koodiarvo": "13",
+          "nimi": {
+            "fi": "Avoimen opinnot",
+            "sv": "Studier vid öppna universitetet",
+            "en": "Open university studies"
+          },
+          "koodistoUri": "virtaopiskeluoikeudentyyppi",
+          "koodistoVersio": 1
+        },
+        "koulutuskuntaJaksot": [
+          {
+            "alku": "2026-01-01",
+            "loppu": "2026-12-31",
+            "koulutuskunta": {
+              "koodiarvo": "179",
+              "nimi": { "fi": "Jyväskylä", "sv": "Jyväskylä" },
+              "koodistoUri": "kunta",
+              "koodistoVersio": 2
+            }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "13",
+              "nimi": {
+                "fi": "Avoimen opinnot",
+                "sv": "Studier vid öppna universitetet",
+                "en": "Open university studies"
+              },
+              "koodistoUri": "virtaopiskeluoikeudentyyppi",
+              "koodistoVersio": 1
+            },
+            "nimi": { "fi": "Avoin AMK", "en": "Open Studies" }
+          },
+          "toimipiste": {
+            "oid": "1.2.246.562.10.57572539237",
+            "oppilaitosnumero": {
+              "koodiarvo": "02504",
+              "nimi": {
+                "fi": "Jyväskylän ammattikorkeakoulu",
+                "sv": "Jyväskylän ammattikorkeakoulu",
+                "en": "Jamk University of Applied Sciences"
+              },
+              "lyhytNimi": {
+                "fi": "Jyväskylän ammattikorkeakoulu",
+                "sv": "Jyväskylän ammattikorkeakoulu",
+                "en": "Jamk University of Applied Sciences"
+              },
+              "koodistoUri": "oppilaitosnumero",
+              "koodistoVersio": 1
+            },
+            "nimi": {
+              "fi": "Jyväskylän ammattikorkeakoulu",
+              "sv": "Jyväskylän ammattikorkeakoulu",
+              "en": "Jamk University of Applied Sciences"
+            },
+            "kotipaikka": {
+              "koodiarvo": "179",
+              "nimi": { "fi": "Jyväskylä", "sv": "Jyväskylä" },
+              "koodistoUri": "kunta",
+              "koodistoVersio": 2
+            }
+          },
+          "osasuoritukset": [
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TTV2026KM ZZ00CB58-3103",
+                  "nimi": {
+                    "fi": "Tiedonhankinta ja raportointi",
+                    "en": "Information Seeking and Reporting"
+                  }
+                },
+                "nimi": {
+                  "fi": "Tiedonhankinta ja raportointi",
+                  "en": "Information Seeking and Reporting"
+                },
+                "laajuus": {
+                  "arvo": 1.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "opintopistettä", "sv": "studiepoäng", "en": "ECTS credits" },
+                    "lyhytNimi": { "fi": "op", "sv": "sp", "en": "ECTS cr" },
+                    "koodistoUri": "opintojenlaajuusyksikko",
+                    "koodistoVersio": 1
+                  }
+                }
+              },
+              "toimipiste": {
+                "oid": "1.2.246.562.10.57572539237",
+                "nimi": { "fi": "Jyväskylän ammattikorkeakoulu" }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "HYV",
+                    "nimi": { "fi": "hyväksytty", "sv": "godkänd", "en": "pass/accepted" },
+                    "lyhytNimi": { "fi": "HYV", "sv": "GODK", "en": "ACPT" },
+                    "koodistoUri": "virtaarvosana",
+                    "koodistoVersio": 1
+                  },
+                  "päivä": "2026-03-02",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": { "päivä": "2026-03-02" },
+              "suorituskieli": {
+                "koodiarvo": "FI",
+                "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+                "koodistoUri": "kieli",
+                "koodistoVersio": 1
+              },
+              "tyyppi": {
+                "koodiarvo": "korkeakoulunopintojakso",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TTV2026KM ZZ00CB60-3072",
+                  "nimi": { "fi": "ICT-valmiudet", "en": "ICT Skills" }
+                },
+                "nimi": { "fi": "ICT-valmiudet", "en": "ICT Skills" },
+                "laajuus": {
+                  "arvo": 3.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "opintopistettä", "sv": "studiepoäng", "en": "ECTS credits" },
+                    "lyhytNimi": { "fi": "op", "sv": "sp", "en": "ECTS cr" },
+                    "koodistoUri": "opintojenlaajuusyksikko",
+                    "koodistoVersio": 1
+                  }
+                }
+              },
+              "toimipiste": {
+                "oid": "1.2.246.562.10.57572539237",
+                "nimi": { "fi": "Jyväskylän ammattikorkeakoulu" }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "HYV",
+                    "nimi": { "fi": "hyväksytty", "sv": "godkänd", "en": "pass/accepted" },
+                    "lyhytNimi": { "fi": "HYV", "sv": "GODK", "en": "ACPT" },
+                    "koodistoUri": "virtaarvosana",
+                    "koodistoVersio": 1
+                  },
+                  "päivä": "2026-05-04",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": { "päivä": "2026-05-04" },
+              "suorituskieli": {
+                "koodiarvo": "FI",
+                "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+                "koodistoUri": "kieli",
+                "koodistoVersio": 1
+              },
+              "tyyppi": {
+                "koodiarvo": "korkeakoulunopintojakso",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TTV2026KM TT00CD79-3015",
+                  "nimi": { "fi": "Web-kehitys", "en": "Basics of Web Development" }
+                },
+                "nimi": { "fi": "Web-kehitys", "en": "Basics of Web Development" },
+                "laajuus": {
+                  "arvo": 4.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "opintopistettä", "sv": "studiepoäng", "en": "ECTS credits" },
+                    "lyhytNimi": { "fi": "op", "sv": "sp", "en": "ECTS cr" },
+                    "koodistoUri": "opintojenlaajuusyksikko",
+                    "koodistoVersio": 1
+                  }
+                }
+              },
+              "toimipiste": {
+                "oid": "1.2.246.562.10.57572539237",
+                "nimi": { "fi": "Jyväskylän ammattikorkeakoulu" }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "2", "sv": "2", "en": "2" },
+                    "lyhytNimi": { "fi": "2", "sv": "2", "en": "2" },
+                    "koodistoUri": "virtaarvosana",
+                    "koodistoVersio": 1
+                  },
+                  "päivä": "2026-05-11",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": { "päivä": "2026-05-11" },
+              "suorituskieli": {
+                "koodiarvo": "FI",
+                "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+                "koodistoUri": "kieli",
+                "koodistoVersio": 1
+              },
+              "tyyppi": {
+                "koodiarvo": "korkeakoulunopintojakso",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TTV2026KM TT00CD75-3014",
+                  "nimi": { "fi": "Windowsin käyttö ja hallinta", "en": "Windows Basics" }
+                },
+                "nimi": { "fi": "Windowsin käyttö ja hallinta", "en": "Windows Basics" },
+                "laajuus": {
+                  "arvo": 4.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "opintopistettä", "sv": "studiepoäng", "en": "ECTS credits" },
+                    "lyhytNimi": { "fi": "op", "sv": "sp", "en": "ECTS cr" },
+                    "koodistoUri": "opintojenlaajuusyksikko",
+                    "koodistoVersio": 1
+                  }
+                }
+              },
+              "toimipiste": {
+                "oid": "1.2.246.562.10.57572539237",
+                "nimi": { "fi": "Jyväskylän ammattikorkeakoulu" }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "5",
+                    "nimi": { "fi": "5", "sv": "5", "en": "5" },
+                    "lyhytNimi": { "fi": "5", "sv": "5", "en": "5" },
+                    "koodistoUri": "virtaarvosana",
+                    "koodistoVersio": 1
+                  },
+                  "päivä": "2026-04-13",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": { "päivä": "2026-04-13" },
+              "suorituskieli": {
+                "koodiarvo": "FI",
+                "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+                "koodistoUri": "kieli",
+                "koodistoVersio": 1
+              },
+              "tyyppi": {
+                "koodiarvo": "korkeakoulunopintojakso",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TTV2026KM TT00CD71-3016",
+                  "nimi": { "fi": "Linuxin käyttö ja hallinta", "en": "Linux Basics" }
+                },
+                "nimi": { "fi": "Linuxin käyttö ja hallinta", "en": "Linux Basics" },
+                "laajuus": {
+                  "arvo": 4.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "nimi": { "fi": "opintopistettä", "sv": "studiepoäng", "en": "ECTS credits" },
+                    "lyhytNimi": { "fi": "op", "sv": "sp", "en": "ECTS cr" },
+                    "koodistoUri": "opintojenlaajuusyksikko",
+                    "koodistoVersio": 1
+                  }
+                }
+              },
+              "toimipiste": {
+                "oid": "1.2.246.562.10.57572539237",
+                "nimi": { "fi": "Jyväskylän ammattikorkeakoulu" }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "3",
+                    "nimi": { "fi": "3", "sv": "3", "en": "3" },
+                    "lyhytNimi": { "fi": "3", "sv": "3", "en": "3" },
+                    "koodistoUri": "virtaarvosana",
+                    "koodistoVersio": 1
+                  },
+                  "päivä": "2026-04-24",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": { "päivä": "2026-04-24" },
+              "suorituskieli": {
+                "koodiarvo": "FI",
+                "nimi": { "fi": "suomi", "sv": "finska", "en": "Finnish" },
+                "koodistoUri": "kieli",
+                "koodistoVersio": 1
+              },
+              "tyyppi": {
+                "koodiarvo": "korkeakoulunopintojakso",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            }
+          ],
+          "tyyppi": {
+            "koodiarvo": "muukorkeakoulunsuoritus",
+            "koodistoUri": "suorituksentyyppi"
+          }
+        }
+      ],
+      "tyyppi": {
+        "koodiarvo": "korkeakoulutus",
+        "nimi": {
+          "fi": "Korkeakoulutus",
+          "sv": "Högskoleutbildning",
+          "en": "Higher education"
+        },
+        "lyhytNimi": { "fi": "Korkeakoulutus" },
+        "koodistoUri": "opiskeluoikeudentyyppi",
+        "koodistoVersio": 1
+      },
+      "virtaVirheet": [],
+      "synteettinen": false,
+      "alkamispäivä": "2026-01-01"
+    }
+  ]
+}

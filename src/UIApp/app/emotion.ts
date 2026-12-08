@@ -27,8 +27,8 @@ export function createEmotionCache(nonce?: string) {
   if (typeof document !== "undefined") {
     const cspMeta = document.querySelector('meta[name="csp-nonce"]') as HTMLMetaElement | null;
     if (!resolvedNonce && cspMeta?.content) resolvedNonce = cspMeta.content;
-    if (!resolvedNonce && (window as any)?.__cspNonce)
-      resolvedNonce = (window as any).__cspNonce as string;
+    const cspWindow = window as Window & { __cspNonce?: string };
+    if (!resolvedNonce && cspWindow?.__cspNonce) resolvedNonce = cspWindow.__cspNonce;
     const metaTag = document.querySelector(
       'meta[name="emotion-insertion-point"]',
     ) as HTMLElement | null;

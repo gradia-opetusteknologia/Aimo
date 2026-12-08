@@ -42,7 +42,7 @@ declare global {
 function getStatementHtml(lng: string): string | null {
   const statement = typeof window !== "undefined" ? window.__OSTU_ACCESSIBILITY_STATEMENT__ : null;
   if (!statement) return null;
-  return statement[lng] ?? statement["fi"] ?? null;
+  return statement[lng] ?? statement.fi ?? null;
 }
 export default function AccessibilityLink() {
   const { t, i18n } = useTranslation();
@@ -121,6 +121,7 @@ export default function AccessibilityLink() {
                 "& ul": { pl: 3 },
                 "& li": { typography: "body1", mb: 0.5 },
               }}
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: palvelimella tallennettaessa sanitoitu seloste-HTML
               dangerouslySetInnerHTML={{ __html: html }}
             />
           ) : (

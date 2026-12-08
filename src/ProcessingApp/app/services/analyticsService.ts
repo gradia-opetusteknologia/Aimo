@@ -19,9 +19,57 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { sql } from "drizzle-orm";
+import type { LocalizedString } from "@ostu/models";
+import { logger } from "@ostu/utils";
+import { eq, sql } from "drizzle-orm";
 import { database } from "../database/context";
-import { haastatteluAnalytiikka, tunnistustulokset } from "../database/schema";
+import {
+  haastatteluAnalytiikka,
+  tunnistustulokset,
+  tutkintokonfiguraatio,
+} from "../database/schema";
+import type { OsaTulos } from "./statisticsMappers";
+
+/**
+ * Lukee tutkinnon identiteetin "snapshotin" konfiguraatiosta haastattelun
+ * alkaessa. Tilastojen nimet eivät saa riippua tutkintokonfiguraation myöhemmästä
+ * elinkaaresta (poisto/päivitys uuteen perusteversioon), joten nimi, koulutuskoodi
+ * ja diaarinumero kirjataan haastatteluriville sellaisenaan.
+ */
+async function lueTutkintoSnapshot(tutkintoId: number): Promise<{
+  tutkintoNimi: LocalizedString | null;
+  koulutuskoodiArvo: string | null;
+  diaarinumero: string | null;
+}> {
+  const tyhja = { tutkintoNimi: null, koulutuskoodiArvo: null, diaarinumero: null };
+  try {
+    const db = database();
+    const rows = await db
+      .select({
+        tutkintoData: tutkintokonfiguraatio.tutkintoData,
+        koulutuskoodiArvo: tutkintokonfiguraatio.koulutuskoodiArvo,
+        diaarinumero: tutkintokonfiguraatio.diaarinumero,
+      })
+      .from(tutkintokonfiguraatio)
+      .where(eq(tutkintokonfiguraatio.id, String(tutkintoId)))
+      .limit(1);
+    const row = rows[0];
+    if (!row) return tyhja;
+    const data = row.tutkintoData as { nimi?: unknown } | null;
+    const tutkintoNimi =
+      data?.nimi && typeof data.nimi === "object" ? (data.nimi as LocalizedString) : null;
+    return {
+      tutkintoNimi,
+      koulutuskoodiArvo: row.koulutuskoodiArvo ?? null,
+      diaarinumero: row.diaarinumero ?? null,
+    };
+  } catch (e) {
+    logger.warn(
+      `Tutkinnon snapshotin luku epäonnistui (tutkinto ${tutkintoId}): ${(e as Error)?.message}`,
+    );
+    return tyhja;
+  }
+}
 
 export async function paivitaHaastatteluAktiivisuus(threadId: string) {
   const db = database();
@@ -35,15 +83,23 @@ export async function paivitaHaastatteluAktiivisuus(threadId: string) {
 export async function kirjaaHaastatteluAloitettu(payload: {
   threadId: string;
   tutkintoId: number;
+  profiiliId?: number | null;
+  osaamisalaKoodi?: string | null;
   kieli?: string;
 }) {
   const db = database();
+  const snapshot = await lueTutkintoSnapshot(payload.tutkintoId);
   await db
     .insert(haastatteluAnalytiikka)
     .values({
       threadId: payload.threadId,
       tutkintoId: payload.tutkintoId,
+      profiiliId: payload.profiiliId ?? null,
+      osaamisalaKoodi: payload.osaamisalaKoodi || null,
       kieli: payload.kieli ?? null,
+      tutkintoNimi: snapshot.tutkintoNimi,
+      koulutuskoodiArvo: snapshot.koulutuskoodiArvo,
+      diaarinumero: snapshot.diaarinumero,
     })
     .onConflictDoUpdate({
       target: haastatteluAnalytiikka.threadId,
@@ -62,22 +118,25 @@ export interface TutkintoTiedot {
   korkeakouluVuosi: number | null;
   korkeakouluKesken: boolean;
   ulkomaanOpinnot: boolean;
-  tunnistettuTyokokemuksella: boolean;
-  tunnistettuKoulutuksella: boolean;
-  tunnistettuMuulla: boolean;
   muuOsaaminen: boolean;
 }
 
+/**
+ * Kirjaa valmiin raportin tilastotiedot. Raportin uudelleenmuodostus samalle
+ * haastattelulle korvaa aiemmat tunnistusrivit, jotta osakohtaiset luvut eivät
+ * tuplaannu.
+ */
 export async function kirjaaTilasto(params: {
   threadId: string;
   tutkintoId: number;
+  profiiliId?: number | null;
   tyokokemusVuodet: number;
-  tulokset: Array<{ tutkinnonOsaId: number | null; tunnistusTaso: string }>;
+  tulokset: OsaTulos[];
   tutkintoTiedot?: TutkintoTiedot;
 }) {
-  const db = database();
   const t = params.tutkintoTiedot;
-  await db.execute(sql`
+  await database().transaction(async (db) => {
+    await db.execute(sql`
         UPDATE "haastattelu_analytiikka"
         SET "tyokokemus_vuodet" = ${params.tyokokemusVuodet},
             "peruskoulu_vuosi" = ${t?.peruskouluVuosi ?? null},
@@ -88,20 +147,23 @@ export async function kirjaaTilasto(params: {
             "korkeakoulu_vuosi" = ${t?.korkeakouluVuosi ?? null},
             "korkeakoulu_kesken" = ${t?.korkeakouluKesken ?? false},
             "ulkomaan_opinnot" = ${t?.ulkomaanOpinnot ?? false},
-            "tunnistettu_tyokokemuksella" = ${t?.tunnistettuTyokokemuksella ?? false},
-            "tunnistettu_koulutuksella" = ${t?.tunnistettuKoulutuksella ?? false},
-            "tunnistettu_muulla" = ${t?.tunnistettuMuulla ?? false},
             "muu_osaaminen" = ${t?.muuOsaaminen ?? false}
         WHERE "thread_id" = ${params.threadId}
     `);
-  if (params.tulokset.length > 0) {
-    await db.insert(tunnistustulokset).values(
-      params.tulokset.map((r) => ({
-        threadId: params.threadId,
-        tutkintoId: params.tutkintoId,
-        tutkinnonOsaId: r.tutkinnonOsaId,
-        tunnistusTaso: r.tunnistusTaso,
-      })),
-    );
-  }
+    await db.delete(tunnistustulokset).where(eq(tunnistustulokset.threadId, params.threadId));
+    if (params.tulokset.length > 0) {
+      await db.insert(tunnistustulokset).values(
+        params.tulokset.map((r) => ({
+          threadId: params.threadId,
+          tutkintoId: params.tutkintoId,
+          profiiliId: params.profiiliId ?? null,
+          tutkinnonOsaId: r.tutkinnonOsaId,
+          tunnistusTaso: r.tunnistusTaso,
+          tunnistettuTyokokemuksella: r.tunnistettuTyokokemuksella ?? null,
+          tunnistettuOpinnoilla: r.tunnistettuOpinnoilla ?? null,
+          tunnistettuHarrastuksilla: r.tunnistettuHarrastuksilla ?? null,
+        })),
+      );
+    }
+  });
 }

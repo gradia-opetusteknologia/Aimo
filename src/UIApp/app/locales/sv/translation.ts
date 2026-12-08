@@ -20,6 +20,21 @@
  */
 
 export default {
+  errors: {
+    forbidden: {
+      title: "Ingen behörighet",
+      body: "Ditt konto har inte behörighet att använda Aimo. Om du tror att detta är ett misstag, kontakta administratören. Du kan också logga ut och försöka med ett annat konto.",
+    },
+    notFound: {
+      title: "404",
+      body: "Den begärda sidan hittades inte.",
+    },
+    generic: {
+      title: "Något gick fel",
+      body: "Ett oväntat fel inträffade. Försök igen.",
+    },
+    backToHome: "Tillbaka till startsidan",
+  },
   preInformation: {
     basicInfoTitle: "Examen som avläggs",
   },
@@ -45,6 +60,27 @@ export default {
       text: "Du kan inte återvända till intervjun efter att rapporten har skapats. Om du vill redigera uppgifter måste du starta intervjun från början.",
       confirm: "Spara och skapa rapport",
     },
+    tallennaKysely: {
+      title: "Vill du lämna enkäten?",
+      text: "Dina svar sparas automatiskt, så du kan fortsätta en oavslutad enkät senare från Mina uppgifter.",
+      exit: "Lämna",
+    },
+    tallennusEpaonnistui: {
+      title: "Det gick inte att spara",
+      text: "Dina senaste ändringar kunde inte sparas. Du kan försöka igen eller lämna, varvid de senaste ändringarna går förlorade. Tidigare sparade svar finns kvar.",
+      exitWithoutSave: "Lämna utan att spara",
+      retry: "Försök igen",
+    },
+    korvaaLuonnos: {
+      title: "Ersätta tidigare utkast?",
+      text: "Du har redan en sparad oavslutad enkät. Om du startar en ny enkät raderas det tidigare utkastet permanent.",
+      confirm: "Starta ny och ersätt",
+    },
+    korvaaRaportti: {
+      title: "Ersätta tidigare rapport?",
+      text: "Du har redan en tidigare skapad rapport. Om du startar en ny enkät och slutför den ersätts den tidigare rapporten permanent.",
+      confirm: "Starta ny enkät",
+    },
   },
   button: {
     startInterview: "Starta intervju",
@@ -60,6 +96,7 @@ export default {
     step_navigation: "Sidnavigering",
     banner: "Sidhuvud",
     main_content: "Huvudinnehåll",
+    adminLink: "Öppna administrationsgränssnittet i en ny flik",
   },
   status: {
     in_progress: "pågår",
@@ -69,19 +106,155 @@ export default {
   tutkinto: {
     heading: "Val av examen",
     select: "Välj den examen som du håller på att avlägga",
+    search: "Sök examen",
+    searchPlaceholder: "Skriv examens eller examensbenämningens namn",
+    noMatches: "Inga examina motsvarar sökningen.",
+    noneConfigured: "Inga examina har definierats. Kontakta systemadministratören.",
+    voimaantulo: "I kraft från: {{date}}",
+    avaaEperusteet: "Öppna i ePerusteet",
+    avaaTotsu: "Öppna genomförandeplan",
+    reload: "Ladda om examina",
+    profiiliHeading: "Profil *",
+    profiiliPlaceholder: "Välj profil",
+    osaamisalaHeading: "Kompetensområde *",
+    osaamisalaPlaceholder: "Välj kompetensområde",
+    osaamisalaNotYet: "Inte valt ännu",
+    tutkintonimikeHeading: "Examensbenämning *",
+    tutkintonimikePlaceholder: "Välj examensbenämning",
+    tutkintonimikeNotYet: "Inte valt ännu",
     loading: "Laddar examina",
     loadError:
       "Det gick inte att ladda examina. Försök igen och om felet kvarstår, kontakta administratören.",
     errors: {
       required: "Välj en examen",
+      profiiliRequired: "Välj en profil",
+      osaamisalaRequired:
+        "Välj kompetensområde (även \u201cInte valt ännu\u201d är ett giltigt val)",
+      tutkintonimikeRequired: "Välj examensbenämning",
     },
+  },
+  aloitus: {
+    title: "Aimo - AI M\u00e4 osaan!",
+    welcome:
+      "V\u00e4lkommen att anv\u00e4nda Aimo-applikationen! Med hj\u00e4lp av Aimo kan du ta reda p\u00e5 vilken tidigare kompetens du har och hur kompetensen relaterar till den examen du nu inleder.",
+    upnIntro: "Du \u00e4r inloggad med anv\u00e4ndarnamnet:",
+    continue: "Forts\u00e4tt",
+    languageGroupLabel: "Val av spr\u00e5k",
+  },
+  omatTiedot: {
+    title: "Mina uppgifter",
+    startNew: "Starta en ny enkät",
+    loadError:
+      "Det gick inte att läsa in dina uppgifter. Tjänsten kan vara tillfälligt otillgänglig. Försök igen om en stund.",
+    cards: {
+      osaamisala: "Kompetensområde: {{name}}",
+      luonnos: {
+        heading: "Oavslutad enkät",
+        updatedAt: "Uppdaterad {{date}}",
+        expiresAt: "Tas bort {{date}}",
+        continue: "Fortsätt enkäten",
+      },
+      raportti: {
+        heading: "Tidigare rapport",
+        createdAt: "Skapad {{date}}",
+        expiresAt: "Tas bort {{date}}",
+        open: "Öppna rapport",
+      },
+    },
+  },
+  aloitaKysely: {
+    title: "Starta enkät",
+    languageHeading: "Välj språk för enkäten",
+    lockWarning:
+      "Obs! När du startar enkäten låses språket för hela enkäten. Rapporten blir så småningom tillgänglig på alla språk med hjälp av automatiska översättningar.",
+    start: "Starta",
+  },
+  esitaytto: {
+    ilmoitus:
+      "Bakgrundsuppgifterna har fyllts i på förhand utifrån din tidigare enkät. Kontrollera uppgifterna och ändra dem vid behov.",
+    ilmoitusPaivalla:
+      "Bakgrundsuppgifterna har fyllts i på förhand utifrån din tidigare enkät {{paiva}}. Kontrollera uppgifterna och ändra dem vid behov.",
+    sulje: "Stäng meddelandet",
+  },
+  opintopolku: {
+    heading: "Hämta uppgifter från Min studieinfo",
+    intro:
+      'Du kan hämta studieuppgifter direkt från <palvelu>Min studieinfo</palvelu>. Logga in i tjänsten och skapa en länk till dina egna uppgifter. Kopiera länken till fältet nedan och välj "Hämta uppgifter". Applikationen fyller automatiskt i de studieuppgifter som är tillgängliga via länken. Kontrollera uppgifterna och komplettera vid behov.',
+    aiemminHaettu:
+      "Dina studieuppgifter har hämtats från Min studieinfo {{paiva}}. Om uppgifterna har ändrats sedan dess, hämta dem på nytt.",
+    helpLink: "Anvisningar för att skapa delningslänk",
+    helpLinkUrl: "https://opintopolku.fi/oma-opintopolku/",
+    linkLabel: "Länk till Min studieinfo",
+    linkPlaceholder: "https://opintopolku.fi/koski/opinnot/...",
+    linkValidationError:
+      "Kontrollera länken. Den ska börja med https://opintopolku.fi/koski/opinnot/ och innehålla en giltig identifierare.",
+    fetch: "Hämta uppgifter",
+    clear: "Töm formuläret",
+    cancel: "Avbryt",
+    reportSource: "Källa: Min studieinfo",
+    koulutustyyppi: {
+      peruskoulu: "Grundskola",
+      ammatillinenKoulutus: "Yrkesutbildning",
+      lukio: "Gymnasium",
+      ammattikorkeakoulu: "Yrkeshögskola",
+      yliopisto: "Universitet",
+    },
+    riviTila: {
+      valmistunut: "Utexaminerad",
+      kesken: "Pågående",
+      keskeytynyt: "Avbruten",
+      osittain: "Delvis slutförd",
+    },
+    suorituksenOsuus: {
+      alle_puolet: "Mindre än hälften slutförd",
+      noin_puolet: "Ungefär hälften slutförd",
+      yli_puolet: "Mer än hälften slutförd",
+    },
+    status: {
+      loading: "Hämtar uppgifter från Min studieinfo…",
+      success: {
+        title: "Uppgifterna hämtades",
+        subTitle: "Hämtade studieprestationer:",
+        skipped: "Förbigångna prestationer: {{lista}}",
+      },
+      error: {
+        title: "Det gick inte att hämta uppgifterna",
+        vanhentunut:
+          "Länken har gått ut eller är ogiltig. Skapa en ny delningslänk i Min studieinfo och försök igen.",
+        validointi:
+          "Länken är ogiltig. Kontrollera att du klistrade in rätt delningslänk från Min studieinfo.",
+        verkko:
+          "Det gick inte att hämta uppgifterna på grund av ett anslutningsproblem. Försök igen om en stund.",
+        skeema:
+          "Uppgifterna från tjänsten kunde inte läsas. Försök igen eller fyll i uppgifterna manuellt.",
+        tuntematon:
+          "Det gick inte att hämta uppgifterna. Försök igen eller fyll i uppgifterna manuellt.",
+      },
+    },
+    clearConfirm: {
+      title: "Töm formuläret?",
+      text: "De hämtade studieuppgifterna raderas och du måste hämta dem på nytt vid behov.",
+      confirm: "Töm",
+    },
+  },
+  userMenu: {
+    openMenu: "Öppna användarmenyn",
+    languageHeading: "Språk",
+    logout: "Logga ut",
+  },
+  autosave: {
+    saved: "Sparat",
+    failed: "Det gick inte att spara",
+  },
+  snackbar: {
+    logoutComingSoon: "Utloggning är simulerad — funktionen är ännu inte i bruk.",
   },
   tietoja: {
     title: "Aimo - Identifiering av kompetens",
     p1: "Användningen av Aimo börjar med att du fyller i förhandsinformationsblanketten. Fyll noggrant i alla uppgifter om din tidigare utbildning och arbetserfarenhet.",
-    p2: "I nästa steg intervjuar Aimo dig och preciserar de uppgifter du har gett på förhandsinformationsblanketten. Du kan inte komplettera förhandsinformationsblanketten efter att du har inlett intervjun.",
+    p2: "I nästa steg intervjuar Aimo dig och preciserar de uppgifter du har gett på förhandsinformationsblanketten. Du kan inte komplettera förhandsinformationsblanketten efter att du har inlett intervjun, men den förhandsinformation du har gett sparas i Aimo-applikationen.",
     p3: "När intervjun avslutas skapar Aimo en kompetensrapport för dig. Du kan använda kompetensrapporten när du planerar din studieväg tillsammans med läraren. Kompetensrapporten hjälper dig också att förstå examenens struktur och att identifiera dina egna styrkor.",
-    p4: "När du är klar, kom ihåg att spara rapporten i dina egna filer och dela den med läraren enligt de anvisningar du har fått.",
+    p4: "När du är klar, kom ihåg att spara rapporten i dina egna filer och dela den med läraren enligt de anvisningar du har fått. Din senaste rapport sparas i Aimo-applikationen.",
     start: "Börja",
   },
   stage: {
@@ -91,6 +264,7 @@ export default {
   },
   stageStep: {
     Aloitus: "Start",
+    SuoritettavaTutkinto: "Examen som avläggs",
     Opinnot: "Studier",
     LuvatKortit: "Tillstånd och kort",
     Työkokemus: "Arbetserfarenhet",
@@ -100,6 +274,8 @@ export default {
     typing: "Aimo skriver",
     topicError: "Intervjuämnen kunde inte laddas.",
     suggestionError: "Misslyckades med att hämta förslag",
+    loadError:
+      "Det gick inte att starta intervjun. Försök igen och om felet kvarstår, kontakta administratören.",
     send: "Skicka",
     inputPlaceholder: "Skriv ett meddelande...",
     inputHelp: "Tryck Enter för att skicka. Shift+Enter för ny rad.",
@@ -122,6 +298,7 @@ export default {
   raportti: {
     loading: {
       title: "Vänta, rapporten skapas...",
+      titleStored: "Öppnar rapporten...",
       note: "Detta kan ta cirka 90 sekunder. Vänta lugnt, stäng inte sidan och ladda den inte om!",
     },
     errorTitle: "Något gick fel",
@@ -134,18 +311,32 @@ export default {
       title: "Klart!",
       opened: "Rapporten har öppnats i en ny flik.",
       reminder:
-        "Kom ihåg att spara rapporten genom att öppna den som PDF. Du kan inte återvända till denna vy om du stänger eller laddar om fönstret.",
+        "På den här sidan kan du granska din Aimo-rapport. Du kan öppna rapporten som PDF och spara den bland dina egna filer. Din senaste rapport sparas i Aimo-applikationen.",
       newReport:
         "Saknas det uppgifter i rapporten? Du kan skapa en ny rapport genom att gå tillbaka till förhandsinformationsblanketten. Då måste du göra om intervjun med Aimo från början.",
       openReport: "Öppna rapport",
     },
     preview: "Förhandsgranskning (JSON)",
     back: "Gå tillbaka och skapa en ny rapport",
+    pdf: {
+      avaaTiedostonaTitle: "Öppna som fil",
+      kieliLabel: "Språk",
+      kieliOptions: {
+        fi: "finska",
+        sv: "svenska",
+        en: "engelska",
+      },
+      alkuperaisenKielenHuomautus:
+        "De AI-skapade analyserna har översatts automatiskt till det valda språket från det ursprungliga intervjuspråket ({{alkuperainenKieli}}), så enskilda uttryck kan skilja sig något.",
+    },
   },
   raporttiPdf: {
     header: {
-      subtitle: "Studerandes kompetens i förhållande till examensdelar och målsättningar: rapport",
-      degree: "Examen som avläggs",
+      subtitle: "Studerandes kompetens i förhållande till examensdelar och målsättningar",
+      degree: "Examen",
+      osaamisala: "Kompetensområde",
+      osaamisalaEiValittu: "Inte valt ännu",
+      tutkintonimike: "Examensbenämning",
     },
     title: "Rapport",
     ostuRaporttiTitle: "Aimo-rapport",
@@ -154,6 +345,8 @@ export default {
       aiempi: "Tidigare kompetens",
       compared: "Kompetens i förhållande till examen",
     },
+    osaamisalaEiValittuHuomautus:
+      "Kompetensområdet är ännu inte valt, därför visas alla kompetensområdens obligatoriska examensdelar i rapporten. Den studerande avlägger till slut delarna för ett kompetensområde, så det totala antalet kompetenspoäng är större än examens omfattning.",
     legend: {
       osaamista: "kompetens",
       jonkinVerran: "viss kompetens",
@@ -164,6 +357,24 @@ export default {
       osaamista: "Examensdelar där kompetens finns:",
       jonkinVerran: "Examensdelar med viss kompetens:",
       eiTunnistettu: "Examensdelar där kompetens inte identifierats:",
+    },
+    analyysiKategoriat: {
+      tyokokemus: "Arbetserfarenhet",
+      opinnot: "Studier",
+      harrastukset: "Hobbyer",
+    },
+    yto: {
+      lahteet: "Identifieringen av de gemensamma examensdelarna grundar sig på: {{lahteet}}.",
+      lahdeTyyppi: {
+        lukio: "Gymnasiestudier",
+        ammatillinen_pt: "Yrkesinriktad grundexamen",
+      },
+      valmistui: "utexaminerad {{vuosi}}",
+      aloitettu: "påbörjad {{vuosi}}",
+      taydennysSelite:
+        "kunnandet motsvarar delområdet, men en del av målen för kunnandet ska kompletteras",
+      tunnistamattaHuomautus:
+        "Aimo identifierar kunnande som gäller gemensamma examensdelar endast utifrån gymnasiestudier eller tidigare studier för en yrkesinriktad grundexamen, om uppgifterna har hämtats via tjänsten Min studieinfo.",
     },
     priorStudies: {
       title: "Studier",
@@ -204,6 +415,8 @@ export default {
     no: "Nej",
     retry: "Försök igen",
     required: "obligatorisk",
+    opensInNewTab: "öppnas i en ny flik",
+    eiArkaluonteisiaTietoja: "Skriv inte hälsouppgifter eller andra känsliga uppgifter.",
     error: {
       generic: "Något gick fel. Försök igen.",
     },
@@ -477,15 +690,17 @@ export default {
   },
   yhteenveto: {
     title: "Bra! Du är nu redo för intervjun.",
-    lead: "I intervjun ställer Aimo ytterligare frågor. Kontrollera uppgifterna du har angett i förhandsinformationsblanketten. Intervjun planeras utifrån de uppgifter du har gett. Du kan inte återvända till förhandsinformationsblanketten efter att du har påbörjat intervjun.",
+    lead: "Kontrollera uppgifterna du har angett i förhandsinformationsblanketten. Du kan inte återvända till förhandsinformationsblanketten efter att du har påbörjat intervjun. Intervjun planeras utifrån de uppgifter du har gett. I intervjun ställer Aimo ytterligare frågor.",
     cardTitle: "Sammanfattning av förhandsinformation",
     basicInfo: "Examen som avläggs",
     degree: "Examen som avläggs",
+    osaamisala: "Kompetensområde",
+    tutkintonimike: "Examensbenämning",
     empty: {
       degree: "Ingen examen vald.",
-      opinnot: "Du har inte lagt till studier.",
-      tyokokemus: "Du har inte lagt till arbetserfarenhet.",
-      kortit: "Du har inte lagt till tillstånd eller kort.",
+      opinnot: "Den studerande har inte lagt till studier.",
+      tyokokemus: "Den studerande har inte lagt till arbetserfarenhet.",
+      kortit: "Den studerande har inte lagt till tillstånd eller kort.",
     },
     opinnot: "Studier",
     tyokokemus: "Arbetserfarenhet",

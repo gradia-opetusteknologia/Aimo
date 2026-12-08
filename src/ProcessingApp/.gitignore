@@ -1,11 +1,11 @@
-.env 
-
 .DS_Store
 /node_modules/
 *.tsbuildinfo
 
 # React Router
 /.react-router/
+# TanStack Start (paikallinen build-/välimuistihakemisto)
+/.tanstack/
 /build/
 test-output/
 test-results/

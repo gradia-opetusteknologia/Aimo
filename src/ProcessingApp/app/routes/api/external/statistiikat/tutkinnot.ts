@@ -20,9 +20,22 @@
  */
 
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
+import { vaadiApiAvainTunniste } from "../../../../services/apiAvainAuth";
 import { haeSaatavillaOlevatTutkinnot } from "../../../../services/statisticsQueryService";
 
-export async function loader() {
+export const Route = createFileRoute("/api/external/statistiikat/tutkinnot")({
+  server: { handlers: { GET: (ctx) => loader(ctx) } },
+});
+
+async function loader({ request }: { request: Request }) {
+  const valtuutus = await vaadiApiAvainTunniste(request);
+  if (!valtuutus.ok) return valtuutus.response;
+  // Audit: mikä API-avain haki tilastoja. Ei koskaan selväkielistä avainta.
+  logger.info(
+    `[stats-api-audit] type=read op=statistiikat/tutkinnot method=GET ` +
+      `actor=apikey#${valtuutus.avain.id}(${valtuutus.avain.etuliite})`,
+  );
   try {
     const result = await haeSaatavillaOlevatTutkinnot();
 

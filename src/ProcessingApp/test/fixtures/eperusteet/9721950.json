@@ -1,0 +1,2276 @@
+{
+  "__note": "Media-alan ja kuvallisen ilmaisun perustutkinto (OPH-1187-2025), aito ePerusteet-aineisto trimPerusteData-karsinnan jalkeen. Tutkinnon osien ammattitaitovaatimukset ja osoittamistavat on poistettu fixturen koon vuoksi; osaamisalat, tutkintonimikkeet ja rakennepuu ovat sellaisenaan. Reunatapaus: kaikilla viidella tutkintonimikkeella on osaamisalaArvo=null JA lista sisaltaa nimikkeen 10152 kolmesti (kerran per osaamisala johon se kuuluu). Kytkos on luettavissa vain rakennepuusta: rooli=osaamisala -> rooli=tutkintonimike (tutkintonimike.arvo). Kaytetaan vain puhtaiden funktioiden testaamiseen; EI mukana TUTKINTO_CONFIG_FIXTURE-listassa.",
+  "id": 9721950,
+  "nimi": {
+    "fi": "Media-alan ja kuvallisen ilmaisun perustutkinto",
+    "sv": "Grundexamen inom mediebranschen och visuell framställning",
+    "en": "Vocational Qualification in Media and Visual Expression"
+  },
+  "diaarinumero": "OPH-7823-2025",
+  "korvattavatDiaarinumerot": [
+    "OPH-3424-2023"
+  ],
+  "koulutukset": [
+    {
+      "koulutuskoodiArvo": "321604"
+    }
+  ],
+  "koulutustyyppi": "koulutustyyppi_1",
+  "voimassaoloAlkaa": 1785531600000,
+  "tila": "valmis",
+  "tutkintonimikkeet": [
+    {
+      "tutkintonimikeArvo": "10100",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Pelituotannon toteuttaja",
+        "sv": "Utövare av spelproduktion",
+        "en": "Implementer of Game Production"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10152",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Mediapalvelujen toteuttaja",
+        "sv": "Utövare av medietjänster",
+        "en": "Implementer of Media Services"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10152",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Mediapalvelujen toteuttaja",
+        "sv": "Utövare av medietjänster",
+        "en": "Implementer of Media Services"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10152",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Mediapalvelujen toteuttaja",
+        "sv": "Utövare av medietjänster",
+        "en": "Implementer of Media Services"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10214",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Kuvallisen ilmaisun toteuttaja",
+        "sv": "Utövare av visuell framställning",
+        "en": "implementer of Visual Expression"
+      }
+    }
+  ],
+  "osaamisalat": [
+    {
+      "arvo": "1738",
+      "nimi": {
+        "fi": "Kuvallisen ilmaisun osaamisala",
+        "sv": "Kompetensområdet för visuell framställning",
+        "en": "Competence area of Visual Expression"
+      }
+    },
+    {
+      "arvo": "1739",
+      "nimi": {
+        "fi": "Painoviestinnän osaamisala",
+        "sv": "Kompetensområdet för grafisk kommunikation",
+        "en": "Competence area of Graphic Communication"
+      }
+    },
+    {
+      "arvo": "1736",
+      "nimi": {
+        "fi": "Audiovisuaalisen viestinnän osaamisala",
+        "sv": "Kompetensområdet för audiovisuell kommunikation",
+        "en": "Competence area of Audiovisual Communication"
+      }
+    },
+    {
+      "arvo": "1737",
+      "nimi": {
+        "fi": "Julkaisutuotannon osaamisala",
+        "sv": "Kompetensområdet för publikationsproduktion",
+        "en": "Competence area of Publication Production"
+      }
+    },
+    {
+      "arvo": "1009",
+      "nimi": {
+        "fi": "Pelituotannon osaamisala",
+        "sv": "Kompetensområdet för spelproduktion"
+      }
+    }
+  ],
+  "tutkinnonOsat": [
+    {
+      "id": 8494812,
+      "koodiArvo": "107181",
+      "nimi": {
+        "fi": "Media-alalla toimiminen",
+        "sv": "Verksamhet inom mediebranschen",
+        "en": "Operating in the media sector"
+      }
+    },
+    {
+      "id": 8494810,
+      "koodiArvo": "107182",
+      "nimi": {
+        "fi": "Audiovisuaalisessa tuotannossa toimiminen",
+        "sv": "Arbete inom audiovisuell produktion",
+        "en": "Working in audiovisual production"
+      }
+    },
+    {
+      "id": 8494811,
+      "koodiArvo": "107183",
+      "nimi": {
+        "fi": "Mediamateriaalien tekeminen",
+        "sv": "Skapande av mediematerial",
+        "en": "Producing media material"
+      }
+    },
+    {
+      "id": 8500505,
+      "koodiArvo": "107184",
+      "nimi": {
+        "fi": "Julkaisutuotannossa toimiminen",
+        "sv": "Arbete inom publikationsproduktion",
+        "en": "Working in publication production"
+      }
+    },
+    {
+      "id": 8502238,
+      "koodiArvo": "107185",
+      "nimi": {
+        "fi": "Painotuotannossa toimiminen",
+        "sv": "Arbete inom tryckproduktion",
+        "en": "Working in print production"
+      }
+    },
+    {
+      "id": 8502567,
+      "koodiArvo": "107186",
+      "nimi": {
+        "fi": "Graafisen suunnittelun toteuttaminen",
+        "sv": "Arbete inom grafisk planering",
+        "en": "Graphic design"
+      }
+    },
+    {
+      "id": 8502568,
+      "koodiArvo": "107187",
+      "nimi": {
+        "fi": "Kuvataiteen materiaalien ja menetelmien käyttö",
+        "sv": "Användning av material och metoder inom bildkonsten",
+        "en": "Using visual arts materials and methods"
+      }
+    },
+    {
+      "id": 8502561,
+      "koodiArvo": "107188",
+      "nimi": {
+        "fi": "Valokuvatuotannon toteuttaminen",
+        "sv": "Arbete inom fotoproduktion",
+        "en": "Photographic production"
+      }
+    },
+    {
+      "id": 8502396,
+      "koodiArvo": "107189",
+      "nimi": {
+        "fi": "Rakennetun valokuvan toteuttaminen",
+        "sv": "Skapande av konstruerade fotografier",
+        "en": "Constructed photography"
+      }
+    },
+    {
+      "id": 8502393,
+      "koodiArvo": "107190",
+      "nimi": {
+        "fi": "Pelituotannossa toimiminen",
+        "sv": "Arbete inom spelproduktion",
+        "en": "Working in game development"
+      }
+    },
+    {
+      "id": 8502889,
+      "koodiArvo": "107191",
+      "nimi": {
+        "fi": "2D-grafiikan toteuttaminen",
+        "sv": "Arbete med 2D-grafik",
+        "en": "2D graphics"
+      }
+    },
+    {
+      "id": 8494813,
+      "koodiArvo": "107192",
+      "nimi": {
+        "fi": "Animaatiotuotannossa toimiminen",
+        "sv": "Arbete inom animationsproduktion",
+        "en": "Working in animation production"
+      }
+    },
+    {
+      "id": 8500502,
+      "koodiArvo": "107193",
+      "nimi": {
+        "fi": "Animoinnin ja liikegrafiikan toteuttaminen",
+        "sv": "Skapande av animation och rörelsegrafik",
+        "en": "Animation and motion graphics"
+      }
+    },
+    {
+      "id": 8500503,
+      "koodiArvo": "107194",
+      "nimi": {
+        "fi": "Dokumentaarisen tuotannon toteuttaminen",
+        "sv": "Arbete inom dokumentär produktion",
+        "en": "Documentary production"
+      }
+    },
+    {
+      "id": 8503040,
+      "koodiArvo": "107195",
+      "nimi": {
+        "fi": "Elokuva- ja draamatuotannossa toimiminen",
+        "sv": "Arbete inom film- och dramaproduktion",
+        "en": "Working in film and drama production"
+      }
+    },
+    {
+      "id": 8502569,
+      "koodiArvo": "107196",
+      "nimi": {
+        "fi": "Graafisen muotoilun tuotesuunnittelu",
+        "sv": "Produktplanering inom grafisk design",
+        "en": "Graphic design product design"
+      }
+    },
+    {
+      "id": 8502720,
+      "koodiArvo": "107197",
+      "nimi": {
+        "fi": "Graafisen muotoilun tuotteistaminen",
+        "sv": "Produktifiering av grafisk design",
+        "en": "Productisation of graphic design"
+      }
+    },
+    {
+      "id": 8502725,
+      "koodiArvo": "107198",
+      "nimi": {
+        "fi": "Havainnointi ja kuvallisen ilmaisun toteuttaminen",
+        "sv": "Visuell framställning och iakttagelse",
+        "en": "Observation and visual expression"
+      }
+    },
+    {
+      "id": 8502721,
+      "koodiArvo": "107199",
+      "nimi": {
+        "fi": "Havainnosta piirtäminen",
+        "sv": "Teckning utgående från iakttagelser",
+        "en": "Drawing from observation"
+      }
+    },
+    {
+      "id": 8500504,
+      "koodiArvo": "107200",
+      "nimi": {
+        "fi": "Julkaisugrafiikan toteuttaminen",
+        "sv": "Arbete med publikationsgrafik",
+        "en": "Publication graphics"
+      }
+    },
+    {
+      "id": 8502722,
+      "koodiArvo": "107201",
+      "nimi": {
+        "fi": "Konseptitaiteen toteuttaminen",
+        "sv": "Skapande av konceptkonst",
+        "en": "Concept art"
+      }
+    },
+    {
+      "id": 8502724,
+      "koodiArvo": "107202",
+      "nimi": {
+        "fi": "Kuvajournalistinen työskentely",
+        "sv": "Bildjournalistiskt arbete",
+        "en": "Photojournalistic work"
+      }
+    },
+    {
+      "id": 8502723,
+      "koodiArvo": "107203",
+      "nimi": {
+        "fi": "Kuvan rakentaminen",
+        "sv": "Konstruering av bilder",
+        "en": "Constructing an image"
+      }
+    },
+    {
+      "id": 8502726,
+      "koodiArvo": "107204",
+      "nimi": {
+        "fi": "Kuvankäsittely",
+        "sv": "Bildhantering",
+        "en": "Image processing"
+      }
+    },
+    {
+      "id": 9148753,
+      "koodiArvo": "107323",
+      "nimi": {
+        "fi": "Kuvanveistäminen",
+        "sv": "Skulptur",
+        "en": "Sculpting"
+      }
+    },
+    {
+      "id": 8502729,
+      "koodiArvo": "107206",
+      "nimi": {
+        "fi": "Maalaustaiteen toteuttaminen",
+        "sv": "Skapande av målerikonst",
+        "en": "Painting"
+      }
+    },
+    {
+      "id": 8500506,
+      "koodiArvo": "107207",
+      "nimi": {
+        "fi": "Mainos- ja ajoneuvoteippauksen toteuttaminen",
+        "sv": "Reklam och fordonsdekorering med dekaler",
+        "en": "Advertising and vehicle decals"
+      }
+    },
+    {
+      "id": 8502880,
+      "koodiArvo": "107208",
+      "nimi": {
+        "fi": "Markkinointikampanjan visuaalinen suunnittelu ja toteuttaminen",
+        "sv": "Visuell planering och genomförande av en  marknadsföringskampanj",
+        "en": "Visual design and implementation of marketing campaigns"
+      }
+    },
+    {
+      "id": 8502230,
+      "koodiArvo": "107209",
+      "nimi": {
+        "fi": "Media-alalla työskentely",
+        "sv": "Arbete inom mediebranschen",
+        "en": "Working in the media sector"
+      }
+    },
+    {
+      "id": 8500507,
+      "koodiArvo": "107210",
+      "nimi": {
+        "fi": "Media-alan 3D-mallintaminen",
+        "sv": "3D-modellering inom mediebranschen",
+        "en": "3D modelling in the media sector"
+      }
+    },
+    {
+      "id": 8500509,
+      "koodiArvo": "107211",
+      "nimi": {
+        "fi": "Media-alan 3D-tulostaminen",
+        "sv": "3D-­utskrift inom mediebranschen",
+        "en": "3D printing in the media sector"
+      }
+    },
+    {
+      "id": 8502881,
+      "koodiArvo": "107212",
+      "nimi": {
+        "fi": "Media-alan tai kuvallisen ilmaisun ammatinharjoittajana toimiminen",
+        "sv": "Att verka som yrkesutövare inom mediebranschen eller visuell framställning",
+        "en": "Self-employment in the media sector or visual expression"
+      }
+    },
+    {
+      "id": 8502233,
+      "koodiArvo": "107213",
+      "nimi": {
+        "fi": "Media-alan äänituotannossa toimiminen",
+        "sv": "Arbete inom ljudproduktion i mediebranschen",
+        "en": "Working in sound production in the media sector"
+      }
+    },
+    {
+      "id": 8502231,
+      "koodiArvo": "107214",
+      "nimi": {
+        "fi": "Media-alan äänityössä toimiminen",
+        "sv": "Ljudarbete inom mediebranschen",
+        "en": "Sound work in the media sector"
+      }
+    },
+    {
+      "id": 8502232,
+      "koodiArvo": "107215",
+      "nimi": {
+        "fi": "Mediamateriaalien tuottaminen markkinointiin",
+        "sv": "Produktion av mediematerial för marknadsföring",
+        "en": "Producing media materials for marketing"
+      }
+    },
+    {
+      "id": 8502882,
+      "koodiArvo": "107216",
+      "nimi": {
+        "fi": "Mediataiteen toteuttaminen",
+        "sv": "Skapande av mediekonst",
+        "en": "Media art"
+      }
+    },
+    {
+      "id": 8502234,
+      "koodiArvo": "107217",
+      "nimi": {
+        "fi": "Monikameratuotannossa toimiminen",
+        "sv": "Arbete inom flerkameraproduktion",
+        "en": "Working in a multi-camera production"
+      }
+    },
+    {
+      "id": 8502235,
+      "koodiArvo": "107218",
+      "nimi": {
+        "fi": "Painaminen ja tulostaminen",
+        "sv": "Tryckning och utskrift",
+        "en": "Printing"
+      }
+    },
+    {
+      "id": 8502236,
+      "koodiArvo": "107219",
+      "nimi": {
+        "fi": "Painamista edeltävien työvaiheiden toteuttaminen",
+        "sv": "Genomförande av arbetsfaserna före tryckning",
+        "en": "Prepress"
+      }
+    },
+    {
+      "id": 8502237,
+      "koodiArvo": "107220",
+      "nimi": {
+        "fi": "Painotuotantolaitteiden huolto",
+        "sv": "Underhåll av utrustning för tryckproduktion",
+        "en": "Servicing printing production equipment"
+      }
+    },
+    {
+      "id": 8502390,
+      "koodiArvo": "107221",
+      "nimi": {
+        "fi": "Painotuotteiden painaminen",
+        "sv": "Tryckning av trycksaker",
+        "en": "Printing products with a printing press"
+      }
+    },
+    {
+      "id": 8502391,
+      "koodiArvo": "107222",
+      "nimi": {
+        "fi": "Painotuotteiden tulostaminen",
+        "sv": "Utskrift av trycksaker",
+        "en": "Printing products with a printer"
+      }
+    },
+    {
+      "id": 8502239,
+      "koodiArvo": "107223",
+      "nimi": {
+        "fi": "Painotuotteiden viimeistely",
+        "sv": "Efterbehandling av trycksaker",
+        "en": "Finishing printed products"
+      }
+    },
+    {
+      "id": 8502392,
+      "koodiArvo": "107224",
+      "nimi": {
+        "fi": "Pakkaustuotannossa toimiminen",
+        "sv": "Arbete inom förpackningsproduktion",
+        "en": "Working in packaging production"
+      }
+    },
+    {
+      "id": 8502394,
+      "koodiArvo": "107225",
+      "nimi": {
+        "fi": "Pelituotteen tekeminen",
+        "sv": "Arbete med spelprodukter",
+        "en": "Making a gaming product"
+      }
+    },
+    {
+      "id": 8502395,
+      "koodiArvo": "107226",
+      "nimi": {
+        "fi": "Pienpainotuotteiden viimeistely",
+        "sv": "Efterbehandling av mindre trycksaker",
+        "en": "Finishing of small print products"
+      }
+    },
+    {
+      "id": 8502883,
+      "koodiArvo": "107227",
+      "nimi": {
+        "fi": "Studiovalokuvauksen toteuttaminen",
+        "sv": "Arbete inom studiofotografering",
+        "en": "Studio photography"
+      }
+    },
+    {
+      "id": 8502884,
+      "koodiArvo": "107228",
+      "nimi": {
+        "fi": "Taidegrafiikan toteuttaminen",
+        "sv": "Skapande av konstgrafik",
+        "en": "Graphic art"
+      }
+    },
+    {
+      "id": 8502397,
+      "koodiArvo": "107229",
+      "nimi": {
+        "fi": "Tallennetuotannossa työskentely",
+        "sv": "Arbete inom inspelningsproduktion",
+        "en": "Working in recording production"
+      }
+    },
+    {
+      "id": 8502398,
+      "koodiArvo": "107230",
+      "nimi": {
+        "fi": "Tapahtuma- ja saliäänen tuottaminen",
+        "sv": "Ljudproduktion för evenemang och salar",
+        "en": "Event and venue sound design"
+      }
+    },
+    {
+      "id": 8503041,
+      "koodiArvo": "107231",
+      "nimi": {
+        "fi": "Tapahtumatekniikan rakentaminen",
+        "sv": "Byggande av evenemangsteknik",
+        "en": "Setting up event technology"
+      }
+    },
+    {
+      "id": 8502399,
+      "koodiArvo": "107232",
+      "nimi": {
+        "fi": "Tapahtumatuotannossa toimiminen",
+        "sv": "Arbete inom evenemangsproduktion",
+        "en": "Working in event production"
+      }
+    },
+    {
+      "id": 8500501,
+      "koodiArvo": "107233",
+      "nimi": {
+        "fi": "Tehostetuotannossa työskentely",
+        "sv": "Arbete inom effektproduktion",
+        "en": "Working in special effects production"
+      }
+    },
+    {
+      "id": 8502885,
+      "koodiArvo": "107234",
+      "nimi": {
+        "fi": "Teos- tai tuotekokonaisuuden toteuttaminen ja esille asettaminen",
+        "sv": "Skapande och utställande av en verk­ eller produkthelhet",
+        "en": "Making and displaying a collection of works or set of products"
+      }
+    },
+    {
+      "id": 8502886,
+      "koodiArvo": "107235",
+      "nimi": {
+        "fi": "Tila-aikataiteen toteuttaminen",
+        "sv": "Skapande av tid­ och rumskonst",
+        "en": "Space time art"
+      }
+    },
+    {
+      "id": 8502560,
+      "koodiArvo": "107236",
+      "nimi": {
+        "fi": "Valaisutuotannossa toimiminen",
+        "sv": "Arbete inom ljusproduktion",
+        "en": "Working in lighting production"
+      }
+    },
+    {
+      "id": 8502728,
+      "koodiArvo": "107237",
+      "nimi": {
+        "fi": "Valokuvaa ja liikkuvaa kuvaa yhdistävän tuotannon toteuttaminen",
+        "sv": "Arbete inom produktion som kombinerar fotografi och rörlig bild",
+        "en": "Productions combining photography and moving pictures"
+      }
+    },
+    {
+      "id": 8502887,
+      "koodiArvo": "107238",
+      "nimi": {
+        "fi": "Valokuvataiteen toteuttaminen ja esille asettaminen",
+        "sv": "Skapande och utställande av fotografikonst",
+        "en": "Fine-art photography and the display thereof"
+      }
+    },
+    {
+      "id": 8502562,
+      "koodiArvo": "107239",
+      "nimi": {
+        "fi": "Verkkojulkaisutuotannon toteuttaminen",
+        "sv": "Produktion av nätpublikationer",
+        "en": "Online publishing production"
+      }
+    },
+    {
+      "id": 8502563,
+      "koodiArvo": "107240",
+      "nimi": {
+        "fi": "Verkkosivuston tekeminen",
+        "sv": "Skapande av webbplatser",
+        "en": "Making a website"
+      }
+    },
+    {
+      "id": 8502564,
+      "koodiArvo": "107241",
+      "nimi": {
+        "fi": "Videon esituotannossa toimiminen",
+        "sv": "Arbete inom förproduktion av video",
+        "en": "Working in video pre-production"
+      }
+    },
+    {
+      "id": 8502566,
+      "koodiArvo": "107242",
+      "nimi": {
+        "fi": "Videon jälkituotannossa toimiminen",
+        "sv": "Arbete inom efterproduktion av video",
+        "en": "Working in video post-production"
+      }
+    },
+    {
+      "id": 8502565,
+      "koodiArvo": "107243",
+      "nimi": {
+        "fi": "Videotuotannossa toimiminen",
+        "sv": "Arbete inom videoproduktion",
+        "en": "Working in video production"
+      }
+    },
+    {
+      "id": 8502888,
+      "koodiArvo": "107244",
+      "nimi": {
+        "fi": "Yhteisötaiteen toteuttaminen",
+        "sv": "Skapande av samfundskonst",
+        "en": "Community art"
+      }
+    },
+    {
+      "id": 9806350,
+      "koodiArvo": "108350",
+      "nimi": {
+        "fi": "Huippuosaajana toimiminen",
+        "sv": "Arbete som kräver spetskompetens",
+        "en": "Working as a top expert"
+      }
+    },
+    {
+      "id": 9806437,
+      "koodiArvo": "108349",
+      "nimi": {
+        "fi": "Ilmastovastuullinen toiminta",
+        "sv": "Verksamhet med ansvar för klimatet",
+        "en": "Working with climate responsibility"
+      }
+    },
+    {
+      "id": 7875648,
+      "koodiArvo": "106734",
+      "nimi": {
+        "fi": "Kansainvälisessä työympäristössä toimiminen",
+        "sv": "Att fungera i en internationell arbetsmiljö",
+        "en": "Working in an international work environment"
+      }
+    },
+    {
+      "id": 7283254,
+      "koodiArvo": "106731",
+      "nimi": {
+        "fi": "Työpaikkaohjaajaksi valmentautuminen",
+        "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+        "en": "Workplace instructor training"
+      }
+    },
+    {
+      "id": 7306547,
+      "koodiArvo": "106732",
+      "nimi": {
+        "fi": "Yritystoiminnan suunnittelu",
+        "sv": "Planering av företagsverksamhet",
+        "en": "Planning a business"
+      }
+    },
+    {
+      "id": 7306545,
+      "koodiArvo": "106733",
+      "nimi": {
+        "fi": "Yrityksessä toimiminen",
+        "sv": "Arbeta i ett företag",
+        "en": "Working in an enterprise"
+      }
+    },
+    {
+      "id": 9692295,
+      "koodiArvo": "108357",
+      "nimi": {
+        "fi": "Viestintä- ja vuorovaikutusosaaminen",
+        "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+        "en": "Communication and interaction competence"
+      }
+    },
+    {
+      "id": 9692214,
+      "koodiArvo": "108356",
+      "nimi": {
+        "fi": "Matemaattis-luonnontieteellinen osaaminen",
+        "sv": "Kunnande i matematik och naturvetenskaper",
+        "en": "Mathematics and science competence"
+      }
+    },
+    {
+      "id": 9692824,
+      "koodiArvo": "108358",
+      "nimi": {
+        "fi": "Yhteiskunta- ja työelämäosaaminen",
+        "sv": "Kunnande om samhälle och arbetsliv",
+        "en": "Citizenship and working life competence"
+      }
+    }
+  ],
+  "suoritustavat": [
+    {
+      "suoritustapakoodi": "reformi",
+      "laajuusYksikko": "OSAAMISPISTE",
+      "rakenne": {
+        "rooli": "määritelty",
+        "muodostumisSaanto": {
+          "laajuus": {
+            "minimi": 180,
+            "maksimi": 180
+          }
+        },
+        "osat": [
+          {
+            "rooli": "määritelty",
+            "nimi": {
+              "fi": "Ammatilliset tutkinnon osat",
+              "sv": "Yrkesinriktade examensdelar",
+              "en": "Vocational units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 145
+              }
+            },
+            "osat": [
+              {
+                "rooli": "määritelty",
+                "nimi": {
+                  "fi": "Pakolliset tutkinnon osat",
+                  "sv": "Obligatoriska examensdelar",
+                  "en": "Compulsory units"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 25
+                  }
+                },
+                "osat": [
+                  {
+                    "_tutkinnonOsaViite": "9721845",
+                    "nimi": {
+                      "fi": "Media-alalla toimiminen",
+                      "sv": "Verksamhet inom mediebranschen",
+                      "en": "Operating in the media sector"
+                    }
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Audiovisuaalisen viestinnän osaamisala",
+                  "sv": "Kompetensområdet för audiovisuell kommunikation",
+                  "en": "Competence area of Audiovisual Communication"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1736"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 30
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Mediapalvelujen toteuttaja",
+                      "sv": "Utövare av medietjänster",
+                      "en": "Implementer of Media Services"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10152"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 30
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9721846",
+                            "nimi": {
+                              "fi": "Audiovisuaalisessa tuotannossa toimiminen",
+                              "sv": "Arbete inom audiovisuell produktion",
+                              "en": "Working in audiovisual production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9721847",
+                            "nimi": {
+                              "fi": "Mediamateriaalien tekeminen",
+                              "sv": "Skapande av mediematerial",
+                              "en": "Producing media material"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Julkaisutuotannon osaamisala",
+                  "sv": "Kompetensområdet för publikationsproduktion",
+                  "en": "Competence area of Publication Production"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1737"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 30
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Mediapalvelujen toteuttaja",
+                      "sv": "Utövare av medietjänster",
+                      "en": "Implementer of Media Services"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10152"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 30
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9721848",
+                            "nimi": {
+                              "fi": "Julkaisutuotannossa toimiminen",
+                              "sv": "Arbete inom publikationsproduktion",
+                              "en": "Working in publication production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9721847",
+                            "nimi": {
+                              "fi": "Mediamateriaalien tekeminen",
+                              "sv": "Skapande av mediematerial",
+                              "en": "Producing media material"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Painoviestinnän osaamisala",
+                  "sv": "Kompetensområdet för grafisk kommunikation",
+                  "en": "Competence area of Graphic Communication"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1739"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 30
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Mediapalvelujen toteuttaja",
+                      "sv": "Utövare av medietjänster",
+                      "en": "Implementer of Media Services"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10152"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 30
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9721849",
+                            "nimi": {
+                              "fi": "Painotuotannossa toimiminen",
+                              "sv": "Arbete inom tryckproduktion",
+                              "en": "Working in print production"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Kuvallisen ilmaisun osaamisala",
+                  "sv": "Kompetensområdet för visuell framställning",
+                  "en": "Competence area of Visual Expression"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1738"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 30
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Kuvallisen ilmaisun toteuttaja",
+                      "sv": "Utövare av visuell framställning",
+                      "en": "implementer of Visual Expression"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10214"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 30
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9721850",
+                            "nimi": {
+                              "fi": "Graafisen suunnittelun toteuttaminen",
+                              "sv": "Arbete inom grafisk planering",
+                              "en": "Graphic design"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9721851",
+                            "nimi": {
+                              "fi": "Kuvataiteen materiaalien ja menetelmien käyttö",
+                              "sv": "Användning av material och metoder inom bildkonsten",
+                              "en": "Using visual arts materials and methods"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9721852",
+                            "nimi": {
+                              "fi": "Valokuvatuotannon toteuttaminen",
+                              "sv": "Arbete inom fotoproduktion",
+                              "en": "Photographic production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9721853",
+                            "nimi": {
+                              "fi": "Rakennetun valokuvan toteuttaminen",
+                              "sv": "Skapande av konstruerade fotografier",
+                              "en": "Constructed photography"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Pelituotannon osaamisala",
+                  "sv": "Kompetensområdet för spelproduktion"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1009"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 30
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Pelituotannon toteuttaja",
+                      "sv": "Utövare av spelproduktion",
+                      "en": "Implementer of Game Production"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10100"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 30
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9721854",
+                            "nimi": {
+                              "fi": "Pelituotannossa toimiminen",
+                              "sv": "Arbete inom spelproduktion",
+                              "en": "Working in game development"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "määritelty",
+                "nimi": {
+                  "fi": "Valinnaiset tutkinnon osat",
+                  "sv": "Valbara examensdelar",
+                  "en": "Optional units"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 90
+                  }
+                },
+                "osat": [
+                  {
+                    "_tutkinnonOsaViite": "9721855",
+                    "nimi": {
+                      "fi": "2D-grafiikan toteuttaminen",
+                      "sv": "Arbete med 2D-grafik",
+                      "en": "2D graphics"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721856",
+                    "nimi": {
+                      "fi": "Animaatiotuotannossa toimiminen",
+                      "sv": "Arbete inom animationsproduktion",
+                      "en": "Working in animation production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721857",
+                    "nimi": {
+                      "fi": "Animoinnin ja liikegrafiikan toteuttaminen",
+                      "sv": "Skapande av animation och rörelsegrafik",
+                      "en": "Animation and motion graphics"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721846",
+                    "nimi": {
+                      "fi": "Audiovisuaalisessa tuotannossa toimiminen",
+                      "sv": "Arbete inom audiovisuell produktion",
+                      "en": "Working in audiovisual production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721858",
+                    "nimi": {
+                      "fi": "Dokumentaarisen tuotannon toteuttaminen",
+                      "sv": "Arbete inom dokumentär produktion",
+                      "en": "Documentary production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721859",
+                    "nimi": {
+                      "fi": "Elokuva- ja draamatuotannossa toimiminen",
+                      "sv": "Arbete inom film- och dramaproduktion",
+                      "en": "Working in film and drama production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721860",
+                    "nimi": {
+                      "fi": "Graafisen muotoilun tuotesuunnittelu",
+                      "sv": "Produktplanering inom grafisk design",
+                      "en": "Graphic design product design"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721861",
+                    "nimi": {
+                      "fi": "Graafisen muotoilun tuotteistaminen",
+                      "sv": "Produktifiering av grafisk design",
+                      "en": "Productisation of graphic design"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721850",
+                    "nimi": {
+                      "fi": "Graafisen suunnittelun toteuttaminen",
+                      "sv": "Arbete inom grafisk planering",
+                      "en": "Graphic design"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721862",
+                    "nimi": {
+                      "fi": "Havainnointi ja kuvallisen ilmaisun toteuttaminen",
+                      "sv": "Visuell framställning och iakttagelse",
+                      "en": "Observation and visual expression"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721863",
+                    "nimi": {
+                      "fi": "Havainnosta piirtäminen",
+                      "sv": "Teckning utgående från iakttagelser",
+                      "en": "Drawing from observation"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721864",
+                    "nimi": {
+                      "fi": "Julkaisugrafiikan toteuttaminen",
+                      "sv": "Arbete med publikationsgrafik",
+                      "en": "Publication graphics"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721848",
+                    "nimi": {
+                      "fi": "Julkaisutuotannossa toimiminen",
+                      "sv": "Arbete inom publikationsproduktion",
+                      "en": "Working in publication production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721865",
+                    "nimi": {
+                      "fi": "Konseptitaiteen toteuttaminen",
+                      "sv": "Skapande av konceptkonst",
+                      "en": "Concept art"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721866",
+                    "nimi": {
+                      "fi": "Kuvajournalistinen työskentely",
+                      "sv": "Bildjournalistiskt arbete",
+                      "en": "Photojournalistic work"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721867",
+                    "nimi": {
+                      "fi": "Kuvan rakentaminen",
+                      "sv": "Konstruering av bilder",
+                      "en": "Constructing an image"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721868",
+                    "nimi": {
+                      "fi": "Kuvankäsittely",
+                      "sv": "Bildhantering",
+                      "en": "Image processing"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721869",
+                    "nimi": {
+                      "fi": "Kuvanveistäminen",
+                      "sv": "Skulptur",
+                      "en": "Sculpting"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721851",
+                    "nimi": {
+                      "fi": "Kuvataiteen materiaalien ja menetelmien käyttö",
+                      "sv": "Användning av material och metoder inom bildkonsten",
+                      "en": "Using visual arts materials and methods"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721870",
+                    "nimi": {
+                      "fi": "Maalaustaiteen toteuttaminen",
+                      "sv": "Skapande av målerikonst",
+                      "en": "Painting"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721871",
+                    "nimi": {
+                      "fi": "Mainos- ja ajoneuvoteippauksen toteuttaminen",
+                      "sv": "Reklam och fordonsdekorering med dekaler",
+                      "en": "Advertising and vehicle decals"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721872",
+                    "nimi": {
+                      "fi": "Markkinointikampanjan visuaalinen suunnittelu ja toteuttaminen",
+                      "sv": "Visuell planering och genomförande av en  marknadsföringskampanj",
+                      "en": "Visual design and implementation of marketing campaigns"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721873",
+                    "nimi": {
+                      "fi": "Media-alalla työskentely",
+                      "sv": "Arbete inom mediebranschen",
+                      "en": "Working in the media sector"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721874",
+                    "nimi": {
+                      "fi": "Media-alan 3D-mallintaminen",
+                      "sv": "3D-modellering inom mediebranschen",
+                      "en": "3D modelling in the media sector"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721875",
+                    "nimi": {
+                      "fi": "Media-alan 3D-tulostaminen",
+                      "sv": "3D-­utskrift inom mediebranschen",
+                      "en": "3D printing in the media sector"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721876",
+                    "nimi": {
+                      "fi": "Media-alan tai kuvallisen ilmaisun ammatinharjoittajana toimiminen",
+                      "sv": "Att verka som yrkesutövare inom mediebranschen eller visuell framställning",
+                      "en": "Self-employment in the media sector or visual expression"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721877",
+                    "nimi": {
+                      "fi": "Media-alan äänituotannossa toimiminen",
+                      "sv": "Arbete inom ljudproduktion i mediebranschen",
+                      "en": "Working in sound production in the media sector"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721878",
+                    "nimi": {
+                      "fi": "Media-alan äänityössä toimiminen",
+                      "sv": "Ljudarbete inom mediebranschen",
+                      "en": "Sound work in the media sector"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721847",
+                    "nimi": {
+                      "fi": "Mediamateriaalien tekeminen",
+                      "sv": "Skapande av mediematerial",
+                      "en": "Producing media material"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721879",
+                    "nimi": {
+                      "fi": "Mediamateriaalien tuottaminen markkinointiin",
+                      "sv": "Produktion av mediematerial för marknadsföring",
+                      "en": "Producing media materials for marketing"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721880",
+                    "nimi": {
+                      "fi": "Mediataiteen toteuttaminen",
+                      "sv": "Skapande av mediekonst",
+                      "en": "Media art"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721881",
+                    "nimi": {
+                      "fi": "Monikameratuotannossa toimiminen",
+                      "sv": "Arbete inom flerkameraproduktion",
+                      "en": "Working in a multi-camera production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721882",
+                    "nimi": {
+                      "fi": "Painaminen ja tulostaminen",
+                      "sv": "Tryckning och utskrift",
+                      "en": "Printing"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721883",
+                    "nimi": {
+                      "fi": "Painamista edeltävien työvaiheiden toteuttaminen",
+                      "sv": "Genomförande av arbetsfaserna före tryckning",
+                      "en": "Prepress"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721849",
+                    "nimi": {
+                      "fi": "Painotuotannossa toimiminen",
+                      "sv": "Arbete inom tryckproduktion",
+                      "en": "Working in print production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721884",
+                    "nimi": {
+                      "fi": "Painotuotantolaitteiden huolto",
+                      "sv": "Underhåll av utrustning för tryckproduktion",
+                      "en": "Servicing printing production equipment"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721885",
+                    "nimi": {
+                      "fi": "Painotuotteiden painaminen",
+                      "sv": "Tryckning av trycksaker",
+                      "en": "Printing products with a printing press"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721886",
+                    "nimi": {
+                      "fi": "Painotuotteiden tulostaminen",
+                      "sv": "Utskrift av trycksaker",
+                      "en": "Printing products with a printer"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721887",
+                    "nimi": {
+                      "fi": "Painotuotteiden viimeistely",
+                      "sv": "Efterbehandling av trycksaker",
+                      "en": "Finishing printed products"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721888",
+                    "nimi": {
+                      "fi": "Pakkaustuotannossa toimiminen",
+                      "sv": "Arbete inom förpackningsproduktion",
+                      "en": "Working in packaging production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721854",
+                    "nimi": {
+                      "fi": "Pelituotannossa toimiminen",
+                      "sv": "Arbete inom spelproduktion",
+                      "en": "Working in game development"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721889",
+                    "nimi": {
+                      "fi": "Pelituotteen tekeminen",
+                      "sv": "Arbete med spelprodukter",
+                      "en": "Making a gaming product"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721890",
+                    "nimi": {
+                      "fi": "Pienpainotuotteiden viimeistely",
+                      "sv": "Efterbehandling av mindre trycksaker",
+                      "en": "Finishing of small print products"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721853",
+                    "nimi": {
+                      "fi": "Rakennetun valokuvan toteuttaminen",
+                      "sv": "Skapande av konstruerade fotografier",
+                      "en": "Constructed photography"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721891",
+                    "nimi": {
+                      "fi": "Studiovalokuvauksen toteuttaminen",
+                      "sv": "Arbete inom studiofotografering",
+                      "en": "Studio photography"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721892",
+                    "nimi": {
+                      "fi": "Taidegrafiikan toteuttaminen",
+                      "sv": "Skapande av konstgrafik",
+                      "en": "Graphic art"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721893",
+                    "nimi": {
+                      "fi": "Tallennetuotannossa työskentely",
+                      "sv": "Arbete inom inspelningsproduktion",
+                      "en": "Working in recording production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721894",
+                    "nimi": {
+                      "fi": "Tapahtuma- ja saliäänen tuottaminen",
+                      "sv": "Ljudproduktion för evenemang och salar",
+                      "en": "Event and venue sound design"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721895",
+                    "nimi": {
+                      "fi": "Tapahtumatekniikan rakentaminen",
+                      "sv": "Byggande av evenemangsteknik",
+                      "en": "Setting up event technology"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721896",
+                    "nimi": {
+                      "fi": "Tapahtumatuotannossa toimiminen",
+                      "sv": "Arbete inom evenemangsproduktion",
+                      "en": "Working in event production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721897",
+                    "nimi": {
+                      "fi": "Tehostetuotannossa työskentely",
+                      "sv": "Arbete inom effektproduktion",
+                      "en": "Working in special effects production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721898",
+                    "nimi": {
+                      "fi": "Teos- tai tuotekokonaisuuden toteuttaminen ja esille asettaminen",
+                      "sv": "Skapande och utställande av en verk­ eller produkthelhet",
+                      "en": "Making and displaying a collection of works or set of products"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721899",
+                    "nimi": {
+                      "fi": "Tila-aikataiteen toteuttaminen",
+                      "sv": "Skapande av tid­ och rumskonst",
+                      "en": "Space time art"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721900",
+                    "nimi": {
+                      "fi": "Valaisutuotannossa toimiminen",
+                      "sv": "Arbete inom ljusproduktion",
+                      "en": "Working in lighting production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721901",
+                    "nimi": {
+                      "fi": "Valokuvaa ja liikkuvaa kuvaa yhdistävän tuotannon toteuttaminen",
+                      "sv": "Arbete inom produktion som kombinerar fotografi och rörlig bild",
+                      "en": "Productions combining photography and moving pictures"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721902",
+                    "nimi": {
+                      "fi": "Valokuvataiteen toteuttaminen ja esille asettaminen",
+                      "sv": "Skapande och utställande av fotografikonst",
+                      "en": "Fine-art photography and the display thereof"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721852",
+                    "nimi": {
+                      "fi": "Valokuvatuotannon toteuttaminen",
+                      "sv": "Arbete inom fotoproduktion",
+                      "en": "Photographic production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721903",
+                    "nimi": {
+                      "fi": "Verkkojulkaisutuotannon toteuttaminen",
+                      "sv": "Produktion av nätpublikationer",
+                      "en": "Online publishing production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721904",
+                    "nimi": {
+                      "fi": "Verkkosivuston tekeminen",
+                      "sv": "Skapande av webbplatser",
+                      "en": "Making a website"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721905",
+                    "nimi": {
+                      "fi": "Videon esituotannossa toimiminen",
+                      "sv": "Arbete inom förproduktion av video",
+                      "en": "Working in video pre-production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721906",
+                    "nimi": {
+                      "fi": "Videon jälkituotannossa toimiminen",
+                      "sv": "Arbete inom efterproduktion av video",
+                      "en": "Working in video post-production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721907",
+                    "nimi": {
+                      "fi": "Videotuotannossa toimiminen",
+                      "sv": "Arbete inom videoproduktion",
+                      "en": "Working in video production"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721908",
+                    "nimi": {
+                      "fi": "Yhteisötaiteen toteuttaminen",
+                      "sv": "Skapande av samfundskonst",
+                      "en": "Community art"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9988923",
+                    "nimi": {
+                      "fi": "Ilmastovastuullinen toiminta",
+                      "sv": "Verksamhet med ansvar för klimatet",
+                      "en": "Working with climate responsibility"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9988921",
+                    "nimi": {
+                      "fi": "Huippuosaajana toimiminen",
+                      "sv": "Arbete som kräver spetskompetens",
+                      "en": "Working as a top expert"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721911",
+                    "nimi": {
+                      "fi": "Kansainvälisessä työympäristössä toimiminen",
+                      "sv": "Att fungera i en internationell arbetsmiljö",
+                      "en": "Working in an international work environment"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721912",
+                    "nimi": {
+                      "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                      "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                      "en": "Workplace instructor training"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721913",
+                    "nimi": {
+                      "fi": "Yritystoiminnan suunnittelu",
+                      "sv": "Planering av företagsverksamhet",
+                      "en": "Planning a business"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9721914",
+                    "nimi": {
+                      "fi": "Yrityksessä toimiminen",
+                      "sv": "Arbeta i ett företag",
+                      "en": "Working in an enterprise"
+                    }
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                      "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                      "en": "A unit based on local competence requirements"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                      "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                      "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Korkeakouluopinnot",
+                      "sv": "Högskolestudier",
+                      "en": "Studies in higher education"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                      "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                      "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 1,
+                        "maksimi": 25
+                      }
+                    },
+                    "osat": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "rooli": "vieras",
+            "nimi": {
+              "fi": "Yhteiset tutkinnon osat",
+              "sv": "Gemensamma examensdelar",
+              "en": "Common units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 35
+              }
+            },
+            "osat": [
+              {
+                "_tutkinnonOsaViite": "9988927",
+                "nimi": {
+                  "fi": "Viestintä- ja vuorovaikutusosaaminen",
+                  "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+                  "en": "Communication and interaction competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9988925",
+                "nimi": {
+                  "fi": "Matemaattis-luonnontieteellinen osaaminen",
+                  "sv": "Kunnande i matematik och naturvetenskaper",
+                  "en": "Mathematics and science competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9988929",
+                "nimi": {
+                  "fi": "Yhteiskunta- ja työelämäosaaminen",
+                  "sv": "Kunnande om samhälle och arbetsliv",
+                  "en": "Citizenship and working life competence"
+                }
+              },
+              {
+                "rooli": "määrittelemätön",
+                "nimi": {
+                  "fi": "Yhteisten tutkinnon osien valinnaiset osaamistavoitteet",
+                  "sv": "Valbara mål för kunnandet inom gemensamma examensdelar (8 kp inom svenskspråkig yrkesutbildning)"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 9
+                  }
+                },
+                "osat": []
+              }
+            ]
+          }
+        ]
+      },
+      "tutkinnonOsaViitteet": [
+        {
+          "id": 9721883,
+          "_tutkinnonOsa": "8502236",
+          "laajuus": 15,
+          "jarjestys": 38
+        },
+        {
+          "id": 9721856,
+          "_tutkinnonOsa": "8494813",
+          "laajuus": 15,
+          "jarjestys": 11
+        },
+        {
+          "id": 9721884,
+          "_tutkinnonOsa": "8502237",
+          "laajuus": 15,
+          "jarjestys": 39
+        },
+        {
+          "id": 9721855,
+          "_tutkinnonOsa": "8502889",
+          "laajuus": 15,
+          "jarjestys": 10
+        },
+        {
+          "id": 9721857,
+          "_tutkinnonOsa": "8500502",
+          "laajuus": 15,
+          "jarjestys": 12
+        },
+        {
+          "id": 9721874,
+          "_tutkinnonOsa": "8500507",
+          "laajuus": 15,
+          "jarjestys": 29
+        },
+        {
+          "id": 9721854,
+          "_tutkinnonOsa": "8502393",
+          "laajuus": 30,
+          "jarjestys": 9
+        },
+        {
+          "id": 9721905,
+          "_tutkinnonOsa": "8502564",
+          "laajuus": 15,
+          "jarjestys": 60
+        },
+        {
+          "id": 9721903,
+          "_tutkinnonOsa": "8502562",
+          "laajuus": 30,
+          "jarjestys": 58
+        },
+        {
+          "id": 9988923,
+          "_tutkinnonOsa": "9806437",
+          "laajuus": 15,
+          "jarjestys": 65
+        },
+        {
+          "id": 9721911,
+          "_tutkinnonOsa": "7875648",
+          "laajuus": 15,
+          "jarjestys": 66
+        },
+        {
+          "id": 9988927,
+          "_tutkinnonOsa": "9692295",
+          "laajuus": 11,
+          "jarjestys": 70
+        },
+        {
+          "id": 9721901,
+          "_tutkinnonOsa": "8502728",
+          "laajuus": 15,
+          "jarjestys": 56
+        },
+        {
+          "id": 9988929,
+          "_tutkinnonOsa": "9692824",
+          "laajuus": 9,
+          "jarjestys": 72
+        },
+        {
+          "id": 9721904,
+          "_tutkinnonOsa": "8502563",
+          "laajuus": 15,
+          "jarjestys": 59
+        },
+        {
+          "id": 9721882,
+          "_tutkinnonOsa": "8502235",
+          "laajuus": 15,
+          "jarjestys": 37
+        },
+        {
+          "id": 9721912,
+          "_tutkinnonOsa": "7283254",
+          "laajuus": 5,
+          "jarjestys": 67
+        },
+        {
+          "id": 9721852,
+          "_tutkinnonOsa": "8502561",
+          "laajuus": 15,
+          "jarjestys": 7
+        },
+        {
+          "id": 9721900,
+          "_tutkinnonOsa": "8502560",
+          "laajuus": 15,
+          "jarjestys": 55
+        },
+        {
+          "id": 9721872,
+          "_tutkinnonOsa": "8502880",
+          "laajuus": 15,
+          "jarjestys": 27
+        },
+        {
+          "id": 9721889,
+          "_tutkinnonOsa": "8502394",
+          "laajuus": 30,
+          "jarjestys": 44
+        },
+        {
+          "id": 9721873,
+          "_tutkinnonOsa": "8502230",
+          "laajuus": 30,
+          "jarjestys": 28
+        },
+        {
+          "id": 9721885,
+          "_tutkinnonOsa": "8502390",
+          "laajuus": 15,
+          "jarjestys": 40
+        },
+        {
+          "id": 9721849,
+          "_tutkinnonOsa": "8502238",
+          "laajuus": 30,
+          "jarjestys": 4
+        },
+        {
+          "id": 9721870,
+          "_tutkinnonOsa": "8502729",
+          "laajuus": 15,
+          "jarjestys": 25
+        },
+        {
+          "id": 9721853,
+          "_tutkinnonOsa": "8502396",
+          "laajuus": 15,
+          "jarjestys": 8
+        },
+        {
+          "id": 9721862,
+          "_tutkinnonOsa": "8502725",
+          "laajuus": 15,
+          "jarjestys": 17
+        },
+        {
+          "id": 9721902,
+          "_tutkinnonOsa": "8502887",
+          "laajuus": 15,
+          "jarjestys": 57
+        },
+        {
+          "id": 9721896,
+          "_tutkinnonOsa": "8502399",
+          "laajuus": 30,
+          "jarjestys": 51
+        },
+        {
+          "id": 9721871,
+          "_tutkinnonOsa": "8500506",
+          "laajuus": 15,
+          "jarjestys": 26
+        },
+        {
+          "id": 9988921,
+          "_tutkinnonOsa": "9806350",
+          "laajuus": 15,
+          "jarjestys": 64
+        },
+        {
+          "id": 9721850,
+          "_tutkinnonOsa": "8502567",
+          "laajuus": 30,
+          "jarjestys": 5
+        },
+        {
+          "id": 9721845,
+          "_tutkinnonOsa": "8494812",
+          "laajuus": 25,
+          "jarjestys": 0
+        },
+        {
+          "id": 9721877,
+          "_tutkinnonOsa": "8502233",
+          "laajuus": 30,
+          "jarjestys": 32
+        },
+        {
+          "id": 9721863,
+          "_tutkinnonOsa": "8502721",
+          "laajuus": 15,
+          "jarjestys": 18
+        },
+        {
+          "id": 9721893,
+          "_tutkinnonOsa": "8502397",
+          "laajuus": 30,
+          "jarjestys": 48
+        },
+        {
+          "id": 9721847,
+          "_tutkinnonOsa": "8494811",
+          "laajuus": 15,
+          "jarjestys": 2
+        },
+        {
+          "id": 9721848,
+          "_tutkinnonOsa": "8500505",
+          "laajuus": 15,
+          "jarjestys": 3
+        },
+        {
+          "id": 9721913,
+          "_tutkinnonOsa": "7306547",
+          "laajuus": 15,
+          "jarjestys": 68
+        },
+        {
+          "id": 9721859,
+          "_tutkinnonOsa": "8503040",
+          "laajuus": 15,
+          "jarjestys": 14
+        },
+        {
+          "id": 9721851,
+          "_tutkinnonOsa": "8502568",
+          "laajuus": 30,
+          "jarjestys": 6
+        },
+        {
+          "id": 9988925,
+          "_tutkinnonOsa": "9692214",
+          "laajuus": 6,
+          "jarjestys": 71
+        },
+        {
+          "id": 9721864,
+          "_tutkinnonOsa": "8500504",
+          "laajuus": 30,
+          "jarjestys": 19
+        },
+        {
+          "id": 9721861,
+          "_tutkinnonOsa": "8502720",
+          "laajuus": 15,
+          "jarjestys": 16
+        },
+        {
+          "id": 9721865,
+          "_tutkinnonOsa": "8502722",
+          "laajuus": 15,
+          "jarjestys": 20
+        },
+        {
+          "id": 9721846,
+          "_tutkinnonOsa": "8494810",
+          "laajuus": 15,
+          "jarjestys": 1
+        },
+        {
+          "id": 9721897,
+          "_tutkinnonOsa": "8500501",
+          "laajuus": 15,
+          "jarjestys": 52
+        },
+        {
+          "id": 9721894,
+          "_tutkinnonOsa": "8502398",
+          "laajuus": 15,
+          "jarjestys": 49
+        },
+        {
+          "id": 9721880,
+          "_tutkinnonOsa": "8502882",
+          "laajuus": 15,
+          "jarjestys": 35
+        },
+        {
+          "id": 9721892,
+          "_tutkinnonOsa": "8502884",
+          "laajuus": 15,
+          "jarjestys": 47
+        },
+        {
+          "id": 9721890,
+          "_tutkinnonOsa": "8502395",
+          "laajuus": 15,
+          "jarjestys": 45
+        },
+        {
+          "id": 9721876,
+          "_tutkinnonOsa": "8502881",
+          "laajuus": 15,
+          "jarjestys": 31
+        },
+        {
+          "id": 9721878,
+          "_tutkinnonOsa": "8502231",
+          "laajuus": 15,
+          "jarjestys": 33
+        },
+        {
+          "id": 9721868,
+          "_tutkinnonOsa": "8502726",
+          "laajuus": 15,
+          "jarjestys": 23
+        },
+        {
+          "id": 9721907,
+          "_tutkinnonOsa": "8502565",
+          "laajuus": 15,
+          "jarjestys": 62
+        },
+        {
+          "id": 9721891,
+          "_tutkinnonOsa": "8502883",
+          "laajuus": 15,
+          "jarjestys": 46
+        },
+        {
+          "id": 9721886,
+          "_tutkinnonOsa": "8502391",
+          "laajuus": 15,
+          "jarjestys": 41
+        },
+        {
+          "id": 9721908,
+          "_tutkinnonOsa": "8502888",
+          "laajuus": 15,
+          "jarjestys": 63
+        },
+        {
+          "id": 9721899,
+          "_tutkinnonOsa": "8502886",
+          "laajuus": 15,
+          "jarjestys": 54
+        },
+        {
+          "id": 9721860,
+          "_tutkinnonOsa": "8502569",
+          "laajuus": 15,
+          "jarjestys": 15
+        },
+        {
+          "id": 9721867,
+          "_tutkinnonOsa": "8502723",
+          "laajuus": 15,
+          "jarjestys": 22
+        },
+        {
+          "id": 9721887,
+          "_tutkinnonOsa": "8502239",
+          "laajuus": 15,
+          "jarjestys": 42
+        },
+        {
+          "id": 9721895,
+          "_tutkinnonOsa": "8503041",
+          "laajuus": 15,
+          "jarjestys": 50
+        },
+        {
+          "id": 9721879,
+          "_tutkinnonOsa": "8502232",
+          "laajuus": 15,
+          "jarjestys": 34
+        },
+        {
+          "id": 9721881,
+          "_tutkinnonOsa": "8502234",
+          "laajuus": 15,
+          "jarjestys": 36
+        },
+        {
+          "id": 9721888,
+          "_tutkinnonOsa": "8502392",
+          "laajuus": 15,
+          "jarjestys": 43
+        },
+        {
+          "id": 9721914,
+          "_tutkinnonOsa": "7306545",
+          "laajuus": 15,
+          "jarjestys": 69
+        },
+        {
+          "id": 9721866,
+          "_tutkinnonOsa": "8502724",
+          "laajuus": 15,
+          "jarjestys": 21
+        },
+        {
+          "id": 9721858,
+          "_tutkinnonOsa": "8500503",
+          "laajuus": 15,
+          "jarjestys": 13
+        },
+        {
+          "id": 9721869,
+          "_tutkinnonOsa": "9148753",
+          "laajuus": 15,
+          "jarjestys": 24
+        },
+        {
+          "id": 9721906,
+          "_tutkinnonOsa": "8502566",
+          "laajuus": 15,
+          "jarjestys": 61
+        },
+        {
+          "id": 9721898,
+          "_tutkinnonOsa": "8502885",
+          "laajuus": 15,
+          "jarjestys": 53
+        },
+        {
+          "id": 9721875,
+          "_tutkinnonOsa": "8500509",
+          "laajuus": 15,
+          "jarjestys": 30
+        }
+      ]
+    }
+  ]
+}

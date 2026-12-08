@@ -1,0 +1,170 @@
+{
+  "__note": "Synteettinen TEST-only fixture vaiheen 2 osaamisala-laajennusta varten (TR-2.3 + TR-2.6). EI saa lähettää tuotantoon eikä app/eperusteet -hakemistoon. Kattaa: (a) >2 osaamisalaa, (b) tutkintonimikkeen osaamisalaArvo täytettynä, (c) yksittäisten kielten puuttuminen (vain fi tietyissä kentissä), (d) leaf-tason pakollinen=true ristiriidassa rakenneryhmän kanssa (varmistaa että rakennepohjainen päättely voittaa).",
+  "id": 9999999,
+  "nimi": {
+    "fi": "Synteettinen perustutkinto (test fixture)",
+    "sv": "Syntetisk grundexamen (testfixtur)"
+  },
+  "diaarinumero": "OPH-TEST-9999",
+  "voimassaoloAlkaa": 1577836800000,
+  "koulutustyyppi": "koulutustyyppi_1",
+  "osaamisalat": [
+    {
+      "id": 1001,
+      "nimi": { "fi": "Alfan osaamisala", "sv": "Alfa kompetensområde", "en": "Alpha competence area" },
+      "arvo": "5001",
+      "uri": "osaamisala_5001",
+      "koodisto": "osaamisala"
+    },
+    {
+      "id": 1002,
+      "nimi": { "fi": "Beetan osaamisala", "sv": "Beta kompetensområde", "en": "Beta competence area" },
+      "arvo": "5002",
+      "uri": "osaamisala_5002",
+      "koodisto": "osaamisala"
+    },
+    {
+      "id": 1003,
+      "nimi": { "fi": "Gamman osaamisala" },
+      "arvo": "5003",
+      "uri": "osaamisala_5003",
+      "koodisto": "osaamisala"
+    }
+  ],
+  "tutkintonimikkeet": [
+    {
+      "id": 2001,
+      "tutkintonimikeArvo": "20001",
+      "osaamisalaArvo": "5001",
+      "nimi": { "fi": "Alfanikari", "sv": "Alfanikare", "en": "Alphanician" }
+    },
+    {
+      "id": 2002,
+      "tutkintonimikeArvo": "20002",
+      "osaamisalaArvo": "5002",
+      "nimi": { "fi": "Beetalainen" }
+    },
+    {
+      "id": 2003,
+      "tutkintonimikeArvo": "20003",
+      "osaamisalaArvo": null,
+      "nimi": { "fi": "Yleisnimike", "sv": "Allmänt namn" }
+    }
+  ],
+  "tutkinnonOsat": [
+    {
+      "id": 30001,
+      "koodiArvo": "300001",
+      "nimi": { "fi": "Yhteinen pakollinen ydinosaaminen", "sv": "Gemensam obligatorisk kärnkompetens", "en": "Common core competence" },
+      "ammattitaidonOsoittamistavat": { "fi": "Näytöllä työpaikalla." }
+    },
+    {
+      "id": 30002,
+      "koodiArvo": "300002",
+      "nimi": { "fi": "Alfan pakollinen osa", "sv": "Alfas obligatoriska del", "en": "Alpha mandatory part" }
+    },
+    {
+      "id": 30003,
+      "koodiArvo": "300003",
+      "nimi": { "fi": "Beetan pakollinen osa", "sv": "Betas obligatoriska del", "en": "Beta mandatory part" }
+    },
+    {
+      "id": 30004,
+      "koodiArvo": "300004",
+      "nimi": { "fi": "Valinnainen osa A" }
+    }
+  ],
+  "suoritustavat": [
+    {
+      "suoritustapakoodi": "reformi",
+      "laajuusYksikko": "osp",
+      "tutkinnonOsaViitteet": [
+        { "id": 40001, "laajuus": 20, "jarjestys": 1, "_tutkinnonOsa": "30001" },
+        { "id": 40002, "laajuus": 30, "jarjestys": 2, "_tutkinnonOsa": "30002" },
+        { "id": 40003, "laajuus": 30, "jarjestys": 3, "_tutkinnonOsa": "30003" },
+        { "id": 40004, "laajuus": 15, "jarjestys": 4, "_tutkinnonOsa": "30004" }
+      ],
+      "rakenne": {
+        "tunniste": "root",
+        "muodostumisSaanto": { "laajuus": { "minimi": 95, "maksimi": null, "yksikko": "osp" } },
+        "osat": [
+          {
+            "rooli": "määritelty",
+            "tunniste": "g-amm",
+            "nimi": { "fi": "Ammatilliset tutkinnon osat", "sv": "Yrkesinriktade examensdelar", "en": "Vocational units" },
+            "muodostumisSaanto": { "laajuus": { "minimi": 80, "maksimi": null, "yksikko": "osp" } },
+            "osat": [
+              {
+                "rooli": "määritelty",
+                "tunniste": "g-pakolliset",
+                "nimi": { "fi": "Pakolliset tutkinnon osat", "sv": "Obligatoriska examensdelar", "en": "Mandatory units" },
+                "muodostumisSaanto": { "laajuus": { "minimi": 20, "maksimi": null, "yksikko": "osp" } },
+                "osat": [
+                  {
+                    "tunniste": "viite-yhteinen-1",
+                    "_tutkinnonOsaViite": "40001",
+                    "pakollinen": false,
+                    "nimi": { "fi": "Yhteinen pakollinen ydinosaaminen", "sv": "Gemensam obligatorisk kärnkompetens", "en": "Common core competence" }
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "tunniste": "g-osaamisala-alfa",
+                "nimi": { "fi": "Alfan osaamisala", "sv": "Alfa kompetensområde", "en": "Alpha competence area" },
+                "osaamisala": {
+                  "nimi": { "fi": "Alfan osaamisala", "sv": "Alfa kompetensområde", "en": "Alpha competence area" },
+                  "osaamisalakoodiArvo": "5001",
+                  "osaamisalakoodiUri": "osaamisala_5001"
+                },
+                "muodostumisSaanto": { "laajuus": { "minimi": 30, "maksimi": null, "yksikko": "osp" } },
+                "osat": [
+                  {
+                    "tunniste": "viite-alfa-1",
+                    "_tutkinnonOsaViite": "40002",
+                    "pakollinen": false,
+                    "nimi": { "fi": "Alfan pakollinen osa", "sv": "Alfas obligatoriska del", "en": "Alpha mandatory part" }
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "tunniste": "g-osaamisala-beeta",
+                "nimi": { "fi": "Beetan osaamisala", "sv": "Beta kompetensområde", "en": "Beta competence area" },
+                "osaamisala": {
+                  "nimi": { "fi": "Beetan osaamisala", "sv": "Beta kompetensområde", "en": "Beta competence area" },
+                  "osaamisalakoodiArvo": "5002",
+                  "osaamisalakoodiUri": "osaamisala_5002"
+                },
+                "muodostumisSaanto": { "laajuus": { "minimi": 30, "maksimi": null, "yksikko": "osp" } },
+                "osat": [
+                  {
+                    "tunniste": "viite-beeta-1",
+                    "_tutkinnonOsaViite": "40003",
+                    "pakollinen": false,
+                    "nimi": { "fi": "Beetan pakollinen osa", "sv": "Betas obligatoriska del", "en": "Beta mandatory part" }
+                  }
+                ]
+              },
+              {
+                "rooli": "määritelty",
+                "tunniste": "g-valinnaiset",
+                "nimi": { "fi": "Valinnaiset tutkinnon osat", "sv": "Valbara examensdelar", "en": "Optional units" },
+                "muodostumisSaanto": { "laajuus": { "minimi": 15, "maksimi": null, "yksikko": "osp" } },
+                "osat": [
+                  {
+                    "tunniste": "viite-valinnainen-1",
+                    "_tutkinnonOsaViite": "40004",
+                    "pakollinen": true,
+                    "__note_pakollinen_true": "Leaf-tason pakollinen=true on tarkoituksellisesti ristiriidassa parent-ryhmän 'Valinnaiset' kanssa. Parserin TR-2.6 c sääntö valitsee rakenneryhmän nojalla 'valinnainen' eikä leaf-flagiä.",
+                    "nimi": { "fi": "Valinnainen osa A" }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

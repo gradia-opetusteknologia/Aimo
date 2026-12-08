@@ -35,11 +35,16 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: `cross-env NODE_ENV=development dotenv -- node server.js`,
+    // Ympäristömuuttujat annetaan `env`-kentässä eikä komennon etuliitteenä:
+    // Playwright käynnistää komennon alustan omassa shellissä (Windowsilla
+    // cmd.exe), joka ei tue POSIX-tyylistä `VAR=arvo komento` -muotoa.
+    command: `bunx --bun vite --port ${port}`,
+    env: { NODE_ENV: "development" },
     url: `http://localhost:${port}/health`,
     reuseExistingServer: true,
-    // Palvelimen käynnistys + health
-    timeout: 120 * 1000,
+    // Palvelimen käynnistys + health. Kylmä käynnistys sisältää Viten
+    // riippuvuusoptimoinnin, joka on merkittävästi hitaampi kuin lämmin ajo.
+    timeout: 3 * 60 * 1000,
   },
   projects: [{ name: "api" }],
 });

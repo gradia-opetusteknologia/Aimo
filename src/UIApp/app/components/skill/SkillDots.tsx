@@ -48,7 +48,7 @@ const SvgBase = ({ children, label }: { children: React.ReactNode; label?: strin
 );
 export const DoubleDot = ({ color, borderColor, label }: SkillDotProps) => {
   const theme = useTheme();
-  const fill = color || (theme.palette as any).invariants?.osaamista || theme.palette.primary.main;
+  const fill = color || theme.palette.invariants?.osaamista || theme.palette.primary.main;
   const stroke = borderColor || theme.palette.outlineVariant || "#C0C7CD";
   return (
     <SvgBase label={label}>
@@ -73,8 +73,7 @@ export const DoubleDot = ({ color, borderColor, label }: SkillDotProps) => {
 };
 export const Dot = ({ color, borderColor, label }: SkillDotProps) => {
   const theme = useTheme();
-  const fill =
-    color || (theme.palette as any).invariants?.jonkinVerran || theme.palette.primary.main;
+  const fill = color || theme.palette.invariants?.jonkinVerran || theme.palette.primary.main;
   const stroke = borderColor || theme.palette.outlineVariant || "#C0C7CD";
   return (
     <SvgBase label={label}>

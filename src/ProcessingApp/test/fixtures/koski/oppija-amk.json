@@ -1,0 +1,52 @@
+{
+  "jakolinkki": { "voimassaAsti": "2099-12-31" },
+  "henkilö": { "oid": "1.2.246.562.24.00000000011", "sukunimi": "Testi" },
+  "opiskeluoikeudet": [
+    {
+      "tyyppi": { "koodiarvo": "lukiokoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.111", "nimi": { "fi": "Esimerkin lukio" } },
+      "alkamispäivä": "2014-08-01",
+      "päättymispäivä": "2017-06-03",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          { "alku": "2014-08-01", "tila": { "koodiarvo": "lasna" } },
+          { "alku": "2017-06-03", "tila": { "koodiarvo": "valmistunut" } }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "lukionoppimaara" },
+          "vahvistus": { "päivä": "2017-06-03" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "309902", "nimi": { "fi": "Lukion oppimäärä" } }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "korkeakoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.112",
+        "nimi": { "fi": "Metropolia Ammattikorkeakoulu" }
+      },
+      "alkamispäivä": "2017-09-01",
+      "päättymispäivä": "2021-05-28",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          { "alku": "2017-09-01", "tila": { "koodiarvo": "lasna" } },
+          { "alku": "2021-05-28", "tila": { "koodiarvo": "valmistunut" } }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "korkeakoulututkinto" },
+          "vahvistus": { "päivä": "2021-05-28" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "671112", "nimi": { "fi": "Insinööri (AMK)" } },
+            "perusteenNimi": { "fi": "Insinööri (AMK), kone- ja tuotantotekniikka" }
+          }
+        }
+      ]
+    }
+  ]
+}

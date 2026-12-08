@@ -1,0 +1,5 @@
+# Yksikkötestit ovat test/-kansiossa (vrt. vite.config.ts: include "test/**/*.test.ts").
+# tests/-kansion Playwright-spec-tiedostot (esim. api.spec.ts) ajetaan vain Playwrightilla,
+# joten ne rajataan pois `bun test` -ajurin tiedostohausta.
+[test]
+pathIgnorePatterns = ["tests/**"]

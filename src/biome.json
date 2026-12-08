@@ -16,10 +16,12 @@
       "!**/test-results",
       "!**/test-output",
       "!**/drizzle/meta",
+      "!**/routeTree.gen.ts",
       "!**/*.tsbuildinfo",
       "!**/package-lock.json",
       "!**/*.css",
       "!ProcessingApp/app/eperusteet/*.json",
+      "!ProcessingApp/test/fixtures/eperusteet/*.json",
       "!Tietoturvatestit",
       "!Azure",
       "!__pycache__"
@@ -53,7 +55,7 @@
     "rules": {
       "recommended": true,
       "suspicious": {
-        "noExplicitAny": "warn",
+        "noExplicitAny": "error",
         "noConsole": "off"
       },
       "style": {
@@ -76,7 +78,7 @@
   },
   "overrides": [
     {
-      "includes": ["**/server.js", "**/build.js", "**/*.config.{js,ts,mjs,cjs}"],
+      "includes": ["**/app/server.ts", "**/build.js", "**/*.config.{js,ts,mjs,cjs}"],
       "linter": {
         "rules": {
           "suspicious": {

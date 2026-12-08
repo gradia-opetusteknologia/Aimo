@@ -8,6 +8,11 @@ Tämä paketti sisältää jaetut TypeScript-mallit ja Zod-skeemat OSTU MVP -pro
 - `haastattelu.ts` - Haastatteluun liittyvät mallit (opiskelijaprofiilit, viestit, haastattelusessiot)
 - `tutkinnot.ts` - Tutkinto-mallit
 - `common.ts` - Yhteiset vastausmallit, virheenkäsittely ja apu-tyypit
+- `language.ts` - `Kieli`-enum (fi, sv, en)
+- muut tiedostot (`istunto.ts`, `kayttaja.ts`, `raportit.ts`, `tilastot.ts`, `teema.ts`,
+  `llmAsetukset.ts`, `apiAvaimet.ts` ym.) - hallintanäkymän, raportoinnin ja istuntojen mallit
+
+Kaikki mallit viedään `index.ts`:n kautta.
 
 ## Käyttö
 
@@ -69,16 +74,19 @@ Kaikki mallit tukevat suomea (fi), ruotsia (sv) ja englantia (en) `Kieli`-enumin
 
 ## Buildaus
 
+Jaetut paketit rakennetaan yhdessä `shared/`-kansiosta:
+
 ```bash
-npm run build
+cd shared && bun install && bun run build
 ```
 
-Tämä kääntää TypeScriptin JavaScriptiksi `dist/`-hakemistoon.
+Tämä kääntää TypeScriptin JavaScriptiksi `dist/`-hakemistoon. Aja build aina skeemamuutoksen
+jälkeen, jotta sovellukset näkevät muutoksen.
 
 ## Kehitys
 
 ```bash
-npm run watch
+bun run watch
 ```
 
 Tämä seuraa muutoksia ja buildaa automaattisesti kehityksen aikana.

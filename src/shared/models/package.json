@@ -8,19 +8,25 @@
     "dist"
   ],
   "scripts": {
-    "build": "node build.js",
+    "build": "bun build.js",
     "watch": "tsc -b -w",
-    "prepublishOnly": "npm run build",
+    "prepublishOnly": "bun run build",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "format": "biome format --write .",
-    "check": "biome check --write ."
+    "biome": "biome check --write ."
   },
   "dependencies": {
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "glob": "^13.0.6",
+    "glob": "^14.0.4",
     "typescript": "5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.4.5",
+    "npm": "please-use-bun",
+    "pnpm": "please-use-bun",
+    "yarn": "please-use-bun"
   }
 }

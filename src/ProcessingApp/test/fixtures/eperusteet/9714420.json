@@ -1,0 +1,1070 @@
+{
+  "__note": "Puutarha-alan perustutkinto (OPH-7419-2025), aito ePerusteet-aineisto trimPerusteData-karsinnan jalkeen. Tutkinnon osien ammattitaitovaatimukset ja osoittamistavat on poistettu fixturen koon vuoksi; osaamisalat, tutkintonimikkeet ja rakennepuu ovat sellaisenaan. Asiakkaan testitapaus 'Ei viela valittu' -korjaukselle (TR-2.8 a/c): kolme osaamisalaa (1775 Kukka- ja puutarhakauppa, 1776 Puutarhatuotanto, 1777 Vihera-ala), joilla kullakin tasan 2 omaa pakollista osaa (103910-103915) eika yhtaan jaettua osaa. Yhteensa 32 osaa; ilman osaamisalavalintaa haastattelun rajaus jattaa 26 osaa, raportin valitsin sisallytaKaikkiIlmanValintaa kaikki 32, ja yksittainen osaamisala 28. Kaikki kolme nimikeparia viittaavat samaan nimikkeeseen 10078 (Puutarhuri) ja niilla on koodisto-tason osaamisalaArvo. Kaytetaan vain puhtaiden funktioiden testaamiseen; EI mukana TUTKINTO_CONFIG_FIXTURE-listassa.",
+  "id": 9714420,
+  "nimi": {
+    "fi": "Puutarha-alan perustutkinto",
+    "sv": "Grundexamen inom trädgårdsbranschen",
+    "en": "Vocational qualification in Horticulture"
+  },
+  "diaarinumero": "OPH-7419-2025",
+  "korvattavatDiaarinumerot": [
+    "OPH-5148-2021"
+  ],
+  "koulutukset": [
+    {
+      "koulutuskoodiArvo": "361201"
+    }
+  ],
+  "koulutustyyppi": "koulutustyyppi_1",
+  "voimassaoloAlkaa": 1785531600000,
+  "tila": "valmis",
+  "tutkintonimikkeet": [
+    {
+      "tutkintonimikeArvo": "10078",
+      "osaamisalaArvo": "1775",
+      "nimi": {
+        "fi": "Puutarhuri",
+        "sv": "Trädgårdsmästare",
+        "en": "Gardener"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10078",
+      "osaamisalaArvo": "1776",
+      "nimi": {
+        "fi": "Puutarhuri",
+        "sv": "Trädgårdsmästare",
+        "en": "Gardener"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10078",
+      "osaamisalaArvo": "1777",
+      "nimi": {
+        "fi": "Puutarhuri",
+        "sv": "Trädgårdsmästare",
+        "en": "Gardener"
+      }
+    }
+  ],
+  "osaamisalat": [
+    {
+      "arvo": "1776",
+      "nimi": {
+        "fi": "Puutarhatuotannon osaamisala",
+        "sv": "Kompetensområdet för trädgårdsproduktion",
+        "en": "Competence area of Horticulture"
+      }
+    },
+    {
+      "arvo": "1775",
+      "nimi": {
+        "fi": "Kukka- ja puutarhakaupan osaamisala",
+        "sv": "Kompetensområdet för blomster- och trädgårdshandel",
+        "en": "Competence area of Floristry and Horticultural Business"
+      }
+    },
+    {
+      "arvo": "1777",
+      "nimi": {
+        "fi": "Viheralan osaamisala",
+        "sv": "Kompetensområdet för grönsektorn",
+        "en": "Competence area of Landscape Industries"
+      }
+    }
+  ],
+  "tutkinnonOsat": [
+    {
+      "id": 6940766,
+      "koodiArvo": "103910",
+      "nimi": {
+        "fi": "Asiakaspalvelu ja myyntityö puutarha-alan myymälässä",
+        "sv": "Kundbetjäning och försäljning i en butik inom trädgårdsbranschen",
+        "en": "Customer service and sales work in a horticultural store"
+      }
+    },
+    {
+      "id": 6958225,
+      "koodiArvo": "103916",
+      "nimi": {
+        "fi": "Asiakkaiden neuvominen puutarhamyymälässä",
+        "sv": "Rådgivning till kunder i en trädgårdsbutik",
+        "en": "Advising customers in a garden centre"
+      }
+    },
+    {
+      "id": 6958226,
+      "koodiArvo": "103917",
+      "nimi": {
+        "fi": "Erityisviheralueiden kunnossapito",
+        "sv": "Underhåll av specialgrönområden",
+        "en": "Maintenance of special green areas"
+      }
+    },
+    {
+      "id": 6958227,
+      "koodiArvo": "103918",
+      "nimi": {
+        "fi": "Kasvillisuuden käyttö viheralueilla",
+        "sv": "Användning av vegetation på grönområden",
+        "en": "Use of vegetation in green areas"
+      }
+    },
+    {
+      "id": 6958228,
+      "koodiArvo": "103919",
+      "nimi": {
+        "fi": "Kasviryhmän  tuottaminen",
+        "sv": "Produktion av växtgrupp",
+        "en": "Production of a plant group"
+      }
+    },
+    {
+      "id": 6958229,
+      "koodiArvo": "103920",
+      "nimi": {
+        "fi": "Kukkasidontatöiden tekeminen",
+        "sv": "Blomsterbinderi",
+        "en": "Making flower arrangements"
+      }
+    },
+    {
+      "id": 6958460,
+      "koodiArvo": "103921",
+      "nimi": {
+        "fi": "Luonnon monimuotoisuutta tukeva puutarhanhoito",
+        "sv": "Trädgårdsskötsel som stöder naturens mångfald",
+        "en": "Gardening that supports biodiversity"
+      }
+    },
+    {
+      "id": 6958220,
+      "koodiArvo": "103911",
+      "nimi": {
+        "fi": "Myymälätyöskentely puutarha-alalla",
+        "sv": "Arbetet i en butik inom trädgårdsbranschen",
+        "en": "Working in a horticultural store"
+      }
+    },
+    {
+      "id": 6958462,
+      "koodiArvo": "103923",
+      "nimi": {
+        "fi": "Puutarha-alan myynti- ja tapahtumatilan järjestäminen",
+        "sv": "Att arrangera ett utrymme för försäljning och evenemang inom trädgårdsbranschen",
+        "en": "Organising a horticultural sales facility or event venue"
+      }
+    },
+    {
+      "id": 6940765,
+      "koodiArvo": "103909",
+      "nimi": {
+        "fi": "Puutarha-alan organisaatiossa toimiminen",
+        "sv": "Verksamhet i en organisation inom trädgårdsbranschen",
+        "en": "Working in a horticultural organisation"
+      }
+    },
+    {
+      "id": 6958461,
+      "koodiArvo": "103922",
+      "nimi": {
+        "fi": "Puutarha-alan tapahtumapalveluiden tuottaminen",
+        "sv": "Produktion av evenemangstjänster inom trädgårdsbranschen",
+        "en": "Producing event services in the horticultural sector"
+      }
+    },
+    {
+      "id": 6958221,
+      "koodiArvo": "103912",
+      "nimi": {
+        "fi": "Puutarhakasvien tuottaminen avomaalla",
+        "sv": "Produktion av trädgårdsväxter på friland",
+        "en": "Producing garden plants in the open field"
+      }
+    },
+    {
+      "id": 6958222,
+      "koodiArvo": "103913",
+      "nimi": {
+        "fi": "Puutarhakasvien tuottaminen katetuissa olosuhteissa",
+        "sv": "Produktion av trädgårdsväxter i täckta odlingar",
+        "en": "Producing garden plants in covered conditions"
+      }
+    },
+    {
+      "id": 6958464,
+      "koodiArvo": "103924",
+      "nimi": {
+        "fi": "Puutarhatuotteiden jatkojalosteiden tekeminen",
+        "sv": "Vidarebearbetning av trädgårdsprodukter",
+        "en": "Further processing of horticultural products"
+      }
+    },
+    {
+      "id": 7729479,
+      "koodiArvo": "103908",
+      "nimi": {
+        "fi": "Puutarhatöiden tekeminen",
+        "sv": "Trädgårdsarbeten",
+        "en": "Carrying out horticultural work"
+      }
+    },
+    {
+      "id": 6958465,
+      "koodiArvo": "103925",
+      "nimi": {
+        "fi": "Puuvartisten kasvien hoitaminen",
+        "sv": "Skötsel av vedartade växter",
+        "en": "Caring for woody plants"
+      }
+    },
+    {
+      "id": 6958466,
+      "koodiArvo": "103926",
+      "nimi": {
+        "fi": "Tilan koristelu kasvimateriaalilla",
+        "sv": "Dekorering av utrymmen med växtmaterial",
+        "en": "Decorating a space with plant material"
+      }
+    },
+    {
+      "id": 6958468,
+      "koodiArvo": "103927",
+      "nimi": {
+        "fi": "Viheralueiden kivitöiden tekeminen",
+        "sv": "Stenarbeten på grönområden",
+        "en": "Building stonework in green areas"
+      }
+    },
+    {
+      "id": 6958224,
+      "koodiArvo": "103915",
+      "nimi": {
+        "fi": "Viheralueiden kunnossapito",
+        "sv": "Underhåll av grönområden",
+        "en": "Maintenance of green areas"
+      }
+    },
+    {
+      "id": 6958469,
+      "koodiArvo": "103928",
+      "nimi": {
+        "fi": "Viheralueiden puutöiden tekeminen",
+        "sv": "Träarbeten på grönområden",
+        "en": "Performing woodwork in green areas"
+      }
+    },
+    {
+      "id": 6958223,
+      "koodiArvo": "103914",
+      "nimi": {
+        "fi": "Viheralueiden rakentaminen",
+        "sv": "Att bygga grönområden",
+        "en": "Building of green areas"
+      }
+    },
+    {
+      "id": 6979759,
+      "koodiArvo": "103929",
+      "nimi": {
+        "fi": "Viheralueiden ulkovarusteiden ja rakenteiden rakentaminen",
+        "sv": "Byggande av utomhusutrustning och konstruktioner på grönområden",
+        "en": "Building outdoor equipment and structures in green areas"
+      }
+    },
+    {
+      "id": 6958681,
+      "koodiArvo": "103930",
+      "nimi": {
+        "fi": "Vihersisustuskasvien istutus ja hoito",
+        "sv": "Plantering och skötsel av växter för gröninredning",
+        "en": "Planting and caring for indoor plants"
+      }
+    },
+    {
+      "id": 9806350,
+      "koodiArvo": "108350",
+      "nimi": {
+        "fi": "Huippuosaajana toimiminen",
+        "sv": "Arbete som kräver spetskompetens",
+        "en": "Working as a top expert"
+      }
+    },
+    {
+      "id": 9806437,
+      "koodiArvo": "108349",
+      "nimi": {
+        "fi": "Ilmastovastuullinen toiminta",
+        "sv": "Verksamhet med ansvar för klimatet",
+        "en": "Working with climate responsibility"
+      }
+    },
+    {
+      "id": 7875648,
+      "koodiArvo": "106734",
+      "nimi": {
+        "fi": "Kansainvälisessä työympäristössä toimiminen",
+        "sv": "Att fungera i en internationell arbetsmiljö",
+        "en": "Working in an international work environment"
+      }
+    },
+    {
+      "id": 7283254,
+      "koodiArvo": "106731",
+      "nimi": {
+        "fi": "Työpaikkaohjaajaksi valmentautuminen",
+        "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+        "en": "Workplace instructor training"
+      }
+    },
+    {
+      "id": 7306547,
+      "koodiArvo": "106732",
+      "nimi": {
+        "fi": "Yritystoiminnan suunnittelu",
+        "sv": "Planering av företagsverksamhet",
+        "en": "Planning a business"
+      }
+    },
+    {
+      "id": 7306545,
+      "koodiArvo": "106733",
+      "nimi": {
+        "fi": "Yrityksessä toimiminen",
+        "sv": "Arbeta i ett företag",
+        "en": "Working in an enterprise"
+      }
+    },
+    {
+      "id": 9692214,
+      "koodiArvo": "108356",
+      "nimi": {
+        "fi": "Matemaattis-luonnontieteellinen osaaminen",
+        "sv": "Kunnande i matematik och naturvetenskaper",
+        "en": "Mathematics and science competence"
+      }
+    },
+    {
+      "id": 9692295,
+      "koodiArvo": "108357",
+      "nimi": {
+        "fi": "Viestintä- ja vuorovaikutusosaaminen",
+        "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+        "en": "Communication and interaction competence"
+      }
+    },
+    {
+      "id": 9692824,
+      "koodiArvo": "108358",
+      "nimi": {
+        "fi": "Yhteiskunta- ja työelämäosaaminen",
+        "sv": "Kunnande om samhälle och arbetsliv",
+        "en": "Citizenship and working life competence"
+      }
+    }
+  ],
+  "suoritustavat": [
+    {
+      "suoritustapakoodi": "reformi",
+      "laajuusYksikko": "OSAAMISPISTE",
+      "rakenne": {
+        "rooli": "määritelty",
+        "nimi": {
+          "sv": "xx grundexamen"
+        },
+        "muodostumisSaanto": {
+          "laajuus": {
+            "minimi": 180,
+            "maksimi": 180
+          }
+        },
+        "osat": [
+          {
+            "rooli": "määritelty",
+            "nimi": {
+              "fi": "Ammatilliset tutkinnon osat",
+              "sv": "Yrkesinriktade examensdelar",
+              "en": "Vocational units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 145,
+                "maksimi": 145
+              }
+            },
+            "osat": [
+              {
+                "rooli": "määritelty",
+                "nimi": {
+                  "fi": "Pakolliset tutkinnon osat",
+                  "sv": "Obligatoriska examensdelar",
+                  "en": "Compulsory units"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 40,
+                    "maksimi": 40
+                  }
+                },
+                "osat": [
+                  {
+                    "_tutkinnonOsaViite": "9714364",
+                    "nimi": {
+                      "fi": "Puutarhatöiden tekeminen",
+                      "sv": "Trädgårdsarbeten"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714365",
+                    "nimi": {
+                      "fi": "Puutarha-alan organisaatiossa toimiminen",
+                      "sv": "Verksamhet i en organisation inom trädgårdsbranschen"
+                    }
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Kukka- ja puutarhakaupan osaamisala",
+                  "sv": "Kompetensområdet för blomster- och trädgårdshandel",
+                  "en": "Competence area of Floristry and Horticultural Business"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1775"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 60,
+                    "maksimi": 60
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "määritelty",
+                    "nimi": {
+                      "fi": "Pakolliset tutkinnon osat",
+                      "sv": "Obligatoriska examensdelar",
+                      "en": "Compulsory units"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 60,
+                        "maksimi": 60
+                      }
+                    },
+                    "osat": [
+                      {
+                        "_tutkinnonOsaViite": "9714366",
+                        "nimi": {
+                          "fi": "Asiakaspalvelu ja myyntityö puutarha-alan myymälässä",
+                          "sv": "Kundbetjäning och försäljning i en butik inom trädgårdsbranschen"
+                        }
+                      },
+                      {
+                        "_tutkinnonOsaViite": "9714367",
+                        "nimi": {
+                          "fi": "Myymälätyöskentely puutarha-alalla",
+                          "sv": "Arbetet i en butik inom trädgårdsbranschen"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Puutarhatuotannon osaamisala",
+                  "sv": "Kompetensområdet för trädgårdsproduktion",
+                  "en": "Competence area of Horticulture"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1776"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 60,
+                    "maksimi": 60
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "määritelty",
+                    "nimi": {
+                      "fi": "Pakolliset tutkinnon osat",
+                      "sv": "Obligatoriska examensdelar",
+                      "en": "Compulsory units"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 60,
+                        "maksimi": 60
+                      }
+                    },
+                    "osat": [
+                      {
+                        "_tutkinnonOsaViite": "9714368",
+                        "nimi": {
+                          "fi": "Puutarhakasvien tuottaminen avomaalla",
+                          "sv": "Produktion av trädgårdsväxter på friland"
+                        }
+                      },
+                      {
+                        "_tutkinnonOsaViite": "9714369",
+                        "nimi": {
+                          "fi": "Puutarhakasvien tuottaminen katetuissa olosuhteissa",
+                          "sv": "Produktion av trädgårdsväxter i täckta odlingar"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Viheralan osaamisala",
+                  "sv": "Kompetensområdet för grönsektorn",
+                  "en": "Competence area of Landscape Industries"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1777"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 60,
+                    "maksimi": 60
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "määritelty",
+                    "nimi": {
+                      "fi": "Pakolliset tutkinnon osat",
+                      "sv": "Obligatoriska examensdelar",
+                      "en": "Compulsory units"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 60,
+                        "maksimi": 60
+                      }
+                    },
+                    "osat": [
+                      {
+                        "_tutkinnonOsaViite": "9714370",
+                        "nimi": {
+                          "fi": "Viheralueiden rakentaminen",
+                          "sv": "Att bygga grönområden"
+                        }
+                      },
+                      {
+                        "_tutkinnonOsaViite": "9714371",
+                        "nimi": {
+                          "fi": "Viheralueiden kunnossapito",
+                          "sv": "Underhåll av grönområden"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "määritelty",
+                "nimi": {
+                  "fi": "Valinnaiset tutkinnon osat",
+                  "sv": "Valbara examensdelar",
+                  "en": "Optional units"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 45,
+                    "maksimi": 45
+                  }
+                },
+                "osat": [
+                  {
+                    "_tutkinnonOsaViite": "9714372",
+                    "nimi": {
+                      "fi": "Asiakkaiden neuvominen puutarhamyymälässä",
+                      "sv": "Rådgivning till kunder i en trädgårdsbutik"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714373",
+                    "nimi": {
+                      "fi": "Erityisviheralueiden kunnossapito",
+                      "sv": "Underhåll av specialgrönområden"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714374",
+                    "nimi": {
+                      "fi": "Kasvillisuuden käyttö viheralueilla",
+                      "sv": "Användning av vegetation på grönområden"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714375",
+                    "nimi": {
+                      "fi": "Kasviryhmän  tuottaminen",
+                      "sv": "Produktion av växtgrupp"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714376",
+                    "nimi": {
+                      "fi": "Kukkasidontatöiden tekeminen",
+                      "sv": "Blomsterbinderi"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714377",
+                    "nimi": {
+                      "fi": "Luonnon monimuotoisuutta tukeva puutarhanhoito",
+                      "sv": "Trädgårdsskötsel som stöder naturens mångfald"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714378",
+                    "nimi": {
+                      "fi": "Puutarha-alan tapahtumapalveluiden tuottaminen",
+                      "sv": "Produktion av evenemangstjänster inom trädgårdsbranschen"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714379",
+                    "nimi": {
+                      "fi": "Puutarha-alan myynti- ja tapahtumatilan järjestäminen",
+                      "sv": "Att arrangera ett utrymme för försäljning och evenemang inom trädgårdsbranschen"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714380",
+                    "nimi": {
+                      "fi": "Puutarhatuotteiden jatkojalosteiden tekeminen",
+                      "sv": "Vidarebearbetning av trädgårdsprodukter"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714381",
+                    "nimi": {
+                      "fi": "Puuvartisten kasvien hoitaminen",
+                      "sv": "Skötsel av vedartade växter"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714382",
+                    "nimi": {
+                      "fi": "Tilan koristelu kasvimateriaalilla",
+                      "sv": "Dekorering av utrymmen med växtmaterial"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714383",
+                    "nimi": {
+                      "fi": "Viheralueiden kivitöiden tekeminen",
+                      "sv": "Stenarbeten på grönområden"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714384",
+                    "nimi": {
+                      "fi": "Viheralueiden puutöiden tekeminen",
+                      "sv": "Träarbeten på grönområden"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714385",
+                    "nimi": {
+                      "fi": "Viheralueiden ulkovarusteiden ja rakenteiden rakentaminen",
+                      "sv": "Byggande av utomhusutrustning och konstruktioner på grönområden"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714386",
+                    "nimi": {
+                      "fi": "Vihersisustuskasvien istutus ja hoito",
+                      "sv": "Plantering och skötsel av växter för gröninredning"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9818596",
+                    "nimi": {
+                      "fi": "Huippuosaajana toimiminen",
+                      "sv": "Arbete som kräver spetskompetens",
+                      "en": "Working as a top expert"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9818598",
+                    "nimi": {
+                      "fi": "Ilmastovastuullinen toiminta",
+                      "sv": "Verksamhet med ansvar för klimatet",
+                      "en": "Working with climate responsibility"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714389",
+                    "nimi": {
+                      "fi": "Kansainvälisessä työympäristössä toimiminen",
+                      "sv": "Att fungera i en internationell arbetsmiljö",
+                      "en": "Working in an international work environment"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714390",
+                    "nimi": {
+                      "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                      "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                      "en": "Workplace instructor training"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714391",
+                    "nimi": {
+                      "fi": "Yrityksessä toimiminen",
+                      "sv": "Arbeta i ett företag",
+                      "en": "Working in an enterprise"
+                    }
+                  },
+                  {
+                    "_tutkinnonOsaViite": "9714392",
+                    "nimi": {
+                      "fi": "Yritystoiminnan suunnittelu",
+                      "sv": "Planering av företagsverksamhet",
+                      "en": "Planning a business"
+                    }
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Tämän tutkinnon toisen osaamisalan pakollinen tutkinnon osa",
+                      "sv": "En obligatorisk examensdel från ett annat kompetensområde inom denna examen",
+                      "en": "A compulsory unit from another competence area in this qualification"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 30,
+                        "maksimi": 30
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                      "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                      "en": "A unit based on local competence requirements"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                      "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                      "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Korkeakouluopinnot",
+                      "sv": "Högskolestudier",
+                      "en": "Studies in higher education"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 5,
+                        "maksimi": 15
+                      }
+                    },
+                    "osat": []
+                  },
+                  {
+                    "rooli": "määrittelemätön",
+                    "nimi": {
+                      "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                      "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                      "en": "Parts of common units, general upper secondary studies or other studies supporting capacities for further studies"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 1,
+                        "maksimi": 25
+                      }
+                    },
+                    "osat": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "rooli": "vieras",
+            "nimi": {
+              "fi": "Yhteiset tutkinnon osat",
+              "sv": "Gemensamma examensdelar",
+              "en": "Common units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 35
+              }
+            },
+            "osat": [
+              {
+                "_tutkinnonOsaViite": "9818270",
+                "nimi": {
+                  "fi": "Viestintä- ja vuorovaikutusosaaminen",
+                  "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+                  "en": "Communication and interaction competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9818268",
+                "nimi": {
+                  "fi": "Matemaattis-luonnontieteellinen osaaminen",
+                  "sv": "Kunnande i matematik och naturvetenskaper",
+                  "en": "Mathematics and science competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9818272",
+                "nimi": {
+                  "fi": "Yhteiskunta- ja työelämäosaaminen",
+                  "sv": "Kunnande om samhälle och arbetsliv",
+                  "en": "Citizenship and working life competence"
+                }
+              },
+              {
+                "rooli": "määrittelemätön",
+                "nimi": {
+                  "fi": "Yhteisten tutkinnon osien valinnaiset osaamistavoitteet",
+                  "sv": "Valbara mål för kunnandet inom gemensamma examensdelar (8 kp inom svenskspråkig yrkesutbildning).",
+                  "en": "Optional targeted learning outcomes of common units"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 9
+                  }
+                },
+                "osat": []
+              }
+            ]
+          }
+        ]
+      },
+      "tutkinnonOsaViitteet": [
+        {
+          "id": 9714392,
+          "_tutkinnonOsa": "7306547",
+          "laajuus": 15,
+          "jarjestys": 27
+        },
+        {
+          "id": 9714379,
+          "_tutkinnonOsa": "6958462",
+          "laajuus": 15,
+          "jarjestys": 8
+        },
+        {
+          "id": 9714386,
+          "_tutkinnonOsa": "6958681",
+          "laajuus": 15,
+          "jarjestys": 22
+        },
+        {
+          "id": 9714391,
+          "_tutkinnonOsa": "7306545",
+          "laajuus": 15,
+          "jarjestys": 28
+        },
+        {
+          "id": 9714380,
+          "_tutkinnonOsa": "6958464",
+          "laajuus": 15,
+          "jarjestys": 13
+        },
+        {
+          "id": 9714378,
+          "_tutkinnonOsa": "6958461",
+          "laajuus": 15,
+          "jarjestys": 10
+        },
+        {
+          "id": 9714373,
+          "_tutkinnonOsa": "6958226",
+          "laajuus": 15,
+          "jarjestys": 2
+        },
+        {
+          "id": 9714371,
+          "_tutkinnonOsa": "6958224",
+          "laajuus": 30,
+          "jarjestys": 18
+        },
+        {
+          "id": 9714381,
+          "_tutkinnonOsa": "6958465",
+          "laajuus": 15,
+          "jarjestys": 15
+        },
+        {
+          "id": 9714389,
+          "_tutkinnonOsa": "7875648",
+          "laajuus": 15,
+          "jarjestys": 25
+        },
+        {
+          "id": 9818270,
+          "_tutkinnonOsa": "9692295",
+          "laajuus": 11,
+          "jarjestys": 30
+        },
+        {
+          "id": 9714367,
+          "_tutkinnonOsa": "6958220",
+          "laajuus": 30,
+          "jarjestys": 7
+        },
+        {
+          "id": 9818596,
+          "_tutkinnonOsa": "9806350",
+          "laajuus": 15,
+          "jarjestys": 23
+        },
+        {
+          "id": 9714382,
+          "_tutkinnonOsa": "6958466",
+          "laajuus": 15,
+          "jarjestys": 16
+        },
+        {
+          "id": 9714390,
+          "_tutkinnonOsa": "7283254",
+          "laajuus": 5,
+          "jarjestys": 26
+        },
+        {
+          "id": 9714365,
+          "_tutkinnonOsa": "6940765",
+          "laajuus": 15,
+          "jarjestys": 9
+        },
+        {
+          "id": 9714385,
+          "_tutkinnonOsa": "6979759",
+          "laajuus": 15,
+          "jarjestys": 21
+        },
+        {
+          "id": 9714372,
+          "_tutkinnonOsa": "6958225",
+          "laajuus": 15,
+          "jarjestys": 1
+        },
+        {
+          "id": 9818272,
+          "_tutkinnonOsa": "9692824",
+          "laajuus": 9,
+          "jarjestys": 31
+        },
+        {
+          "id": 9714369,
+          "_tutkinnonOsa": "6958222",
+          "laajuus": 30,
+          "jarjestys": 12
+        },
+        {
+          "id": 9714376,
+          "_tutkinnonOsa": "6958229",
+          "laajuus": 15,
+          "jarjestys": 5
+        },
+        {
+          "id": 9714364,
+          "_tutkinnonOsa": "7729479",
+          "laajuus": 25,
+          "jarjestys": 14
+        },
+        {
+          "id": 9714384,
+          "_tutkinnonOsa": "6958469",
+          "laajuus": 15,
+          "jarjestys": 19
+        },
+        {
+          "id": 9714375,
+          "_tutkinnonOsa": "6958228",
+          "laajuus": 15,
+          "jarjestys": 4
+        },
+        {
+          "id": 9818268,
+          "_tutkinnonOsa": "9692214",
+          "laajuus": 6,
+          "jarjestys": 29
+        },
+        {
+          "id": 9714368,
+          "_tutkinnonOsa": "6958221",
+          "laajuus": 30,
+          "jarjestys": 11
+        },
+        {
+          "id": 9714366,
+          "_tutkinnonOsa": "6940766",
+          "laajuus": 30,
+          "jarjestys": 0
+        },
+        {
+          "id": 9714383,
+          "_tutkinnonOsa": "6958468",
+          "laajuus": 15,
+          "jarjestys": 17
+        },
+        {
+          "id": 9714374,
+          "_tutkinnonOsa": "6958227",
+          "laajuus": 15,
+          "jarjestys": 3
+        },
+        {
+          "id": 9714377,
+          "_tutkinnonOsa": "6958460",
+          "laajuus": 15,
+          "jarjestys": 6
+        },
+        {
+          "id": 9714370,
+          "_tutkinnonOsa": "6958223",
+          "laajuus": 30,
+          "jarjestys": 20
+        },
+        {
+          "id": 9818598,
+          "_tutkinnonOsa": "9806437",
+          "laajuus": 15,
+          "jarjestys": 24
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,21 @@
  */
 
 export default {
+  errors: {
+    forbidden: {
+      title: "Ei käyttöoikeutta",
+      body: "Tunnuksellasi ei ole oikeutta käyttää Aimoa. Jos uskot, että tämän pitäisi onnistua, ole yhteydessä ylläpitoon. Voit myös kirjautua ulos ja yrittää toisella tunnuksella.",
+    },
+    notFound: {
+      title: "404",
+      body: "Pyydettyä sivua ei löytynyt.",
+    },
+    generic: {
+      title: "Jokin meni vikaan",
+      body: "Tapahtui odottamaton virhe. Yritä uudelleen.",
+    },
+    backToHome: "Palaa etusivulle",
+  },
   preInformation: {
     basicInfoTitle: "Suoritettava tutkinto",
   },
@@ -45,6 +60,27 @@ export default {
       text: "Et voi palata haastatteluun sen jälkeen, kun raportti on luotu. Jos haluat muokata tietoja, sinun täytyy aloittaa haastattelu alusta.",
       confirm: "Lopeta ja luo raportti",
     },
+    tallennaKysely: {
+      title: "Haluatko poistua kyselystä?",
+      text: "Vastauksesi tallentuvat automaattisesti, joten voit jatkaa keskeneräistä kyselyä myöhemmin Omat tiedot -näkymästä.",
+      exit: "Poistu",
+    },
+    tallennusEpaonnistui: {
+      title: "Tallennus epäonnistui",
+      text: "Viimeisimpiä muutoksiasi ei voitu tallentaa. Voit yrittää uudelleen tai poistua, jolloin viimeisimmät muutokset menetetään. Aiemmin tallentuneet vastaukset säilyvät.",
+      exitWithoutSave: "Poistu tallentamatta",
+      retry: "Yritä uudelleen",
+    },
+    korvaaLuonnos: {
+      title: "Korvataanko aiempi luonnos?",
+      text: "Sinulla on jo tallennettu keskeneräinen kysely. Uuden kyselyn aloittaminen poistaa aiemman luonnoksen pysyvästi.",
+      confirm: "Aloita uusi ja korvaa",
+    },
+    korvaaRaportti: {
+      title: "Korvataanko aiempi raportti?",
+      text: "Sinulla on jo aiemmin luotu raportti. Uuden kyselyn aloittaminen ja sen valmistuminen korvaa aiemman raportin pysyvästi.",
+      confirm: "Aloita uusi kysely",
+    },
   },
   button: {
     startInterview: "Aloita haastattelu",
@@ -60,6 +96,7 @@ export default {
     step_navigation: "Sivunavigointi",
     banner: "Ylätunniste",
     main_content: "Pääsisältö",
+    adminLink: "Avaa hallintakäyttöliittymä uudessa välilehdessä",
   },
   status: {
     in_progress: "kesken",
@@ -69,19 +106,152 @@ export default {
   tutkinto: {
     heading: "Tutkinnon valinta",
     select: "Valitse tutkinto, jota olet suorittamassa",
+    search: "Hae tutkintoa",
+    searchPlaceholder: "Kirjoita tutkinnon tai tutkintonimikkeen nimi",
+    noMatches: "Hakua vastaavia tutkintoja ei löytynyt.",
+    noneConfigured: "Tutkintoja ei määritelty, ole yhteydessä järjestelmän ylläpitäjään",
+    voimaantulo: "Voimaantulo: {{date}}",
+    avaaEperusteet: "Avaa ePerusteissa",
+    avaaTotsu: "Avaa toteuttamissuunnitelma",
+    reload: "Lataa tutkinnot uudelleen",
+    profiiliHeading: "Profiili *",
+    profiiliPlaceholder: "Valitse profiili",
+    osaamisalaHeading: "Osaamisala *",
+    osaamisalaPlaceholder: "Valitse osaamisala",
+    osaamisalaNotYet: "Ei vielä valittu",
+    tutkintonimikeHeading: "Tutkintonimike *",
+    tutkintonimikePlaceholder: "Valitse tutkintonimike",
+    tutkintonimikeNotYet: "Ei vielä valittu",
     loading: "Ladataan tutkintotietoja",
     loadError:
       "Tutkintojen lataus epäonnistui. Yritä uudelleen ja jos vika ei korjaannu, ole yhteydessä ylläpitoon.",
     errors: {
       required: "Valitse tutkinto",
+      profiiliRequired: "Valitse profiili",
+      osaamisalaRequired:
+        "Valitse osaamisala (myös \u201cEi vielä valittu\u201d on kelvollinen valinta)",
+      tutkintonimikeRequired: "Valitse tutkintonimike",
     },
+  },
+  aloitus: {
+    title: "Aimo - AI M\u00e4 osaan!",
+    welcome:
+      "Tervetuloa k\u00e4ytt\u00e4m\u00e4\u00e4n Aimo-sovellusta! Aimon avulla voit selvitt\u00e4\u00e4, mit\u00e4 aiempaa osaamista sinulla on ja miten osaaminen liittyy nyt aloittamaasi tutkintoon.",
+    upnIntro: "Olet kirjautunut sis\u00e4\u00e4n tunnuksella:",
+    continue: "Jatka",
+    languageGroupLabel: "Kielen valinta",
+  },
+  omatTiedot: {
+    title: "Omat tiedot",
+    startNew: "Aloita uusi kysely",
+    loadError:
+      "Omien tietojesi lataaminen epäonnistui. Palvelu voi olla hetkellisesti poissa käytöstä. Yritä uudelleen hetken kuluttua.",
+    cards: {
+      osaamisala: "Osaamisala: {{name}}",
+      luonnos: {
+        heading: "Keskeneräinen kysely",
+        updatedAt: "Päivitetty {{date}}",
+        expiresAt: "Poistuu {{date}}",
+        continue: "Jatka kyselyä",
+      },
+      raportti: {
+        heading: "Aiempi raportti",
+        createdAt: "Luotu {{date}}",
+        expiresAt: "Poistuu {{date}}",
+        open: "Avaa raportti",
+      },
+    },
+  },
+  aloitaKysely: {
+    title: "Aloita kysely",
+    languageHeading: "Valitse kyselyn kieli",
+    lockWarning:
+      "Huom. Kun aloitat kyselyn, kieli lukitaan koko kyselyn osalta. Raportti on lopulta saatavilla kaikilla kielillä automaattikäännösten avulla.",
+    start: "Aloita",
+  },
+  esitaytto: {
+    ilmoitus:
+      "Esitiedot on esitäytetty aiemmasta kyselystäsi. Tarkista tiedot ja muokkaa niitä tarvittaessa.",
+    ilmoitusPaivalla:
+      "Esitiedot on esitäytetty aiemmasta kyselystäsi {{paiva}}. Tarkista tiedot ja muokkaa niitä tarvittaessa.",
+    sulje: "Sulje ilmoitus",
+  },
+  opintopolku: {
+    heading: "Hae tiedot Oma Opintopolku -palvelusta",
+    intro:
+      'Voit hakea opintotiedot suoraan <palvelu>Oma Opintopolku</palvelu> -palvelusta. Kirjaudu palveluun ja luo linkki omiin tietoihisi. Kopioi linkki alla olevaan kenttään ja valitse "Hae tiedot". Sovellus täyttää automaattisesti linkin kautta saatavilla olevat opintotiedot. Tarkista tiedot ja täydennä tarvittaessa puuttuvat kohdat.',
+    aiemminHaettu:
+      "Opintotietosi on haettu Oma Opintopolku -palvelusta {{paiva}}. Jos tietoihin on tullut muutoksia sen jälkeen, hae ne uudelleen.",
+    helpLink: "Ohje jakolinkin luomiseen",
+    helpLinkUrl: "https://opintopolku.fi/oma-opintopolku/",
+    linkLabel: "Oma Opintopolku -linkki",
+    linkPlaceholder: "https://opintopolku.fi/koski/opinnot/...",
+    linkValidationError:
+      "Tarkista linkki. Sen tulee alkaa https://opintopolku.fi/koski/opinnot/ ja sisältää kelvollinen tunniste.",
+    fetch: "Hae tiedot",
+    clear: "Tyhjennä lomake",
+    cancel: "Peruuta",
+    reportSource: "Lähde: Oma Opintopolku",
+    koulutustyyppi: {
+      peruskoulu: "Peruskoulu",
+      ammatillinenKoulutus: "Ammatillinen koulutus",
+      lukio: "Lukio",
+      ammattikorkeakoulu: "Ammattikorkeakoulu",
+      yliopisto: "Yliopisto",
+    },
+    riviTila: {
+      valmistunut: "Valmistunut",
+      kesken: "Kesken",
+      keskeytynyt: "Keskeytynyt",
+      osittain: "Suoritettu osittain",
+    },
+    suorituksenOsuus: {
+      alle_puolet: "Suoritettu alle puolet",
+      noin_puolet: "Suoritettu noin puolet",
+      yli_puolet: "Suoritettu yli puolet",
+    },
+    status: {
+      loading: "Haetaan tietoja Oma Opintopolku -palvelusta…",
+      success: {
+        title: "Tiedot haettu onnistuneesti",
+        subTitle: "Haetut opintosuoritukset:",
+        skipped: "Ohitetut suoritukset: {{lista}}",
+      },
+      error: {
+        title: "Tietojen hakeminen ei onnistunut",
+        vanhentunut:
+          "Linkki on vanhentunut tai virheellinen. Luo uusi jakolinkki Oma Opintopolku -palvelussa ja yritä uudelleen.",
+        validointi: "Linkki ei kelpaa. Tarkista, että liitit oikean Oma Opintopolku -jakolinkin.",
+        verkko:
+          "Tietojen hakeminen ei onnistunut yhteysongelman vuoksi. Yritä hetken kuluttua uudelleen.",
+        skeema: "Palvelusta saatua tietoa ei voitu lukea. Yritä uudelleen tai täytä tiedot käsin.",
+        tuntematon: "Tietojen hakeminen ei onnistunut. Yritä uudelleen tai täytä tiedot käsin.",
+      },
+    },
+    clearConfirm: {
+      title: "Tyhjennetäänkö lomake?",
+      text: "Tällöin haetut opintotiedot poistuvat ja sinun täytyy hakea ne uudelleen tarvittaessa.",
+      confirm: "Tyhjennä",
+    },
+  },
+  userMenu: {
+    openMenu: "Avaa käyttäjävalikko",
+    languageHeading: "Kieli",
+    logout: "Kirjaudu ulos",
+  },
+  autosave: {
+    saved: "Tallennettu",
+    failed: "Tallennus epäonnistui",
+  },
+  snackbar: {
+    logoutComingSoon: "Kirjautuminen on simuloitu — toiminto ei ole vielä käytössä.",
   },
   tietoja: {
     title: "Aimo - Osaamisen tunnistaminen",
     p1: "Aimon käyttö alkaa esitietolomakkeen täyttämisellä. Täytä lomakkeelle huolellisesti kaikki tiedot aiemmasta koulutuksesta ja työkokemuksesta.",
-    p2: "Seuraavassa vaiheessa Aimo haastattelee sinua ja tarkentaa tietoja, joita olet antanut esitietolomakkeella. Et voi täydentää esitietolomaketta aloitettuasi haastattelun.",
+    p2: "Seuraavassa vaiheessa Aimo haastattelee sinua ja tarkentaa tietoja, joita olet antanut esitietolomakkeella. Et voi täydentää esitietolomaketta aloitettuasi haastattelun, mutta antamasi esitiedot tallentuvat Aimo-sovellukseen.",
     p3: "Kun haastattelu päättyy, Aimo luo sinulle osaamisraportin. Voit käyttää osaamisraporttia oman opintopolkusi suunnittelussa yhdessä opettajan kanssa. Osaamisraportti auttaa sinua myös ymmärtämään tutkinnon rakennetta ja tunnistamaan omia vahvuuksia.",
-    p4: "Kun olet valmis, muista tallentaa raportti omiin tiedostoihin ja jaa se opettajalle saamiesi ohjeiden mukaan.",
+    p4: "Kun olet valmis, muista tallentaa raportti omiin tiedostoihin ja jaa se opettajalle saamiesi ohjeiden mukaan. Viimeisin raporttisi tallentuu Aimo-sovellukseen.",
     start: "Aloita",
   },
   stage: {
@@ -91,6 +261,7 @@ export default {
   },
   stageStep: {
     Aloitus: "Aloitus",
+    SuoritettavaTutkinto: "Suoritettava tutkinto",
     Opinnot: "Opinnot",
     LuvatKortit: "Luvat ja kortit",
     Työkokemus: "Työkokemus",
@@ -100,6 +271,8 @@ export default {
     typing: "Aimo kirjoittaa",
     topicError: "Haastattelun aiheita ei voitu ladata.",
     suggestionError: "Ehdotuksen haku epäonnistui",
+    loadError:
+      "Haastattelun aloittaminen epäonnistui. Yritä uudelleen ja jos vika ei korjaannu, ole yhteydessä ylläpitoon.",
     send: "Lähetä",
     inputPlaceholder: "Kirjoita viesti...",
     inputHelp: "Enter lähettää viestin. Shift+Enter lisää rivinvaihdon.",
@@ -121,6 +294,7 @@ export default {
   raportti: {
     loading: {
       title: "Odota, raporttia luodaan...",
+      titleStored: "Avataan raporttia...",
       note: "Tässä voi kestää noin 90 sekuntia. Odota rauhassa, älä sulje tai lataa sivua uudelleen!",
     },
     errorTitle: "Jokin meni vikaan",
@@ -133,19 +307,33 @@ export default {
       title: "Valmis!",
       opened: "Raportti on avattu uudelle välilehdelle.",
       reminder:
-        "Tällä sivulla voit tutkia Aimo-raporttiasi. Voit avata raportin PDF-muodossa ja tallentaa sen. Et voi palata tähän näkymään, jos suljet ikkunan tai lataat ikkunan uudelleen.",
+        "Tällä sivulla voit tutkia Aimo-raporttiasi. Voit avata raportin PDF-muodossa ja tallentaa sen omiin tiedostoihisi. Viimeisin raporttisi tallentuu Aimo-sovellukseen.",
       newReport:
         "Puuttuuko raportista tietoja? Voit luoda uuden raportin palaamalla esitietolomakkeelle. Silloin sinun täytyy aloittaa Aimon haastattelu alusta.",
       openReport: "Avaa PDF",
     },
     preview: "Esikatselu (JSON)",
     back: "Palaa ja luo uusi raportti",
+    pdf: {
+      avaaTiedostonaTitle: "Avaa tiedostona",
+      kieliLabel: "Kieli",
+      kieliOptions: {
+        fi: "suomi",
+        sv: "ruotsi",
+        en: "englanti",
+      },
+      alkuperaisenKielenHuomautus:
+        "Tekoälyn muodostamat analyysit on käännetty valitulle kielelle automaattisesti alkuperäisestä haastattelukielestä ({{alkuperainenKieli}}), joten yksittäisissä ilmaisuissa voi olla pieniä eroja.",
+    },
   },
   raporttiPdf: {
     header: {
       subtitle:
-        "Opiskelijan osaaminen suhteessa tutkinnon osien ammattitaitovaatimuksiin ja osaamistavoitteisiin: raportti",
-      degree: "Suoritettava tutkinto",
+        "Opiskelijan osaaminen suhteessa tutkinnon osien ammattitaitovaatimuksiin ja osaamistavoitteisiin",
+      degree: "Tutkinto",
+      osaamisala: "Osaamisala",
+      osaamisalaEiValittu: "Ei vielä valittu",
+      tutkintonimike: "Tutkintonimike",
     },
     title: "Raportti",
     ostuRaporttiTitle: "Aimo-raportti",
@@ -154,6 +342,8 @@ export default {
       aiempi: "Aiempi osaaminen",
       compared: "Osaaminen suhteessa tutkintoon",
     },
+    osaamisalaEiValittuHuomautus:
+      "Osaamisalaa ei ole vielä valittu, joten raportilla näkyvät kaikkien osaamisalojen pakolliset tutkinnon osat. Opiskelija suorittaa lopulta yhden osaamisalan osat, joten osaamispisteiden yhteismäärä on tutkinnon laajuutta suurempi.",
     legend: {
       osaamista: "osaamista",
       jonkinVerran: "jonkin verran osaamista",
@@ -164,6 +354,24 @@ export default {
       osaamista: "Tutkinnon osat, joissa osaamista:",
       jonkinVerran: "Tutkinnon osat, joissa jonkin verran osaamista:",
       eiTunnistettu: "Tutkinnon osat, joissa ei tunnistettu osaamista:",
+    },
+    analyysiKategoriat: {
+      tyokokemus: "Työkokemus",
+      opinnot: "Opinnot",
+      harrastukset: "Harrastukset",
+    },
+    yto: {
+      lahteet: "Yhteisten tutkinnon osien tunnistus perustuu opintoihin: {{lahteet}}.",
+      lahdeTyyppi: {
+        lukio: "Lukio-opinnot",
+        ammatillinen_pt: "Ammatillinen perustutkinto",
+      },
+      valmistui: "valmistunut {{vuosi}}",
+      aloitettu: "aloitettu {{vuosi}}",
+      taydennysSelite:
+        "osaaminen vastaa osa-aluetta, mutta osa osaamistavoitteista jää täydennettäväksi",
+      tunnistamattaHuomautus:
+        "Aimo-sovellus tunnistaa yhteisiin tutkinnon osiin liittyvää osaamista vain lukio-opinnoista tai aiemmista ammatillisen perustutkinnon opinnoista, jos tiedot on tuotu Oma Opintopolku -palvelun kautta.",
     },
     priorStudies: {
       title: "Opinnot",
@@ -205,6 +413,8 @@ export default {
     no: "Ei",
     retry: "Yritä uudelleen",
     required: "pakollinen",
+    opensInNewTab: "avautuu uuteen välilehteen",
+    eiArkaluonteisiaTietoja: "Älä kirjoita terveystietoja tai muita arkaluonteisia tietoja.",
     error: {
       generic: "Jokin meni vikaan. Yritä uudelleen.",
     },
@@ -475,15 +685,17 @@ export default {
   },
   yhteenveto: {
     title: "Hienoa! Olet nyt valmis haastatteluun.",
-    lead: "Haastattelussa Aimo kysyy sinulta lisäkysymyksiä. Tarkista esitietolomakkeelle syöttämäsi tiedot. Haastattelu suunnitellaan antamiesi tietojen perusteella. Et voi palata esitietolomakkeelle haastattelun aloittamisen jälkeen.",
+    lead: "Tarkista esitietolomakkeelle syöttämäsi tiedot. Et voi palata esitietolomakkeelle haastattelun aloittamisen jälkeen. Haastattelu suunnitellaan antamiesi tietojen perusteella. Haastattelussa Aimo kysyy sinulta lisäkysymyksiä.",
     cardTitle: "Yhteenveto esitiedoista",
     basicInfo: "Suoritettava tutkinto",
     degree: "Suoritettava tutkinto",
+    osaamisala: "Osaamisala",
+    tutkintonimike: "Tutkintonimike",
     empty: {
       degree: "Tutkintoa ei ole valittu.",
-      opinnot: "Et ole lisännyt opintoja.",
-      tyokokemus: "Et ole lisännyt työkokemusta.",
-      kortit: "Et ole lisännyt lupia tai kortteja.",
+      opinnot: "Opiskelija ei ole lisännyt opintoja.",
+      tyokokemus: "Opiskelija ei ole lisännyt työkokemusta.",
+      kortit: "Opiskelija ei ole lisännyt lupia tai kortteja.",
     },
     opinnot: "Opinnot",
     tyokokemus: "Työkokemus",

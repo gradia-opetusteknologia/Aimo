@@ -1,0 +1,2445 @@
+{
+  "__note": "Metsaalan perustutkinto (OPH-7050-2025), aito ePerusteet-aineisto trimPerusteData-karsinnan jalkeen. Tutkinnon osien ammattitaitovaatimukset ja osoittamistavat on poistettu fixturen koon vuoksi; osaamisalat, tutkintonimikkeet ja rakennepuu ovat sellaisenaan. Reunatapaus: kaikilla kuudella tutkintonimikkeella on osaamisalaArvo=null, mutta rakennepuu kytkee ne yksiselitteisesti: rooli=osaamisala -> rooli=tutkintonimike (tutkintonimike.arvo). Metsakoneenkuljetuksen osaamisalalla (1773) on kolme nimiketta. Lisaksi sama tutkinnon osa on osaamisalasta riippuen pakollinen tai valinnainen (esim. Metsakoneen huolto ja korjaus). Kaytetaan vain puhtaiden funktioiden testaamiseen; EI mukana TUTKINTO_CONFIG_FIXTURE-listassa.",
+  "id": 9722708,
+  "nimi": {
+    "fi": "Metsäalan perustutkinto",
+    "sv": "Grundexamen inom skogsbranschen",
+    "en": "Vocational qualification in Forestry"
+  },
+  "diaarinumero": "OPH-7050-2025",
+  "korvattavatDiaarinumerot": [
+    "OPH-2882-2023"
+  ],
+  "koulutukset": [
+    {
+      "koulutuskoodiArvo": "361301"
+    }
+  ],
+  "koulutustyyppi": "koulutustyyppi_1",
+  "voimassaoloAlkaa": 1785531600000,
+  "tila": "valmis",
+  "suorittaneenOsaaminen": {
+    "fi": "<p>Metsäalan perustutkinnon suorittaneella on laaja-alaiset ammatilliset perusvalmiudet metsäalan eri tehtäviin sekä jatko-opintoihin. Lisäksi hänellä on erikoistuneempi osaaminen ja työelämän edellyttämä ammattitaito yhdellä tutkinnon osa-alueella.</p><p><strong>Metsätalouden osaamisalan</strong>&nbsp;suorittanut metsuri-metsäpalvelujen tuottaja osaa tehdä metsänhoidon ja puunkorjuun manuaalisia töitä tai metsäluontoon, esimerkiksi metsien monikäyttöön liittyviä töitä.</p><p><strong>Metsäenergian tuotannon osaamisalan</strong>&nbsp;suorittanut osaa suunnitella, korjata ja varastoida suuntautumisensa mukaisesti energiapuuta.</p><p><strong>Metsäkoneenkuljetuksen osaamisalan</strong>&nbsp;suorittanut voi erikoistua koneelliseen puutavaran valmistamiseen, puutavaran lähikuljetukseen, koneellisiin maanmuokkaus- ja metsänhoitotöihin, puuterminaalitöihin tai puutavaran autokuljetukseen.</p><p>Koneelliseen puutavaran valmistamiseen erikoistunut metsäkoneenkuljettaja osaa valmistaa puutavaraa hakkuukoneella annetun korjuuohjeen sekä mitta- ja laatuvaatimusten mukaisesti. Puutavaran lähikuljetukseen erikoistunut metsäkoneenkuljettaja osaa kuljettaa metsätraktorilla puutavaraa laatimansa kuljetussuunnitelman mukaisesti. Maanmuokkaukseen ja koneelliseen metsänhoitotyöhön erikoistunut metsäkoneenkuljettaja osaa tehdä koneellisia maanmuokkaus ja metsänhoitotöitä laatimansa suunnitelman mukaan. Terminaalikoneenkuljettaja osaa lastata, purkaa ja sijoitella puutavaran etä- ja lähivarastoihin sekä hyödyntää tietojärjestelmiä materiaalivirtojen hallintaan. Puutavara-autonkuljettaja osaa lastata, purkaa ja kuljettaa puutavaraa puutavara-ajoneuvoyhdistelmällä metsästä käyttöpaikalle vaihtelevissa olosuhteissa.</p><p><strong>Metsäkoneasennuksen osaamisalan</strong>&nbsp;suorittanut osaa metsäkoneiden toimintakaavioiden sekä mittaus- ja vianhakuohjelmien avulla määrittää viat sekä tehdä moottorin, voimansiirron, hydrauliikan sekä sähköjärjestelmän huolto- ja korjaustyöt.</p>",
+    "sv": "<p>Den som har avlagt grundexamen inom skogsbranschen har breda grundläggande yrkesfärdigheter för olika uppgifter inom skogsbranschen och för fortsatta studier. Därtill har hen mer specialiserat kunnande och yrkesskicklighet som krävs i arbetslivet inom ett delområde av examen.</p><p>Den som har avlagt&nbsp;<strong>kompetensområdet för skogsbruk</strong>&nbsp;med examensbenämningen skogsarbetare-skogsserviceproducent kan utföra manuella arbeten inom skogsskötsel och drivning eller arbeten som rör skogsnaturen, till exempel mångbruk av skog.</p><p>Den som har avlagt&nbsp;<strong>kompetensområdet för produktion av skogsenergi</strong>&nbsp;kan planera, avverka och lagra energived eller torvenergi beroende på inriktning.</p><p>Den som har avlagt&nbsp;<strong>kompetensområdet för körning av skogsmaskiner</strong>&nbsp;kan specialisera sig på maskinell upparbetning av virke, skotning av virke, maskinell jordbearbetnings- och skogsvårdsarbeten, arbete vid en virkesterminal eller biltransport av virke.</p><p>Skogsmaskinsförare som specialiserat sig på maskinell avverkning kan upparbeta virke med skördare enligt givna drivningsanvisningar och mått- och kvalitetskrav. Skogsmaskinsförare som specialiserat sig på skotning av virke kan med skotare transportera virke enligt den transportplan som de gjort upp. Skogsmaskinförare som specialiserat sig på jordbearbetning och maskinell upparbetning av virke kan utföra maskinella jordbearbetnings- och skogsvårdsarbeten enligt den plan de gjort upp. Terminalmaskinföraren kan lasta, lossa och placera virke i fjärr- och närlager samt använda informationssystem för att hantera materialflöden. En virkesbilsförare kan lasta, lossa och transportera virke med fordonskombination för virkestransport från skogen till det ställe där det ska användas under varierande förhållanden.</p><p>Den som har avlagt&nbsp;<strong>kompetensområdet för montering av skogsmaskiner</strong>&nbsp;kan utgående från funktionsscheman över skogsmaskiner samt mät- och felsökningsprogram fastställa fel samt underhålla och reparera elsystem.</p>",
+    "en": "<p>Qualification holders with the vocational qualification in forestry have extensive basic vocational skills for the different tasks in the forestry sector and for further studies. In addition, they have more specialized competencies and vocational skills required for working in one area of the qualification.</p><p>Forest workers/forest services producers who have completed <strong>the competence area in forestry</strong> know how to carry out the manual work related to silviculture and wood harvesting, or tasks associated with the forest environment, such as work related to multiple uses of forests.</p><p>Qualification holders who have completed <strong>the competence area in forest­based energy</strong> production know how to make plans as well as harvest and store energy wood as indicated by their specialization.</p><p>Qualification holders who have completed <strong>the competence area in forest machine operation</strong> may specialize in mechanized timber production, the extraction of timber, mechanized site preparation and forest management, timber terminal operations or the transportation of timber by lorry.</p><p>Forest machine operators who have specialized in mechanized timber production know how to produce timber using a harvester in accordance with harvesting instructions and the specified dimensional and quality requirements. Forest machine operators who have specialized in the extraction of timber know how to extract timber using a forwarder in accordance with the extraction plan they have drawn up. Forest machine operators who have specialized in site preparation and mechanized forest management know how to carry out mechanized site preparation and forest management according to the plan they have drawn up. Terminal Machine Operator knows how to load, unload and place timber in remote and local warehouses, and utilizes information systems to manage material flows. Timber Truck Driver knows how to load, unload and transport timber with an articulated timber vehicle from the forest to the site where it is used in varying conditions.</p><p>Qualification holders who have completed <strong>the competence area in forest machine installation</strong> know how to determine faults by using forest machine circuit diagrams and measuring and troubleshooting programs and know how to carry out servicing and repair work on the engine, the power transmission, the hydraulics, and the electrical system.</p>"
+  },
+  "tyotehtavatJoissaVoiToimia": {
+    "fi": "<p>Metsäalan tyypillisiä ammatteja ovat metsäkoneenkuljettajat, metsurit, metsäkoneasentajat, puutavara-autonkuljettajat, metsäpalveluyrittäjät, metsänparannuskoneenkuljettajat, puuterminaalityöntekijät, bioenergia-alan työntekijät ja taimitarhatyöntekijät.</p>",
+    "sv": "<p>Inom skogsbranschen är följande yrken typiska: skogsmaskinsförare, skogsarbetare, skogsmaskinsmontör, virkesbilsförare, skogstjänstföretagare, förare av skogsförbättringsmaskin, virkesterminalsarbetare, arbetare inom bioenergibranschen (inkl. torvmaskinsförare) och plantskolearbetare.</p>",
+    "en": "<p>Typical occupations in forestry are forest machine operators, forest workers, forest machine mechanics, timber truck drivers, forest services entrepreneurs, forest ­improvement machine operators, timber terminal workers, bioenergy sector workers, and tree nursery workers.</p>"
+  },
+  "tutkintonimikkeet": [
+    {
+      "tutkintonimikeArvo": "10081",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Metsäkoneenkuljettaja",
+        "sv": "Skogsmaskinsförare",
+        "en": "Forest Machine Operator"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10096",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Terminaalikoneenkuljettaja",
+        "sv": "Terminalmaskinsförare",
+        "en": "Terminal Machine Operator"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10097",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Puutavara-autonkuljettaja",
+        "sv": "Virkesbilsförare",
+        "en": "Timber Truck Driver"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10127",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Metsuri-metsäpalvelujen tuottaja",
+        "sv": "Skogsarbetare-skogsserviceproducent",
+        "en": "Forest Machine Mechanic"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10128",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Metsäkoneasentaja",
+        "sv": "Skogsmaskinsmontör",
+        "en": "Forest Worker/Forest Services Producer"
+      }
+    },
+    {
+      "tutkintonimikeArvo": "10134",
+      "osaamisalaArvo": null,
+      "nimi": {
+        "fi": "Metsäenergian tuottaja",
+        "sv": "Producent av skogsenergi",
+        "en": "Forestbased Energy Producer"
+      }
+    }
+  ],
+  "osaamisalat": [
+    {
+      "arvo": "1772",
+      "nimi": {
+        "fi": "Metsäkoneasennuksen osaamisala",
+        "sv": "Kompetensområdet för montering av skogsmaskiner",
+        "en": "Competence area in forestry"
+      }
+    },
+    {
+      "arvo": "1773",
+      "nimi": {
+        "fi": "Metsäkoneenkuljetuksen osaamisala",
+        "sv": "Kompetensområdet för körning av skogsmaskiner",
+        "en": "Competence area in forest machine operation"
+      }
+    },
+    {
+      "arvo": "1774",
+      "nimi": {
+        "fi": "Metsätalouden osaamisala",
+        "sv": "Kompetensområdet för skogsbruk",
+        "en": "Competence area in forestbased machine installation"
+      }
+    },
+    {
+      "arvo": "1771",
+      "nimi": {
+        "fi": "Metsäenergian tuotannon osaamisala",
+        "sv": "Kompetensområdet för produktion av skogsenergi",
+        "en": "Competence area in forestbased energy production"
+      }
+    }
+  ],
+  "tutkinnonOsat": [
+    {
+      "id": 8526507,
+      "koodiArvo": "107158",
+      "nimi": {
+        "fi": "Kestävä metsän hoito ja hyödyntäminen",
+        "sv": "Hållbar skogsvård och användning",
+        "en": "Sustainable forest management and utilisation"
+      }
+    },
+    {
+      "id": 8547133,
+      "koodiArvo": "107161",
+      "nimi": {
+        "fi": "Energiapuun korjuu ja varastointi",
+        "sv": "Drivning och lagring av energived",
+        "en": "Harvesting and storage of energy wood"
+      }
+    },
+    {
+      "id": 9434793,
+      "koodiArvo": "108355",
+      "nimi": {
+        "fi": "Kuljetusalan perustason ammattipätevyys",
+        "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+        "en": "Basic level vocational competence in the transport sector"
+      }
+    },
+    {
+      "id": 8531649,
+      "koodiArvo": "107176",
+      "nimi": {
+        "fi": "Metsäalan kuljetustehtävissä toimiminen",
+        "sv": "Arbete i transportuppgifter inom skogsbranschen",
+        "en": "Transport tasks in forestry"
+      }
+    },
+    {
+      "id": 8540565,
+      "koodiArvo": "107160",
+      "nimi": {
+        "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+        "sv": "Anskaffning och användning av skogsenergiråvara",
+        "en": "Forest biomass supply and utilization"
+      }
+    },
+    {
+      "id": 8531648,
+      "koodiArvo": "107170",
+      "nimi": {
+        "fi": "Metsäkoneen huolto ja korjaus",
+        "sv": "Underhåll och reparation av en skogsmaskin",
+        "en": "Forest machine maintenance and repair"
+      }
+    },
+    {
+      "id": 8531647,
+      "koodiArvo": "107171",
+      "nimi": {
+        "fi": "Metsäkoneen vianhaku",
+        "sv": "Felsökning på en skogsmaskin",
+        "en": "Forest machine troubleshooting"
+      }
+    },
+    {
+      "id": 8526509,
+      "koodiArvo": "107167",
+      "nimi": {
+        "fi": "Metsänhoitopalvelut",
+        "sv": "Skogsvårdstjänster",
+        "en": "Forest management services"
+      }
+    },
+    {
+      "id": 8526508,
+      "koodiArvo": "107159",
+      "nimi": {
+        "fi": "Metsätraktorin käyttö",
+        "sv": "Arbete med skotare",
+        "en": "Operating a forestry tractor"
+      }
+    },
+    {
+      "id": 8531640,
+      "koodiArvo": "107168",
+      "nimi": {
+        "fi": "Puunkorjuupalvelut",
+        "sv": "Drivningstjänster",
+        "en": "Timber harvesting services"
+      }
+    },
+    {
+      "id": 8540560,
+      "koodiArvo": "107177",
+      "nimi": {
+        "fi": "Puutavaran autokuljetus",
+        "sv": "Biltransport av virke",
+        "en": "Road transport of timber"
+      }
+    },
+    {
+      "id": 8540561,
+      "koodiArvo": "107175",
+      "nimi": {
+        "fi": "Puuterminaalityöt",
+        "sv": "Arbete vid en virkesterminal",
+        "en": "Timber terminal work"
+      }
+    },
+    {
+      "id": 8531641,
+      "koodiArvo": "107169",
+      "nimi": {
+        "fi": "Työkoneiden kunnossapito",
+        "sv": "Underhåll av arbetsmaskiner",
+        "en": "Machinery maintenance"
+      }
+    },
+    {
+      "id": 8540564,
+      "koodiArvo": "107162",
+      "nimi": {
+        "fi": "Energiapuun jalostus",
+        "sv": "Förädling av energived",
+        "en": "Processing of energy wood"
+      }
+    },
+    {
+      "id": 8531642,
+      "koodiArvo": "107172",
+      "nimi": {
+        "fi": "Koneellinen puutavaran valmistus",
+        "sv": "Maskinell upparbetning av virke",
+        "en": "Mechanized timber production"
+      }
+    },
+    {
+      "id": 8531643,
+      "koodiArvo": "107173",
+      "nimi": {
+        "fi": "Koneelliset maanmuokkaus- ja metsähoitotyöt",
+        "sv": "Jordbearbetning och skogsvård med maskin",
+        "en": "Mechanized soil preparation and silvicultural operations"
+      }
+    },
+    {
+      "id": 8540563,
+      "koodiArvo": "107163",
+      "nimi": {
+        "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+        "sv": "Drift, service och underhåll av en värmeanläggning",
+        "en": "Operation, management and maintenance of a heating plant"
+      }
+    },
+    {
+      "id": 8543980,
+      "koodiArvo": "107164",
+      "nimi": {
+        "fi": "Metsien monikäyttö",
+        "sv": "Mångbruk av skog",
+        "en": "Multipurpose use of forests"
+      }
+    },
+    {
+      "id": 8543981,
+      "koodiArvo": "107165",
+      "nimi": {
+        "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+        "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+        "en": "Operation of silvicultural and soil preparation machinery"
+      }
+    },
+    {
+      "id": 8531644,
+      "koodiArvo": "107174",
+      "nimi": {
+        "fi": "Puutavaran lähikuljetus",
+        "sv": "Skotning av virke",
+        "en": "Local timber transport"
+      }
+    },
+    {
+      "id": 8543982,
+      "koodiArvo": "107166",
+      "nimi": {
+        "fi": "Turvetuotanto",
+        "sv": "Torvproduktion",
+        "en": "Peat production"
+      }
+    },
+    {
+      "id": 7306545,
+      "koodiArvo": "106733",
+      "nimi": {
+        "fi": "Yrityksessä toimiminen",
+        "sv": "Arbeta i ett företag",
+        "en": "Working in an enterprise"
+      }
+    },
+    {
+      "id": 9806350,
+      "koodiArvo": "108350",
+      "nimi": {
+        "fi": "Huippuosaajana toimiminen",
+        "sv": "Arbete som kräver spetskompetens",
+        "en": "Working as a top expert"
+      }
+    },
+    {
+      "id": 9806437,
+      "koodiArvo": "108349",
+      "nimi": {
+        "fi": "Ilmastovastuullinen toiminta",
+        "sv": "Verksamhet med ansvar för klimatet",
+        "en": "Working with climate responsibility"
+      }
+    },
+    {
+      "id": 7875648,
+      "koodiArvo": "106734",
+      "nimi": {
+        "fi": "Kansainvälisessä työympäristössä toimiminen",
+        "sv": "Att fungera i en internationell arbetsmiljö",
+        "en": "Working in an international work environment"
+      }
+    },
+    {
+      "id": 7283254,
+      "koodiArvo": "106731",
+      "nimi": {
+        "fi": "Työpaikkaohjaajaksi valmentautuminen",
+        "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+        "en": "Workplace instructor training"
+      }
+    },
+    {
+      "id": 7306547,
+      "koodiArvo": "106732",
+      "nimi": {
+        "fi": "Yritystoiminnan suunnittelu",
+        "sv": "Planering av företagsverksamhet",
+        "en": "Planning a business"
+      }
+    },
+    {
+      "id": 9692295,
+      "koodiArvo": "108357",
+      "nimi": {
+        "fi": "Viestintä- ja vuorovaikutusosaaminen",
+        "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+        "en": "Communication and interaction competence"
+      }
+    },
+    {
+      "id": 9692214,
+      "koodiArvo": "108356",
+      "nimi": {
+        "fi": "Matemaattis-luonnontieteellinen osaaminen",
+        "sv": "Kunnande i matematik och naturvetenskaper",
+        "en": "Mathematics and science competence"
+      }
+    },
+    {
+      "id": 9692824,
+      "koodiArvo": "108358",
+      "nimi": {
+        "fi": "Yhteiskunta- ja työelämäosaaminen",
+        "sv": "Kunnande om samhälle och arbetsliv",
+        "en": "Citizenship and working life competence"
+      }
+    }
+  ],
+  "suoritustavat": [
+    {
+      "suoritustapakoodi": "reformi",
+      "laajuusYksikko": "OSAAMISPISTE",
+      "rakenne": {
+        "rooli": "määritelty",
+        "muodostumisSaanto": {
+          "laajuus": {
+            "minimi": 180,
+            "maksimi": 180
+          }
+        },
+        "osat": [
+          {
+            "rooli": "määritelty",
+            "nimi": {
+              "fi": "Ammatilliset tutkinnon osat",
+              "sv": "Yrkesinriktade examensdelar",
+              "en": "Vocational units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 145
+              }
+            },
+            "osat": [
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Metsäenergian tuotannon osaamisala",
+                  "sv": "Kompetensområdet för produktion av skogsenergi",
+                  "en": "Competence area in forestbased energy production"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1771"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 145
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Metsäenergian tuottaja",
+                      "sv": "Producent av skogsenergi",
+                      "en": "Forestbased Energy Producer"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10134"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 145
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 125
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 20
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722638",
+                            "nimi": {
+                              "fi": "Yritystoiminnan suunnittelu",
+                              "sv": "Planering av företagsverksamhet",
+                              "en": "Planning a business"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Metsäkoneasennuksen osaamisala",
+                  "sv": "Kompetensområdet för montering av skogsmaskiner",
+                  "en": "Competence area in forestry"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1772"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 145
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Metsäkoneasentaja",
+                      "sv": "Skogsmaskinsmontör",
+                      "en": "Forest Worker/Forest Services Producer"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10128"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 145
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 110
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 35
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722638",
+                            "nimi": {
+                              "fi": "Yritystoiminnan suunnittelu",
+                              "sv": "Planering av företagsverksamhet",
+                              "en": "Planning a business"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Metsäkoneenkuljetuksen osaamisala",
+                  "sv": "Kompetensområdet för körning av skogsmaskiner",
+                  "en": "Competence area in forest machine operation"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1773"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 145
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Metsäkoneenkuljettaja",
+                      "sv": "Skogsmaskinsförare",
+                      "en": "Forest Machine Operator"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10081"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 0
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 60
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 65
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722640",
+                            "nimi": {
+                              "fi": "Koneellinen puutavaran valmistus",
+                              "sv": "Maskinell upparbetning av virke",
+                              "en": "Mechanized timber production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722641",
+                            "nimi": {
+                              "fi": "Koneelliset maanmuokkaus- ja metsähoitotyöt",
+                              "sv": "Jordbearbetning och skogsvård med maskin",
+                              "en": "Mechanized soil preparation and silvicultural operations"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722642",
+                            "nimi": {
+                              "fi": "Puutavaran lähikuljetus",
+                              "sv": "Skotning av virke",
+                              "en": "Local timber transport"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 20
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722638",
+                            "nimi": {
+                              "fi": "Yritystoiminnan suunnittelu",
+                              "sv": "Planering av företagsverksamhet",
+                              "en": "Planning a business"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Terminaalikoneenkuljettaja",
+                      "sv": "Terminalmaskinsförare",
+                      "en": "Terminal Machine Operator"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10096"
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 125
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722643",
+                            "nimi": {
+                              "fi": "Puuterminaalityöt",
+                              "sv": "Arbete vid en virkesterminal",
+                              "en": "Timber terminal work"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 20
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Puutavara-autonkuljettaja",
+                      "sv": "Virkesbilsförare",
+                      "en": "Timber Truck Driver"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10097"
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 120
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722644",
+                            "nimi": {
+                              "fi": "Metsäalan kuljetustehtävissä toimiminen",
+                              "sv": "Arbete i transportuppgifter inom skogsbranschen",
+                              "en": "Transport tasks in forestry"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722645",
+                            "nimi": {
+                              "fi": "Puutavaran autokuljetus",
+                              "sv": "Biltransport av virke",
+                              "en": "Road transport of timber"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 25
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722638",
+                            "nimi": {
+                              "fi": "Yritystoiminnan suunnittelu",
+                              "sv": "Planering av företagsverksamhet",
+                              "en": "Planning a business"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": {
+                  "fi": "Metsätalouden osaamisala",
+                  "sv": "Kompetensområdet för skogsbruk",
+                  "en": "Competence area in forestbased machine installation"
+                },
+                "osaamisala": {
+                  "osaamisalakoodiArvo": "1774"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 145
+                  }
+                },
+                "osat": [
+                  {
+                    "rooli": "tutkintonimike",
+                    "nimi": {
+                      "fi": "Metsuri-metsäpalvelujen tuottaja",
+                      "sv": "Skogsarbetare-skogsserviceproducent",
+                      "en": "Forest Machine Mechanic"
+                    },
+                    "tutkintonimike": {
+                      "arvo": "10127"
+                    },
+                    "muodostumisSaanto": {
+                      "laajuus": {
+                        "minimi": 145
+                      }
+                    },
+                    "osat": [
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Pakolliset tutkinnon osat",
+                          "sv": "Obligatoriska examensdelar",
+                          "en": "Compulsory units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 100
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722619",
+                            "nimi": {
+                              "fi": "Kestävä metsän hoito ja hyödyntäminen",
+                              "sv": "Hållbar skogsvård och användning",
+                              "en": "Sustainable forest management and utilisation"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722629",
+                            "nimi": {
+                              "fi": "Metsänhoitopalvelut",
+                              "sv": "Skogsvårdstjänster",
+                              "en": "Forest management services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722630",
+                            "nimi": {
+                              "fi": "Puunkorjuupalvelut",
+                              "sv": "Drivningstjänster",
+                              "en": "Timber harvesting services"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722638",
+                            "nimi": {
+                              "fi": "Yritystoiminnan suunnittelu",
+                              "sv": "Planering av företagsverksamhet",
+                              "en": "Planning a business"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "rooli": "määritelty",
+                        "nimi": {
+                          "fi": "Valinnaiset tutkinnon osat",
+                          "sv": "Valbara examensdelar",
+                          "en": "Optional units"
+                        },
+                        "muodostumisSaanto": {
+                          "laajuus": {
+                            "minimi": 45
+                          }
+                        },
+                        "osat": [
+                          {
+                            "_tutkinnonOsaViite": "9722623",
+                            "nimi": {
+                              "fi": "Energiapuun jalostus",
+                              "sv": "Förädling av energived",
+                              "en": "Processing of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9944557",
+                            "nimi": {
+                              "fi": "Kuljetusalan perustason ammattipätevyys",
+                              "sv": "Grundläggande yrkeskompetens inom transportbranschen",
+                              "en": "Basic level vocational competence in the transport sector"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722625",
+                            "nimi": {
+                              "fi": "Lämpölaitoksen käyttö, hoito ja huolto",
+                              "sv": "Drift, service och underhåll av en värmeanläggning",
+                              "en": "Operation, management and maintenance of a heating plant"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722626",
+                            "nimi": {
+                              "fi": "Metsien monikäyttö",
+                              "sv": "Mångbruk av skog",
+                              "en": "Multipurpose use of forests"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722627",
+                            "nimi": {
+                              "fi": "Metsänhoito- ja maanmuokkauskoneen käyttö",
+                              "sv": "Arbete med en skogsvårds- och jordbearbetningsmaskin",
+                              "en": "Operation of silvicultural and soil preparation machinery"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722628",
+                            "nimi": {
+                              "fi": "Turvetuotanto",
+                              "sv": "Torvproduktion",
+                              "en": "Peat production"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722622",
+                            "nimi": {
+                              "fi": "Energiapuun korjuu ja varastointi",
+                              "sv": "Drivning och lagring av energived",
+                              "en": "Harvesting and storage of energy wood"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722621",
+                            "nimi": {
+                              "fi": "Metsäenergiaraaka-aineen hankinta ja käyttö",
+                              "sv": "Anskaffning och användning av skogsenergiråvara",
+                              "en": "Forest biomass supply and utilization"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722620",
+                            "nimi": {
+                              "fi": "Metsätraktorin käyttö",
+                              "sv": "Arbete med skotare",
+                              "en": "Operating a forestry tractor"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722631",
+                            "nimi": {
+                              "fi": "Työkoneiden kunnossapito",
+                              "sv": "Underhåll av arbetsmaskiner",
+                              "en": "Machinery maintenance"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722632",
+                            "nimi": {
+                              "fi": "Metsäkoneen huolto ja korjaus",
+                              "sv": "Underhåll och reparation av en skogsmaskin",
+                              "en": "Forest machine maintenance and repair"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722633",
+                            "nimi": {
+                              "fi": "Metsäkoneen vianhaku",
+                              "sv": "Felsökning på en skogsmaskin",
+                              "en": "Forest machine troubleshooting"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900433",
+                            "nimi": {
+                              "fi": "Huippuosaajana toimiminen",
+                              "sv": "Arbete som kräver spetskompetens",
+                              "en": "Working as a top expert"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9900435",
+                            "nimi": {
+                              "fi": "Ilmastovastuullinen toiminta",
+                              "sv": "Verksamhet med ansvar för klimatet",
+                              "en": "Working with climate responsibility"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722636",
+                            "nimi": {
+                              "fi": "Kansainvälisessä työympäristössä toimiminen",
+                              "sv": "Att fungera i en internationell arbetsmiljö",
+                              "en": "Working in an international work environment"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722637",
+                            "nimi": {
+                              "fi": "Työpaikkaohjaajaksi valmentautuminen",
+                              "sv": "Förberedelse för arbetsplatshandledaruppgifter",
+                              "en": "Workplace instructor training"
+                            }
+                          },
+                          {
+                            "_tutkinnonOsaViite": "9722639",
+                            "nimi": {
+                              "fi": "Yrityksessä toimiminen",
+                              "sv": "Arbeta i ett företag",
+                              "en": "Working in an enterprise"
+                            }
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa metsäalan ammattitutkinnosta",
+                              "sv": "Examensdel från yrkesexamen inom skogsbranschen"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 30
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Tutkinnon osa tai osia toisesta ammatillisesta perustutkinnosta, ammattitutkinnosta tai erikoisammattitutkinnosta",
+                              "sv": "Examensdel från en yrkesinriktad grundexamen, en yrkesexamen eller specialyrkesexamen",
+                              "en": "A unit from vocational upper secondary qualification, further qualification or specialist qualification"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Korkeakouluopinnot",
+                              "sv": "Högskolestudier",
+                              "en": "Studies in higher education"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Paikallisiin ammattitaitovaatimuksiin perustuva tutkinnon osa",
+                              "sv": "Examensdel som grundar sig på lokala krav på yrkesskicklighet",
+                              "en": "A unit based on local competence requirements"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 5,
+                                "maksimi": 15
+                              }
+                            },
+                            "osat": []
+                          },
+                          {
+                            "rooli": "määrittelemätön",
+                            "nimi": {
+                              "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                              "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stöder förutsättningarna för fortsatta studier",
+                              "en": "Parts of common units, general upper secondary school studies or other studies supporting capacities for further studies"
+                            },
+                            "muodostumisSaanto": {
+                              "laajuus": {
+                                "minimi": 1,
+                                "maksimi": 25
+                              }
+                            },
+                            "osat": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "rooli": "vieras",
+            "nimi": {
+              "fi": "Yhteiset tutkinnon osat",
+              "sv": "Gemensamma examensdelar",
+              "en": "Common units"
+            },
+            "muodostumisSaanto": {
+              "laajuus": {
+                "minimi": 35
+              }
+            },
+            "osat": [
+              {
+                "_tutkinnonOsaViite": "9900439",
+                "nimi": {
+                  "fi": "Viestintä- ja vuorovaikutusosaaminen",
+                  "sv": "Kunnande i kommunikation och interaktion (12 kp inom svenskspråkig yrkesutbildning)",
+                  "en": "Communication and interaction competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9900437",
+                "nimi": {
+                  "fi": "Matemaattis-luonnontieteellinen osaaminen",
+                  "sv": "Kunnande i matematik och naturvetenskaper",
+                  "en": "Mathematics and science competence"
+                }
+              },
+              {
+                "_tutkinnonOsaViite": "9900441",
+                "nimi": {
+                  "fi": "Yhteiskunta- ja työelämäosaaminen",
+                  "sv": "Kunnande om samhälle och arbetsliv",
+                  "en": "Citizenship and working life competence"
+                }
+              },
+              {
+                "rooli": "määrittelemätön",
+                "nimi": {
+                  "fi": "Yhteisten tutkinnon osien valinnaiset osaamistavoitteet",
+                  "sv": "Valbara mål för kunnandet inom gemensamma examensdelar (8 kp inom svenskspråkig yrkesutbildning)"
+                },
+                "muodostumisSaanto": {
+                  "laajuus": {
+                    "minimi": 9
+                  }
+                },
+                "osat": []
+              }
+            ]
+          }
+        ]
+      },
+      "tutkinnonOsaViitteet": [
+        {
+          "id": 9722626,
+          "_tutkinnonOsa": "8543980",
+          "laajuus": 10,
+          "jarjestys": 17
+        },
+        {
+          "id": 9722621,
+          "_tutkinnonOsa": "8540565",
+          "laajuus": 30,
+          "jarjestys": 4
+        },
+        {
+          "id": 9722623,
+          "_tutkinnonOsa": "8540564",
+          "laajuus": 10,
+          "jarjestys": 13
+        },
+        {
+          "id": 9722644,
+          "_tutkinnonOsa": "8531649",
+          "laajuus": 30,
+          "jarjestys": 3
+        },
+        {
+          "id": 9722642,
+          "_tutkinnonOsa": "8531644",
+          "laajuus": 65,
+          "jarjestys": 19
+        },
+        {
+          "id": 9722627,
+          "_tutkinnonOsa": "8543981",
+          "laajuus": 10,
+          "jarjestys": 18
+        },
+        {
+          "id": 9722641,
+          "_tutkinnonOsa": "8531643",
+          "laajuus": 65,
+          "jarjestys": 15
+        },
+        {
+          "id": 9722631,
+          "_tutkinnonOsa": "8531641",
+          "laajuus": 15,
+          "jarjestys": 12
+        },
+        {
+          "id": 9900433,
+          "_tutkinnonOsa": "9806350",
+          "laajuus": 15,
+          "jarjestys": 22
+        },
+        {
+          "id": 9900435,
+          "_tutkinnonOsa": "9806437",
+          "laajuus": 15,
+          "jarjestys": 23
+        },
+        {
+          "id": 9722632,
+          "_tutkinnonOsa": "8531648",
+          "laajuus": 40,
+          "jarjestys": 5
+        },
+        {
+          "id": 9722643,
+          "_tutkinnonOsa": "8540561",
+          "laajuus": 65,
+          "jarjestys": 11
+        },
+        {
+          "id": 9900439,
+          "_tutkinnonOsa": "9692295",
+          "laajuus": 11,
+          "jarjestys": 27
+        },
+        {
+          "id": 9722620,
+          "_tutkinnonOsa": "8526508",
+          "laajuus": 20,
+          "jarjestys": 8
+        },
+        {
+          "id": 9722645,
+          "_tutkinnonOsa": "8540560",
+          "laajuus": 65,
+          "jarjestys": 10
+        },
+        {
+          "id": 9944557,
+          "_tutkinnonOsa": "9434793",
+          "laajuus": 10,
+          "jarjestys": 2
+        },
+        {
+          "id": 9900441,
+          "_tutkinnonOsa": "9692824",
+          "laajuus": 9,
+          "jarjestys": 29
+        },
+        {
+          "id": 9722639,
+          "_tutkinnonOsa": "7306545",
+          "laajuus": 15,
+          "jarjestys": 21
+        },
+        {
+          "id": 9722637,
+          "_tutkinnonOsa": "7283254",
+          "laajuus": 5,
+          "jarjestys": 25
+        },
+        {
+          "id": 9722630,
+          "_tutkinnonOsa": "8531640",
+          "laajuus": 30,
+          "jarjestys": 9
+        },
+        {
+          "id": 9722638,
+          "_tutkinnonOsa": "7306547",
+          "laajuus": 15,
+          "jarjestys": 26
+        },
+        {
+          "id": 9722622,
+          "_tutkinnonOsa": "8547133",
+          "laajuus": 50,
+          "jarjestys": 1
+        },
+        {
+          "id": 9722629,
+          "_tutkinnonOsa": "8526509",
+          "laajuus": 30,
+          "jarjestys": 7
+        },
+        {
+          "id": 9722633,
+          "_tutkinnonOsa": "8531647",
+          "laajuus": 35,
+          "jarjestys": 6
+        },
+        {
+          "id": 9722625,
+          "_tutkinnonOsa": "8540563",
+          "laajuus": 10,
+          "jarjestys": 16
+        },
+        {
+          "id": 9722619,
+          "_tutkinnonOsa": "8526507",
+          "laajuus": 25,
+          "jarjestys": 0
+        },
+        {
+          "id": 9722640,
+          "_tutkinnonOsa": "8531642",
+          "laajuus": 65,
+          "jarjestys": 14
+        },
+        {
+          "id": 9722628,
+          "_tutkinnonOsa": "8543982",
+          "laajuus": 10,
+          "jarjestys": 20
+        },
+        {
+          "id": 9900437,
+          "_tutkinnonOsa": "9692214",
+          "laajuus": 6,
+          "jarjestys": 28
+        },
+        {
+          "id": 9722636,
+          "_tutkinnonOsa": "7875648",
+          "laajuus": 15,
+          "jarjestys": 24
+        }
+      ]
+    }
+  ]
+}

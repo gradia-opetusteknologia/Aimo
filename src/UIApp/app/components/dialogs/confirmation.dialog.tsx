@@ -38,6 +38,12 @@ export type ConfirmationDialogProps = {
   bodyLines?: ReactNode[];
   cancelLabel: ReactNode;
   confirmLabel: ReactNode;
+  /**
+   * Valinnainen kolmas painike (esim. "Tallenna" tai "Tallenna alkuperäisten päälle").
+   * Renderöityy cancel- ja confirm-painikkeiden väliin.
+   */
+  tertiaryLabel?: ReactNode;
+  onTertiary?: () => void;
   onExited?: () => void;
 };
 export default function ConfirmationDialog({
@@ -48,6 +54,8 @@ export default function ConfirmationDialog({
   bodyLines,
   cancelLabel,
   confirmLabel,
+  tertiaryLabel,
+  onTertiary,
   onExited,
 }: ConfirmationDialogProps) {
   const theme = useTheme();
@@ -77,7 +85,11 @@ export default function ConfirmationDialog({
             {title}
           </Typography>
           {bodyLines?.map((line, idx) => (
-            <Typography key={idx} variant="body">
+            <Typography
+              // biome-ignore lint/suspicious/noArrayIndexKey: kiinteät tekstirivit, voivat sisältää saman rivin kahdesti
+              key={idx}
+              variant="body"
+            >
               {line}
             </Typography>
           ))}
@@ -86,10 +98,20 @@ export default function ConfirmationDialog({
       <DialogActions
         sx={{ px: { handheld: 3, desktop: 4 }, pb: { handheld: 3, desktop: 4 }, pt: 0 }}
       >
-        <Stack direction="row" spacing={2} sx={{ width: "100%" }} justifyContent="flex-end">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{ width: "100%", flexWrap: "wrap" }}
+          justifyContent="flex-end"
+        >
           <Button variant="text" color="primary" onClick={onClose} autoFocus>
             {cancelLabel}
           </Button>
+          {tertiaryLabel != null && (
+            <Button variant="text" color="primary" onClick={onTertiary}>
+              {tertiaryLabel}
+            </Button>
+          )}
           <Button variant="text" color="primary" onClick={onConfirm}>
             {confirmLabel}
           </Button>

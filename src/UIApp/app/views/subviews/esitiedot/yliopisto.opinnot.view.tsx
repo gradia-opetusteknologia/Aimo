@@ -24,18 +24,20 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { OpiskelijaKoulutus, type OpiskelijaProfiiliInput, YliopistoKoulutus } from "@ostu/models";
+import type { OpiskelijaProfiiliInput } from "@ostu/models";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import YliopistoKortti, { type YliopistoKorttiForm } from "~/components/opinnot/yliopisto.kortti";
+import YliopistoKortti, {
+  type YliopistoKorttiForm,
+  type YliopistoLomake,
+} from "~/components/opinnot/yliopisto.kortti";
 import { focusFirstError, shakeErrorElements, type ViewProps } from "~/types/view.props";
 import { sanitizeUserInput } from "~/utils/inputSanitization";
 import { onkoVuosiAlueella } from "~/utils/yearValidation";
 
-type FormShape = {
-  items: YliopistoKorttiForm[];
-};
+type Koulutus = OpiskelijaProfiiliInput["opinnot"]["koulutukset"][number];
+
 export default function YliopistoOpinnotView({
   opiskelijaProfiili,
   setOpiskelijaProfiili,
@@ -50,11 +52,11 @@ export default function YliopistoOpinnotView({
   const { t } = useTranslation();
   const initialItems: YliopistoKorttiForm[] = useMemo(() => {
     const uni = (opiskelijaProfiili?.opinnot?.koulutukset ?? []).filter(
-      (k) => k?.tyyppi === "yliopisto",
+      (k): k is Extract<Koulutus, { tyyppi: "yliopisto" }> => k?.tyyppi === "yliopisto",
     );
-    return uni.map((k: any) => ({
+    return uni.map((k) => ({
       tutkintoTaiPaaine: k.tutkintoTaiPaaine ?? "",
-      opintojenTavoite: "tutkinto",
+      opintojenTavoite: k.opintojenTavoite ?? "tutkinto",
       valmistui: k.valmistui ? "kylla" : "ei",
       valmistumisvuosi: k.valmistumisvuosi ? String(k.valmistumisvuosi) : undefined,
       aloittamisvuosi: k.aloittamisvuosi ? String(k.aloittamisvuosi) : undefined,
@@ -70,7 +72,7 @@ export default function YliopistoOpinnotView({
     handleSubmit,
     clearErrors,
     formState: { errors },
-  } = useForm<FormShape>({
+  } = useForm<YliopistoLomake>({
     mode: "onTouched",
     reValidateMode: "onChange",
     shouldUnregister: true,
@@ -93,6 +95,7 @@ export default function YliopistoOpinnotView({
       });
     }
   }, [lastAddedIndex]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     const isValidYear = (v?: string) => !!v && onkoVuosiAlueella(v);
     const viewValid =
@@ -148,9 +151,10 @@ export default function YliopistoOpinnotView({
       )();
     }
   }, [triggerValidation, handleSubmit]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     setOpiskelijaProfiili((prev) => {
-      const others = (prev.opinnot.koulutukset ?? []).filter((k: any) => k?.tyyppi !== "yliopisto");
+      const others = (prev.opinnot.koulutukset ?? []).filter((k) => k?.tyyppi !== "yliopisto");
       const safeItems = Array.isArray(items)
         ? items.filter((it): it is YliopistoKorttiForm => !!it)
         : [];
@@ -167,6 +171,7 @@ export default function YliopistoOpinnotView({
             return {
               tyyppi: "yliopisto" as const,
               tutkintoTaiPaaine: sanitizeUserInput(it.tutkintoTaiPaaine ?? ""),
+              opintojenTavoite: "kurssit" as const,
               valmistui: false,
               valmistumisvuosi: null,
               aloittamisvuosi: start,
@@ -178,6 +183,7 @@ export default function YliopistoOpinnotView({
           return {
             tyyppi: "yliopisto" as const,
             tutkintoTaiPaaine: sanitizeUserInput(it.tutkintoTaiPaaine ?? ""),
+            opintojenTavoite: "tutkinto" as const,
             valmistui,
             valmistumisvuosi: valmistui
               ? it.valmistumisvuosi
@@ -244,7 +250,7 @@ export default function YliopistoOpinnotView({
               const newIdx = fields.length;
               append({} as YliopistoKorttiForm);
               setLastAddedIndex(newIdx);
-              requestAnimationFrame(() => clearErrors(`items.${newIdx}` as any));
+              requestAnimationFrame(() => clearErrors(`items.${newIdx}`));
             }}
           >
             {t("yliopisto.add")}

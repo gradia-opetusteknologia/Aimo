@@ -19,19 +19,18 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import fs from "node:fs";
-import path from "node:path";
-import { logger } from "@ostu/utils";
-import hjson from "hjson";
+/**
+ * Saavutettavuusselosteen HTML:n validointi ja sanitointi. Sisältö
+ * tallennetaan tietokantaan (ProcessingApp), joten tämä moduuli EI enää lue
+ * HJSON-tiedostoa; se tarjoaa vain UIApp:n tallennuspolun (BFF) käyttämät
+ * sanitointi-/validointiapurit, joita kutsutaan ennen sisällön lähettämistä
+ * ProcessingAppille.
+ */
+
 import sanitizeHtml from "sanitize-html";
-import type { AccessibilityStatementData } from "~/context";
 
-const SAAVUTETTAVUUSSELOSTE_FILENAME = "saavutettavuusseloste.hjson";
-
-let cachedAccessibilityStatement: AccessibilityStatementData | null | undefined;
-
-const ALLOWED_TAGS = new Set([
-  "article",
+/** Sallitut HTML-tagit saavutettavuusselosteessa. */
+export const ACCESSIBILITY_ALLOWED_TAGS = [
   "h1",
   "h2",
   "h3",
@@ -44,7 +43,9 @@ const ALLOWED_TAGS = new Set([
   "em",
   "br",
   "a",
-]);
+] as const;
+
+const ALLOWED_TAGS = new Set<string>(ACCESSIBILITY_ALLOWED_TAGS);
 
 const sanitizeOptions: sanitizeHtml.IOptions = {
   allowedTags: [...ALLOWED_TAGS],
@@ -52,24 +53,63 @@ const sanitizeOptions: sanitizeHtml.IOptions = {
     a: ["href", "target", "rel"],
   },
   allowedSchemes: ["https", "mailto"],
+  transformTags: {
+    // Pakota `rel="noopener"` (ja `noreferrer`) `target="_blank"`
+    // -linkeille, jotta uudessa välilehdessä avautuva sivu ei pääse käsiksi
+    // avaajaikkunaan (reverse tabnabbing).
+    a: (tagName, attribs) => {
+      if ((attribs.target || "").toLowerCase() === "_blank") {
+        const tokens = new Set((attribs.rel || "").split(/\s+/).filter(Boolean));
+        tokens.add("noopener");
+        tokens.add("noreferrer");
+        attribs.rel = [...tokens].join(" ");
+      }
+      return { tagName, attribs };
+    },
+  },
 };
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return !!value && typeof value === "object" && !Array.isArray(value);
+/**
+ * Validointivirhe: sisältö sisältää kiellettyjä tageja tai attribuutteja.
+ * Erotetaan tavallisista virheistä, jotta tallennuspolku voi palauttaa
+ * käyttäjälle näytettävän kenttäkohtaisen virheviestin (vs. 500).
+ */
+export class AccessibilityHtmlValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AccessibilityHtmlValidationError";
+  }
 }
 
-function validateAndSanitizeHtml(html: string): string {
+/**
+ * Validoi ja sanitoi yhden kielen saavutettavuusseloste-HTML:n.
+ *
+ * - Tyhjä (tai pelkkää whitespacea oleva) merkkijono on sallittu ja palautuu
+ *   tyhjänä merkkijonona (kieli voidaan jättää määrittämättä).
+ * - Jos sisällössä on kiellettyjä tageja tai vaarallisia attribuutteja
+ *   (`on*`-tapahtumat, `style`), heitetään {@link AccessibilityHtmlValidationError}
+ *   selkeällä viestillä sen sijaan, että sisältö hiljaisesti riisuttaisiin.
+ * - Muutoin sisältö sanitoidaan (sallitut tagit/attribuutit, `https`/`mailto`,
+ *   `rel="noopener"` `_blank`-linkeille).
+ *
+ * @throws {AccessibilityHtmlValidationError} jos HTML sisältää kiellettyä sisältöä
+ */
+export function sanitizeAccessibilityHtml(html: string): string {
+  if (typeof html !== "string") {
+    throw new AccessibilityHtmlValidationError("Sisällön tulee olla merkkijono.");
+  }
+  if (html.trim() === "") return "";
+
   const tagPattern = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>/g;
   const disallowed = new Set<string>();
-  let match: RegExpExecArray | null;
-  while ((match = tagPattern.exec(html)) !== null) {
+  for (const match of html.matchAll(tagPattern)) {
     const tag = match[1].toLowerCase();
     if (!ALLOWED_TAGS.has(tag)) disallowed.add(`<${tag}>`);
   }
 
   const attrPattern = /\s(on\w+|style)\s*=/gi;
   const badAttrs = new Set<string>();
-  while ((match = attrPattern.exec(html)) !== null) {
+  for (const match of html.matchAll(attrPattern)) {
     badAttrs.add(match[1].toLowerCase());
   }
 
@@ -81,77 +121,11 @@ function validateAndSanitizeHtml(html: string): string {
       .filter(Boolean)
       .join("; ");
 
-    throw new Error(
-      `Saavutettavuusseloste sisältää kiellettyä HTML:ää (${details}). ` +
-        `Sallitut tagit: ${[...ALLOWED_TAGS].join(", ")}`,
+    throw new AccessibilityHtmlValidationError(
+      `Sisältö sisältää kiellettyä HTML:ää (${details}). ` +
+        `Sallitut tagit: ${[...ALLOWED_TAGS].join(", ")}.`,
     );
   }
 
   return sanitizeHtml(html, sanitizeOptions);
-}
-
-function parseAccessibilityStatement(raw: string): AccessibilityStatementData {
-  const parsed = hjson.parse(raw) as unknown;
-  if (!isPlainObject(parsed)) {
-    throw new Error(`${SAAVUTETTAVUUSSELOSTE_FILENAME}: juuriarvon tulee olla objekti`);
-  }
-
-  const allowedLangs = new Set(["fi", "sv", "en"]);
-  const unknownLangs = Object.keys(parsed).filter((key) => !allowedLangs.has(key));
-  if (unknownLangs.length > 0) {
-    throw new Error(
-      `${SAAVUTETTAVUUSSELOSTE_FILENAME}: tuntematon kieliavain: ${unknownLangs.join(", ")}`,
-    );
-  }
-
-  const out: AccessibilityStatementData = {};
-  for (const lang of Object.keys(parsed)) {
-    const value = parsed[lang];
-    if (typeof value !== "string" || value.trim() === "") {
-      throw new Error(
-        `${SAAVUTETTAVUUSSELOSTE_FILENAME}: ${lang} tulee olla ei-tyhjä HTML-merkkijono`,
-      );
-    }
-    out[lang] = validateAndSanitizeHtml(value);
-  }
-
-  return out;
-}
-
-export function loadAccessibilityStatement(): AccessibilityStatementData | null {
-  const isDev = process.env.NODE_ENV === "development";
-  const statementPath = isDev
-    ? path.join(process.cwd(), "public", "config", SAAVUTETTAVUUSSELOSTE_FILENAME)
-    : path.join("/sharedvolume", SAAVUTETTAVUUSSELOSTE_FILENAME);
-
-  if (!isDev && cachedAccessibilityStatement !== undefined) {
-    return cachedAccessibilityStatement;
-  }
-
-  let result: AccessibilityStatementData | null = null;
-  try {
-    if (fs.existsSync(statementPath)) {
-      const raw = fs.readFileSync(statementPath, "utf8");
-      result = parseAccessibilityStatement(raw);
-    }
-  } catch (err) {
-    throw new Error(
-      `Virheellinen ${SAAVUTETTAVUUSSELOSTE_FILENAME} polussa ${statementPath}: ${err instanceof Error ? err.message : String(err)}`,
-    );
-  }
-
-  if (!isDev) {
-    cachedAccessibilityStatement = result;
-  }
-
-  return result;
-}
-
-export function logAccessibilityStatementStatus(): void {
-  const statement = loadAccessibilityStatement();
-  if (statement && Object.keys(statement).length > 0) {
-    logger.info(`${SAAVUTETTAVUUSSELOSTE_FILENAME}: mukautettu seloste ladattu`);
-  } else {
-    logger.info(`${SAAVUTETTAVUUSSELOSTE_FILENAME}: ei löydy tai on tyhjä`);
-  }
 }

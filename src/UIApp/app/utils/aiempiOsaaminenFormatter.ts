@@ -19,13 +19,102 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+import type {
+  KentanLahde,
+  Kenttametatiedot,
+  LocalizedString,
+  RaporttiUnitAnalyysi,
+} from "@ostu/models";
 import { korttiJarjestys, korttiLabelit } from "./cardLabelKeys";
+import type { Kaantaja } from "./ytoFormatter";
 
-export type TFunc = (...args: any[]) => string;
+/**
+ * Resolvoi `LocalizedString`-arvon yhdeksi merkkijonoksi (esim. valitulla
+ * kielellä + fallback). Annetaan muotoilijoille propsina, jotta sama logiikka
+ * toimii sekä web-näkymässä (käyttöliittymän kieli) että PDF:ssä (PDF-kieli).
+ */
+export type LocalizedResolver = (value: LocalizedString | null | undefined) => string;
+
+const UNIT_ANALYYSI_KATEGORIAT = ["tyokokemus", "opinnot", "harrastukset"] as const;
+
+export type TFunc = Kaantaja;
+
+/**
+ * Muotoilijoiden lukemat kentät. Rakenteelliset tyypit hyväksyvät sekä
+ * `@ostu/models`-skeemojen tulokset että vanhojen tallennettujen raporttien
+ * rakenteet, joista osa kentistä voi puuttua.
+ */
+interface PeruskouluSyote {
+  status?: string;
+  valmistumisvuosi?: number | string | null;
+  suoritettuSuomessa?: boolean | null;
+  liittyyTutkintoon?: string;
+}
+interface KoulutusSyote {
+  tyyppi: string;
+  tutkintoTaiPaaine?: string;
+  valmistui?: boolean;
+  valmistumisvuosi?: number | string | null;
+  aloittamisvuosi?: number | string | null;
+  lopettamisvuosi?: number | string | null;
+  suorituksenOsuus?: string | null;
+  kuvaus?: string;
+  liittyyTutkintoon?: string;
+}
+interface UlkomaanOpintoSyote {
+  tyyppi?: string;
+  kuvaus?: string;
+  liittyyTutkintoon?: string;
+}
+interface UlkomaanOpinnotSyote {
+  opinnot?: (UlkomaanOpintoSyote | null | undefined)[];
+  /** Vanha vapaatekstimuoto ennen rakenteisia `opinnot`-rivejä. */
+  kuvaus?: string;
+}
+interface KorttiSyote {
+  id?: string;
+  kuvaus?: string;
+  liittyyTutkintoon?: string;
+}
+interface TyokokemusSyote {
+  tehtava?: string;
+  tyonantaja?: string;
+  alkuKuukausi?: number | string | null;
+  alkuVuosi?: number | string | null;
+  loppuKuukausi?: number | string | null;
+  loppuVuosi?: number | string | null;
+  isPatkaTyo?: boolean;
+  tyoaikamuoto?: string;
+  kokonaiskestoKk?: number;
+  liittyyTutkintoon?: string;
+}
+interface HarrastusSyote {
+  nimi?: LocalizedString | null;
+  vuodet?: number | null;
+  lisatiedot?: LocalizedString[];
+}
 export interface MuotoiltuOsaaminenKohta {
   title: string;
   lines: string[];
   liittyyTutkintoon?: string;
+  /**
+   * Kohdan alkuperä. `"opintopolku"` => kaikki kohdan esitäytetyt
+   * kentät ovat yhä Oma opintopolusta (ei muokattu) => raportilla näytetään
+   * *"Lähde: Oma opintopolku"*. Muokattu/käsin syötetty => `undefined`.
+   */
+  lahde?: KentanLahde;
+}
+
+/**
+ * Onko kaikilla annetulla kenttäpolkuprefiksillä alkavilla metatietomerkinnöillä
+ * lähteenä `"opintopolku"` (eikä yhtään muokattua)? Edellyttää vähintään yhtä
+ * merkintää. Trailing-piste prefiksissä erottaa indeksit (`[1].` vs `[10].`).
+ */
+function onOpintopolkuLahde(meta: Kenttametatiedot | undefined, prefix: string): boolean {
+  if (!meta) return false;
+  const keys = Object.keys(meta).filter((k) => k.startsWith(prefix));
+  if (keys.length === 0) return false;
+  return keys.every((k) => meta[k]?.lahde === "opintopolku");
 }
 const opintoTyyppiLabelKey: Record<string, string> = {
   lukio: "opinnot.jatkoOpinnot.options.lukio",
@@ -34,7 +123,7 @@ const opintoTyyppiLabelKey: Record<string, string> = {
   yliopisto: "opinnot.jatkoOpinnot.options.yliopisto",
   muu: "opinnot.ulkomailla.types.muu",
 };
-function muotoilePeruskouluKohta(perusKoulu: any, t: TFunc): MuotoiltuOsaaminenKohta {
+function muotoilePeruskouluKohta(perusKoulu: PeruskouluSyote, t: TFunc): MuotoiltuOsaaminenKohta {
   const label = t("yhteenveto.perusopetusLabel");
   const yearText = perusKoulu.valmistumisvuosi ? `, ${perusKoulu.valmistumisvuosi}` : "";
   const title = `${label}${yearText}`;
@@ -52,27 +141,46 @@ function muotoilePeruskouluKohta(perusKoulu: any, t: TFunc): MuotoiltuOsaaminenK
   }
   return { title, lines, liittyyTutkintoon: perusKoulu.liittyyTutkintoon };
 }
+/**
+ * Onko peruskoulusta mitään näytettävää aiemman osaamisen listalla? Suorittamaton
+ * perusopetus ei ole opinto, joten sitä ei listata: `"ei_kaynyt"` on opiskelijan
+ * nimenomainen kielto ja puuttuva `status` tarkoittaa, ettei tietoa ole (esim.
+ * Oma opintopolku -tuonti ilman perusopetuksen opiskeluoikeutta).
+ */
+function onNaytettavaPeruskoulu(
+  perusKoulu: PeruskouluSyote | null | undefined,
+): perusKoulu is PeruskouluSyote {
+  return perusKoulu?.status === "valmistunut" || perusKoulu?.status === "osittain_tai_epavarma";
+}
 export function haeMuotoiltuPeruskoulu(
-  perusKoulu: any,
+  perusKoulu: PeruskouluSyote | null | undefined,
   t: TFunc,
+  meta?: Kenttametatiedot,
 ): MuotoiltuOsaaminenKohta | null {
-  if (!perusKoulu) return null;
+  if (!onNaytettavaPeruskoulu(perusKoulu)) return null;
   if (perusKoulu.suoritettuSuomessa === false) return null;
-  return muotoilePeruskouluKohta(perusKoulu, t);
+  const kohta = muotoilePeruskouluKohta(perusKoulu, t);
+  if (onOpintopolkuLahde(meta, "opinnot.perusKoulu.")) kohta.lahde = "opintopolku";
+  return kohta;
 }
 export function haeMuotoiltuUlkomaanPeruskoulu(
-  perusKoulu: any,
+  perusKoulu: PeruskouluSyote | null | undefined,
   t: TFunc,
 ): MuotoiltuOsaaminenKohta | null {
-  if (!perusKoulu) return null;
+  if (!onNaytettavaPeruskoulu(perusKoulu)) return null;
   if (perusKoulu.suoritettuSuomessa !== false) return null;
   return muotoilePeruskouluKohta(perusKoulu, t);
 }
-export function haeMuotoillutOpinnot(koulutukset: any[], t: TFunc): MuotoiltuOsaaminenKohta[] {
+export function haeMuotoillutOpinnot(
+  koulutukset: KoulutusSyote[],
+  t: TFunc,
+  meta?: Kenttametatiedot,
+): MuotoiltuOsaaminenKohta[] {
   if (!Array.isArray(koulutukset)) return [];
-  const regular = koulutukset.filter((k) => k.tyyppi !== "muu");
-  const others = koulutukset.filter((k) => k.tyyppi === "muu");
-  return [...regular, ...others].map((k) => {
+  const withIdx = koulutukset.map((k, idx) => ({ k, idx }));
+  const regular = withIdx.filter((x) => x.k.tyyppi !== "muu");
+  const others = withIdx.filter((x) => x.k.tyyppi === "muu");
+  return [...regular, ...others].map(({ k, idx }) => {
     const isMuu = k.tyyppi === "muu";
     const hasTutkintoName = k.tutkintoTaiPaaine && String(k.tutkintoTaiPaaine).trim() !== "";
     const baseName = hasTutkintoName
@@ -92,28 +200,32 @@ export function haeMuotoillutOpinnot(koulutukset: any[], t: TFunc): MuotoiltuOsa
     if (!isMuu && hasTutkintoName) {
       const typeLabelKey = opintoTyyppiLabelKey[k.tyyppi];
       if (typeLabelKey) {
-        lines.push(t(typeLabelKey as any));
+        lines.push(t(typeLabelKey));
       }
     }
     if (k.tyyppi === "lukio" && k.valmistui) {
       lines.push(t("yhteenveto.lukioValmistunutLabel"));
     }
     if (!k.valmistui && k.suorituksenOsuus) {
-      const progressText = t(`raporttiPdf.suoritus.osuus.${k.suorituksenOsuus}` as any);
+      const progressText = t(`raporttiPdf.suoritus.osuus.${k.suorituksenOsuus}`);
       lines.push(`${t("yhteenveto.suorituksenOsuus")} ${progressText}`);
     }
     if (k.kuvaus && String(k.kuvaus).trim() !== "") {
       lines.push(k.kuvaus.trim());
     }
+    const lahde: KentanLahde | undefined = onOpintopolkuLahde(meta, `opinnot.koulutukset[${idx}].`)
+      ? "opintopolku"
+      : undefined;
     return {
       title,
       lines,
       liittyyTutkintoon: k.liittyyTutkintoon,
+      lahde,
     };
   });
 }
 export function haeMuotoillutUlkomaanOpinnot(
-  ulkomailla: any,
+  ulkomailla: UlkomaanOpinnotSyote | null | undefined,
   t: TFunc,
 ): MuotoiltuOsaaminenKohta[] {
   if (!ulkomailla) return [];
@@ -126,11 +238,11 @@ export function haeMuotoillutUlkomaanOpinnot(
   };
   const entries: MuotoiltuOsaaminenKohta[] = [];
   if (Array.isArray(ulkomailla.opinnot)) {
-    for (const item of ulkomailla.opinnot as any[]) {
+    for (const item of ulkomailla.opinnot) {
       if (!item) continue;
       const rawType = String(item.tyyppi ?? "").trim();
       const labelKey = typeLabelKey[rawType];
-      const title = labelKey ? t(labelKey as any) : rawType;
+      const title = labelKey ? t(labelKey) : rawType;
       const description = String(item.kuvaus ?? "").trim();
       if (!title && !description) continue;
       entries.push({
@@ -144,16 +256,16 @@ export function haeMuotoillutUlkomaanOpinnot(
     const legacy = String(ulkomailla.kuvaus ?? "").trim();
     if (legacy) {
       entries.push({
-        title: t("opinnot.ulkomailla.sectionTitle" as any),
+        title: t("opinnot.ulkomailla.sectionTitle"),
         lines: [legacy],
       });
     }
   }
   return entries;
 }
-export function haeMuotoillutKortit(items: any[], t: TFunc): MuotoiltuOsaaminenKohta[] {
+export function haeMuotoillutKortit(items: KorttiSyote[], t: TFunc): MuotoiltuOsaaminenKohta[] {
   if (!Array.isArray(items)) return [];
-  const sorted = [...items].sort((a: any, b: any) => {
+  const sorted = [...items].sort((a, b) => {
     const aId = String(a?.id ?? "");
     const bId = String(b?.id ?? "");
     const aIdx = korttiJarjestys.indexOf(aId);
@@ -166,7 +278,7 @@ export function haeMuotoillutKortit(items: any[], t: TFunc): MuotoiltuOsaaminenK
   return sorted.map((it) => {
     const id = String(it?.id ?? "");
     const labelKey = korttiLabelit[id];
-    const title = labelKey ? t(labelKey as any) : id;
+    const title = labelKey ? t(labelKey) : id;
     const isOther = id === "muu";
     const lines: string[] = [];
     if (isOther && it?.kuvaus) {
@@ -179,7 +291,10 @@ export function haeMuotoillutKortit(items: any[], t: TFunc): MuotoiltuOsaaminenK
     };
   });
 }
-export function haeMuotoiltuTyokokemus(tyokokemus: any[], t: TFunc): MuotoiltuOsaaminenKohta[] {
+export function haeMuotoiltuTyokokemus(
+  tyokokemus: TyokokemusSyote[],
+  t: TFunc,
+): MuotoiltuOsaaminenKohta[] {
   if (!Array.isArray(tyokokemus)) return [];
   return tyokokemus.map((w) => {
     const startYear = w?.alkuVuosi;
@@ -188,14 +303,14 @@ export function haeMuotoiltuTyokokemus(tyokokemus: any[], t: TFunc): MuotoiltuOs
     const endMonth = w?.loppuKuukausi;
     let period = "";
     if (startYear) {
-      const startMonthName = startMonth ? t(`months.${startMonth}` as any) : "";
+      const startMonthName = startMonth ? t(`months.${startMonth}`) : "";
       const startPart = startMonthName ? `${startMonthName} ${startYear}` : `${startYear}`;
       if (endYear && endMonth) {
-        const endMonthName = t(`months.${endMonth}` as any);
+        const endMonthName = t(`months.${endMonth}`);
         const endPart = endMonthName ? `${endMonthName} ${endYear}` : `${endYear}`;
         period = `, ${startPart} \u2013 ${endPart}`;
       } else {
-        period = `, ${startPart} \u2013 ${t("yhteenveto.tyokokemusJatkuuEdelleen" as any)}`;
+        period = `, ${startPart} \u2013 ${t("yhteenveto.tyokokemusJatkuuEdelleen")}`;
       }
     }
     const title = `${w.tehtava ?? ""}${period}`;
@@ -205,12 +320,12 @@ export function haeMuotoiltuTyokokemus(tyokokemus: any[], t: TFunc): MuotoiltuOs
     }
     if (w.isPatkaTyo) {
       const kk = w.kokonaiskestoKk;
-      lines.push(t("yhteenveto.tyokokemusPatkaTyoKesto" as any, { kk: kk ?? "?" }));
+      lines.push(t("yhteenveto.tyokokemusPatkaTyoKesto", { kk: kk ?? "?" }));
     } else if (w.tyoaikamuoto) {
       const label =
         w.tyoaikamuoto === "kokoaikainen"
-          ? t("yhteenveto.tyokokemusKokoaikainen" as any)
-          : t("yhteenveto.tyokokemusOsaAikainen" as any);
+          ? t("yhteenveto.tyokokemusKokoaikainen")
+          : t("yhteenveto.tyokokemusOsaAikainen");
       lines.push(label);
     }
     return {
@@ -221,8 +336,9 @@ export function haeMuotoiltuTyokokemus(tyokokemus: any[], t: TFunc): MuotoiltuOs
   });
 }
 export function haeMuotoillutHarrastukset(
-  harrastukset: any[],
+  harrastukset: HarrastusSyote[],
   t: TFunc,
+  resolve: LocalizedResolver,
 ): MuotoiltuOsaaminenKohta[] {
   if (!Array.isArray(harrastukset)) return [];
   return harrastukset.map((v) => {
@@ -230,10 +346,14 @@ export function haeMuotoillutHarrastukset(
       typeof v.vuodet === "number" && v.vuodet > 0
         ? `, ${v.vuodet} ${t("raporttiPdf.common.years")}`
         : "";
-    const title = `${v.nimi ?? ""}${yearsText}`;
+    const nimi = resolve(v?.nimi);
+    const title = `${nimi}${yearsText}`;
     const lines: string[] = [];
-    if (Array.isArray(v.lisatiedot) && v.lisatiedot.length > 0) {
-      lines.push(v.lisatiedot.join(", "));
+    const lisatiedot = Array.isArray(v?.lisatiedot)
+      ? v.lisatiedot.map((d: LocalizedString) => resolve(d)).filter((s: string) => s.length > 0)
+      : [];
+    if (lisatiedot.length > 0) {
+      lines.push(lisatiedot.join(", "));
     }
     return {
       title,
@@ -241,13 +361,34 @@ export function haeMuotoillutHarrastukset(
     };
   });
 }
+
+/**
+ * Muotoilee tutkinnon osan LLM-analyysin näytettäviksi riveiksi kategorioittain
+ * (työkokemus → opinnot → harrastukset). Kategorian otsikko tulee i18n:stä ja
+ * perustelun teksti resolvoidaan halutulle kielelle. Tyhjät kategoriat ohitetaan.
+ * Käytetään sekä web-näkymässä että PDF:ssä.
+ */
+export function muotoileUnitAnalyysiRivit(
+  analyysi: RaporttiUnitAnalyysi | null | undefined,
+  t: TFunc,
+  resolve: LocalizedResolver,
+): string[] {
+  if (!analyysi) return [];
+  const rivit: string[] = [];
+  for (const kategoria of UNIT_ANALYYSI_KATEGORIAT) {
+    const teksti = resolve(analyysi[kategoria]).trim();
+    if (teksti) {
+      rivit.push(`${t(`raporttiPdf.analyysiKategoriat.${kategoria}`)}: ${teksti}`);
+    }
+  }
+  return rivit;
+}
 export function liittyyLabel(value: string | undefined, t: TFunc): string {
   switch (value) {
     case "liittyy":
       return t("yhteenveto.liittyy");
     case "saattaa_liittya":
       return t("yhteenveto.saattaaLiittya");
-    case "ei_liity":
     default:
       return t("yhteenveto.eiLiity");
   }

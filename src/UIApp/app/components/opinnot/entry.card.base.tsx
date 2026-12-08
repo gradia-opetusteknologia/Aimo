@@ -50,7 +50,7 @@ export default function EntryCardBase({
 }: EntryCardBaseProps) {
   const theme = useTheme();
   const { t } = useTranslation();
-  const errorMain = (theme as any).palette.error.main;
+  const errorMain = theme.palette.error.main;
   const boxRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (hasError && errorPulseToken > 0 && boxRef.current) {
@@ -72,21 +72,21 @@ export default function EntryCardBase({
       ref={boxRef}
       sx={{
         border: "1px solid",
-        borderColor: hasError ? errorMain : (theme as any).palette.outlineVariant,
+        borderColor: hasError ? errorMain : theme.palette.outlineVariant,
         borderRadius: "12px",
         p: 2,
-        backgroundColor: (theme as any).palette.surfaceAlt,
+        backgroundColor: theme.palette.surfaceAlt,
         boxShadow: hasError ? `0 0 0 1px ${errorMain}` : "none",
       }}
     >
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
         <Stack direction="column" spacing={0}>
           <Typography variant="h3" component="h2" sx={{ mb: hideLabelIndex ? 0 : 0.5 }}>
-            {titleOverride ?? t(titleKey as any)}
+            {titleOverride ?? t(titleKey)}
           </Typography>
           {!hideLabelIndex && (
             <Typography component="span" variant="body2" color="text.secondary">
-              {t(labelIndexKey as any, { index: index + 1 } as any)}
+              {t(labelIndexKey, { index: index + 1 })}
             </Typography>
           )}
         </Stack>
@@ -94,7 +94,7 @@ export default function EntryCardBase({
           onClick={onRemove}
           color="error"
           startIcon={<DeleteOutline />}
-          aria-label={t(removeLabelKey as any) as string}
+          aria-label={t(removeLabelKey)}
           sx={{
             fontSize: "0.875rem",
             lineHeight: "1.25rem",
@@ -121,11 +121,11 @@ export default function EntryCardBase({
             },
           }}
         >
-          {t(removeLabelKey as any)}
+          {t(removeLabelKey)}
         </Button>
       </Stack>
 
-      <Divider sx={{ mt: 1, mb: 2, borderColor: (theme as any).palette.outlineVariant }} />
+      <Divider sx={{ mt: 1, mb: 2, borderColor: theme.palette.outlineVariant }} />
 
       {children}
     </Box>

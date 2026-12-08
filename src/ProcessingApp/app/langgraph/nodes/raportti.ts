@@ -20,19 +20,58 @@
  */
 
 import type {
+  AmmatillinenKoulutus,
+  AmmattikorkeakouluKoulutus,
+  LocalizedString,
+  LukioKoulutus,
+  OpiskelijaKoulutus,
   OpiskelijaTyokokemus,
   RaporttiData,
+  RaporttiOsaAlue,
   RaporttiOsaaminenKohta,
+  RaporttiUnitAnalyysi,
+  RaporttiYtoTiedot,
   VapaaAjanOsaaminen,
+  YliopistoKoulutus,
+  YtoLahde,
 } from "@ostu/models";
+import { ilmanYtoLahteita, resolveLocalizedString } from "@ostu/models";
 import { logger } from "@ostu/utils";
 import outdent from "outdent";
 import { kirjaaTilasto, type TutkintoTiedot } from "../../services/analyticsService";
-import type { Lang } from "../../services/eperusteetService";
-import { EperusteetService } from "../../services/eperusteetService";
-import { tallennaRaportti } from "../../services/interviewsService";
+import type {
+  Lang,
+  RakenneNodeLocalized,
+  RakenneNodeLocalizedUnit,
+} from "../../services/eperusteetService";
+import {
+  EperusteetService,
+  pruneRakenneByOsaamisala,
+  ryhmaNimiMatchesTokens,
+  YTO_RYHMA_NIMI_TOKENS,
+} from "../../services/eperusteetService";
+import { keraaOsaTulokset } from "../../services/statisticsMappers";
+import {
+  arvioiYto,
+  merkitseTunnistamattomatYtoRyhmat,
+  osaAlueetYtoOsalle,
+  paatteleKohdeKausi,
+  paatteleYtoOsa,
+  ytoOsanTaso,
+} from "../../services/ytoSaannot";
+import { suodataPiilotetut } from "../historiaSuodatus";
 import { runLLMWithRetry } from "../llm";
 import type { AgentinTila, AgentinTilaState } from "../schemas/agentinTila";
+
+/** LLM:n palauttama harrastusrivi; kentät tarkistetaan käytettäessä. */
+type HarrastusRivi = {
+  Nimi?: unknown;
+  nimi?: unknown;
+  Vuodet?: unknown;
+  vuodet?: unknown;
+  Lisätiedot?: unknown;
+  lisatiedot?: unknown;
+} | null;
 
 const LLM_MIN_INTERVAL_MS = 200;
 
@@ -61,6 +100,76 @@ async function throttleLLMStart(): Promise<void> {
   await throttleQueue;
 }
 
+/**
+ * Rinnakkaisten LLM-kutsujen yläraja raportin unit-arvioinnissa.
+ *
+ * Suuren tutkinnon (esim. sosiaali- ja terveysalan perustutkinto)
+ * rakennepuussa on satoja tutkinnon osan esiintymää. `mapNode` käynnistää
+ * ne kaikki `Promise.all`-haaroissa, joten ilman ylärajaa lähes kaikki
+ * unit-arviot olisivat yhtä aikaa lennossa. Pelkkä `throttleLLMStart`
+ * porrastaa vain kutsujen *aloitukset* (200 ms välein) eikä rajoita
+ * samanaikaisten kutsujen määrää, jolloin LLM-backend ylikuormittuu,
+ * kutsut aikakatkaistaan 30 s kohdalla ja koko raportin generointi
+ * epäonnistuu. Tämä semafori pitää lennossa olevien kutsujen määrän
+ * hallittuna.
+ *
+ * Oletus on laskettu 6:sta 3:een, koska tuotantolokeissa havaittiin,
+ * että 6 rinnakkaista "think"-mallin kutsua kyllästää Azure OpenAI
+ * -deploymentin niin, että lähes jokainen kutsu aikakatkaistaan 30 s
+ * kohdalla (`AbortError`, ei 429) → 2 yritystä epäonnistuu ja koko
+ * raportti kaatuu. Pienempi rinnakkaisuus antaa yksittäisille kutsuille
+ * enemmän läpäisyä, jolloin ne ehtivät valmistua alle 30 s. Jos
+ * deploymentin TPM/RPM-kiintiötä nostetaan, arvoa voi nostaa
+ * ympäristömuuttujalla `RAPORTTI_LLM_MAX_CONCURRENCY` (oletus 12).
+ */
+const LLM_MAX_CONCURRENCY = (() => {
+  const raw = process.env.RAPORTTI_LLM_MAX_CONCURRENCY;
+  const n = raw != null && raw.trim() !== "" ? Number(raw) : Number.NaN;
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 12;
+})();
+
+let activeLLMCount = 0;
+const llmSlotWaiters: Array<() => void> = [];
+
+function acquireLLMSlot(): Promise<void> {
+  if (activeLLMCount < LLM_MAX_CONCURRENCY) {
+    activeLLMCount += 1;
+    return Promise.resolve();
+  }
+  // Slotti vapautuu myöhemmin `releaseLLMSlot`-kutsussa, joka herättää tämän
+  // odottajan vähentämättä laskuria — slotti siirtyy suoraan meille.
+  return new Promise<void>((resolve) => llmSlotWaiters.push(resolve));
+}
+
+function releaseLLMSlot(): void {
+  const next = llmSlotWaiters.shift();
+  if (next) {
+    next();
+  } else {
+    activeLLMCount = Math.max(0, activeLLMCount - 1);
+  }
+}
+
+/**
+ * Muodostaa LLM:n palauttamasta JSON-objektista `LocalizedString`-arvon. Poimii
+ * vain merkkijonokentät `fi`/`sv`/`en` ja trimmaa ne; tyhjät kielet jätetään pois,
+ * jolloin renderöinnin fallback-järjestys (resolveLocalizedString) hoitaa
+ * puuttuvat kielet. Käytetään raportin LLM-tekstien (yhteenveto, harrastukset,
+ * unit-analyysi) kolmikielistämiseen.
+ */
+function toLocalizedString(raw: unknown): LocalizedString {
+  const obj = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const pick = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const out: LocalizedString = {};
+  const fi = pick(obj.fi);
+  const sv = pick(obj.sv);
+  const en = pick(obj.en);
+  if (fi) out.fi = fi;
+  if (sv) out.sv = sv;
+  if (en) out.en = en;
+  return out;
+}
+
 function computeWorkExperienceYears(tyokokemus: OpiskelijaTyokokemus[]): number {
   const now = new Date();
   let totalMonths = 0;
@@ -77,7 +186,7 @@ function computeWorkExperienceYears(tyokokemus: OpiskelijaTyokokemus[]): number 
 }
 
 export async function raportti(state: AgentinTilaState) {
-  const threadId = String((state as any)?.threadId || "").trim();
+  const threadId = String(state.threadId || "").trim();
   logger.info(`[${threadId}] Aloitetaan raportin luonti`);
 
   const rawLang = state.kieli;
@@ -88,21 +197,30 @@ export async function raportti(state: AgentinTilaState) {
     );
   }
   const kieliLang = rawLang as Lang;
-  const tutkintoIdStr = String(state.tutkintoId);
+  // Lukupolku ajetaan profiilin tunnisteella; `tutkintoId` jää analytiikkaan.
+  const profiiliIdStr = String(state.profiiliId ?? state.tutkintoId);
   const tutkinnonNimi = state.tutkinnonNimi;
+  // Osaamisalakonteksti raporttiin.
+  // - Asetettu osaamisala → liitetään otsikkoon/yhteenvetoon, esim.
+  //   "Ravintola- ja catering-alan perustutkinto, ruokapalvelun osaamisala (Kokki)".
+  // - "Ei vielä valittu" (osaamisalaNimi="") → osaamisalaa ei mainita
+  //   raportissa erillisellä rivillä; LLM voi käyttää tutkinnon yleisnimeä.
+  const osaamisalaNimi = String(state.osaamisalaNimi || "");
+  const osaamisalaTutkintonimike = String(state.osaamisalaTutkintonimike || "");
+  const osaamisalaKonteksti = osaamisalaNimi
+    ? osaamisalaTutkintonimike
+      ? `\n      Osaamisala: ${osaamisalaNimi} (${osaamisalaTutkintonimike})`
+      : `\n      Osaamisala: ${osaamisalaNimi}`
+    : "";
 
-  const historyArr = Array.isArray((state as any)?.keskusteluHistoria)
-    ? (state as any).keskusteluHistoria
-    : [];
+  const historyArr = Array.isArray(state.keskusteluHistoria) ? state.keskusteluHistoria : [];
   if (historyArr.length === 0) {
-    throw new Error("keskusteluhistoria on tyhjä. Suorita haastattelu loppuun ennen raportin pyytämistä.");
+    throw new Error(
+      "keskusteluhistoria on tyhjä. Suorita haastattelu loppuun ennen raportin pyytämistä.",
+    );
   }
 
-  const hiddenIdsArr: string[] = Array.isArray((state as any)?.hiddenMessageIds)
-    ? ((state as any).hiddenMessageIds as string[])
-    : [];
-  const hiddenIds = new Set<string>(hiddenIdsArr);
-  const siivottuHistoria = historyArr.filter((m: any) => !hiddenIds.has(String(m?.id ?? "")));
+  const siivottuHistoria = suodataPiilotetut(historyArr, state.hiddenMessageIds);
 
   logger.debug("Luodaan raportti tutkinnon nimellä: ", tutkinnonNimi);
 
@@ -123,32 +241,43 @@ export async function raportti(state: AgentinTilaState) {
     tyokokemus: [],
   };
 
+  /**
+   * Profiili LLM-kehotteita varten: YTO-sääntömoottorin lähdedata karsitaan,
+   * koska se on satoja rivejä oppiaine- ja moduulitason suorituksia eikä
+   * kielimalli käytä sitä mihinkään (YTO arvioidaan sääntöpohjaisesti).
+   */
+  const OpiskelijaKehotteeseen = ilmanYtoLahteita(opiskelija);
+
   const OpiskelijaIlmanLupiaJaKortteja = (() => {
     try {
-      const clone = JSON.parse(JSON.stringify(opiskelija));
+      const clone = JSON.parse(JSON.stringify(OpiskelijaKehotteeseen));
       if (clone && typeof clone === "object") {
-        delete (clone as any).luvatJaKortit;
+        delete clone.luvatJaKortit;
       }
       return clone;
     } catch {
-      return opiskelija;
+      return OpiskelijaKehotteeseen;
     }
   })();
 
-  const kieliLisaohje =
-    kieliPrompt === "svenska"
-      ? `- Använd alltid ordet "studerande" (inte "student" eller "elev") på svenska.\n      `
-      : "";
+  // Ruotsinkielisissä teksteissä käytetään aina sanaa "studerande". Koska raportin
+  // LLM-tekstit tuotetaan nyt kaikilla kolmella kielellä (alkuperäinen kieli +
+  // käännökset), ohje annetaan aina alkuperäisestä kielestä riippumatta.
+  const kieliLisaohje = `- Använd alltid ordet "studerande" (inte "student" eller "elev") på svenska.\n      `;
+  // Avaimet fi/sv/en JSON-tulosteissa: alkuperäinen kieli kirjoitetaan ensin ja
+  // muut kielet ovat sen uskollisia käännöksiä (ei uutta arviointia).
+  const jsonKieliOhje =
+    'Palauta JSON-objekti avaimilla "fi" (suomi), "sv" (ruotsi) ja "en" (amerikanenglanti).';
 
-  let yhteenvetoTeksti = "";
+  let yhteenvetoLocalized: LocalizedString = {};
   {
     const kehote = outdent`
-      Kirjoita VAIN kielellä "${kieliPrompt}" tiivis yhteenveto opiskelijasta opiskelijaprofiilin ja haastattelun perusteella (noin 4-8 virkettä tietojen laajuuden mukaan), äläkä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty:
+      Kirjoita tiivis yhteenveto opiskelijasta opiskelijaprofiilin ja haastattelun perusteella (noin 4-8 virkettä tietojen laajuuden mukaan). Laadi yhteenveto ENSIN kielellä "${kieliPrompt}" ja KÄÄNNÄ se sen jälkeen muille pyydetyille kielille muuttamatta sisältöä tai merkitystä (älä arvioi uudelleen, vain käännä).
 
-      Tutkinnon nimi: ${tutkinnonNimi}
+      Tutkinnon nimi: ${tutkinnonNimi}${osaamisalaKonteksti}
 
       Opiskelijan profiili (JSON):
-      ${JSON.stringify(opiskelija)}
+      ${JSON.stringify(OpiskelijaKehotteeseen)}
 
       Keskusteluhistoria (JSON, siivottu, ilman hylättyjä viestejä):
       ${JSON.stringify(siivottuHistoria)}
@@ -157,28 +286,31 @@ export async function raportti(state: AgentinTilaState) {
       ${kieliLisaohje}- Painota ammatillisia tutkinnon osia ja niihin liittyvää tekemistä.
       - Hyödynnä opiskelijaprofiilin "liittyyTutkintoon" -merkintää: priorisoi tiedot, joissa arvo on "liittyy", ja toissijaisesti "saattaa_liittya"; älä huomioi tietoja, joissa arvo on "ei_liity".
       - Käytä AINA selkeää kappalejakoa, jotta teksti on helppolukuista.
-      - Palauta VAIN yhteenveto ilman esipuhetta tai jälkikommentteja.
+
+      ${jsonKieliOhje} Jokaisen arvon tulee olla yhteenveto kyseisellä kielellä, ilman esipuhetta tai jälkikommentteja. Palauta VAIN JSON ilman koodiaitoja.
     `;
     const res = await runLLMWithRetry({
       prompt: kehote,
-      timeoutMs: 20_000,
-      responseType: "text",
+      // Kolmikielinen tuotos (fi/sv/en) kasvattaa vastauksen kokoa, joten
+      // "think"-mallille annetaan enemmän aikaa kuin yksikielisessä versiossa.
+      timeoutMs: 45_000,
+      responseType: "json",
       model: "think",
       tag: "raportti_yhteenveto",
     });
-    if (!res || typeof res !== "string" || !res.trim()) {
+    yhteenvetoLocalized = toLocalizedString(res);
+    if (!resolveLocalizedString(yhteenvetoLocalized, kieliLang, kieliLang).trim()) {
       logger.error("raportti: LLM-yhteenveto epäonnistui: tyhjä tai virheellinen vastaus");
       throw new Error("LLM step failed: raportti_yhteenveto");
     }
-    yhteenvetoTeksti = res.trim();
   }
 
-  const opinnot = (opiskelija as any)?.opinnot ?? {
+  const opinnot = opiskelija.opinnot ?? {
     perusKoulu: { status: "osittain_tai_epavarma", valmistumisvuosi: null },
     koulutukset: [],
   };
-  const luvatJaKortit = (opiskelija as any)?.luvatJaKortit ?? { items: [] };
-  const opinnotUlkomailla = (opiskelija as any)?.opinnotUlkomailla ?? {
+  const luvatJaKortit = opiskelija.luvatJaKortit ?? { items: [] };
+  const opinnotUlkomailla = opiskelija.opinnotUlkomailla ?? {
     suorittanut: false,
     opinnot: [],
   };
@@ -187,7 +319,7 @@ export async function raportti(state: AgentinTilaState) {
   {
     const kokoHistoria = siivottuHistoria;
     if (kokoHistoria.length > 0) {
-      const yksinkertaistettuHistoria = kokoHistoria.map((e: any) => ({
+      const yksinkertaistettuHistoria = kokoHistoria.map((e) => ({
         role: e?.role,
         aihe: e?.aihe,
         viesti: e?.viesti,
@@ -195,11 +327,11 @@ export async function raportti(state: AgentinTilaState) {
       const historiastaPoimintaPrompt = outdent`
         Saat opiskelijan haastattelun keskusteluhistorian (JSON). Poimi sieltä opiskelijan vapaa-ajan harrastukset ja kiinnostuksen kohteet.
         Käytä ENSISIJAISESTI käyttäjän ("user") vastauksia; assistentin ("assistant") viestit antavat vain kontekstia.
-        Kirjoita KAIKKI seuraavat tekstikentät VAIN kielellä "${kieliPrompt}", äläkä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty.
-        Muodosta 3–8 riviä, jos tietoa on. Jokaisessa:
-        - Nimi: Kielellä "${kieliPrompt}" harrastuksen nimi (yksi sana tai lyhyt fraasi).
-        - Vuodet: Kielellä "${kieliPrompt}" kokemus vuosina kokonaislukuna, jos ilmenee; muuten tyhjä
-        - Lisätiedot: ["lyhyt lisätieto", ...] enintään 3 kpl, jokainen kielellä "${kieliPrompt}". Kirjoita lyhyitä, pilkulla erotettavia lauseenosia (vain ensimmäinen voi alkaa isolla alkukirjaimella).
+        Laadi tekstikentät ENSIN kielellä "${kieliPrompt}" ja KÄÄNNÄ ne sen jälkeen muille pyydetyille kielille muuttamatta sisältöä (älä keksi uutta tietoa, vain käännä).
+        Muodosta 3–8 riviä, jos tietoa on. Jokaisessa rivissä:
+        - "Nimi": harrastuksen nimi (yksi sana tai lyhyt fraasi) objektina { "fi": "...", "sv": "...", "en": "..." }.
+        - "Vuodet": kokemus vuosina kokonaislukuna, jos ilmenee; muuten null. Sama luku kaikilla kielillä (ei käännettävä).
+        - "Lisätiedot": enintään 3 kpl lyhyitä, pilkulla erotettavia lauseenosia. Jokainen alkio on objekti { "fi": "...", "sv": "...", "en": "..." }.
 
         HUOMIOITAVAA:
         - ÄLÄ poimi asioita, jotka käyttäjä on maininnut vain selityksenä sille, miksi hänellä EI ole harrastuksia (esim. lasten kuskaaminen, peruskunnon ylläpito, arkiset kotityöt, satunnainen lenkkeily, satunnainen neulominen).
@@ -211,11 +343,13 @@ export async function raportti(state: AgentinTilaState) {
         Keskusteluhistoria (JSON):
         ${JSON.stringify(yksinkertaistettuHistoria)}
 
-        Palauta VAIN JSON-taulukko täsmälleen tällä avainkirjoituksella (Nimi, Vuodet, Lisätiedot). Älä lisää selityksiä tai koodiaitoja.
+        ${kieliLisaohje.trim()}
+        Palauta VAIN JSON-taulukko, jonka jokaisessa alkiossa on avaimet "Nimi", "Vuodet" ja "Lisätiedot" yllä kuvatussa muodossa. Älä lisää selityksiä tai koodiaitoja.
       `;
       const parsed1 = await runLLMWithRetry({
         prompt: historiastaPoimintaPrompt,
-        timeoutMs: 30_000,
+        // Nimi + lisätiedot nyt kolmella kielellä → suurempi tuotos, lisää aikaa.
+        timeoutMs: 45_000,
         responseType: "json",
         model: "chat",
         tag: "raportti_harrastukset_historia",
@@ -227,31 +361,33 @@ export async function raportti(state: AgentinTilaState) {
         throw new Error("LLM step failed: raportti_harrastukset_historia");
       }
 
-      const capFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+      const capFirstStr = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+      const lowerFirstStr = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+      const mapLocalized = (ls: LocalizedString, fn: (s: string) => string): LocalizedString => {
+        const out: LocalizedString = {};
+        if (ls.fi) out.fi = fn(ls.fi);
+        if (ls.sv) out.sv = fn(ls.sv);
+        if (ls.en) out.en = fn(ls.en);
+        return out;
+      };
+      const isEmptyLs = (ls: LocalizedString) =>
+        !resolveLocalizedString(ls, kieliLang, kieliLang).trim();
 
-      const mapped = (parsed1 as any[])
-        .map((x: any) => {
-          const nimiRaw = String(x?.Nimi ?? x?.nimi ?? "").trim();
-          const nimi = capFirst(nimiRaw);
+      const mapped = (parsed1 as HarrastusRivi[])
+        .map((x) => {
+          const nimi = mapLocalized(toLocalizedString(x?.Nimi ?? x?.nimi), capFirstStr);
           const vuodetRaw = x?.Vuodet ?? x?.vuodet;
           const vuodet = vuodetRaw == null || vuodetRaw === "" ? null : Number(vuodetRaw);
-          const lisatiedotArrRaw = Array.isArray(x?.Lisätiedot ?? x?.lisatiedot)
-            ? (x?.Lisätiedot ?? x?.lisatiedot)
-            : [];
-          const lisatiedotTrimmed = lisatiedotArrRaw
-            .map((s: any) => String(s || "").trim())
-            .filter(Boolean);
-          let lisatiedot: string[] = [];
-          if (lisatiedotTrimmed.length > 0) {
-            const firstDetail = capFirst(lisatiedotTrimmed[0]);
-            const restDetails = lisatiedotTrimmed.slice(1).map((s: string) => {
-              const str = String(s || "");
-              if (!str) return "";
-              return str.charAt(0).toLowerCase() + str.slice(1);
-            });
-            lisatiedot = [firstDetail, ...restDetails].filter(Boolean);
-          }
-          if (!nimi) return null;
+          const lisatiedotRaw = x?.Lisätiedot ?? x?.lisatiedot;
+          const lisatiedotArrRaw: unknown[] = Array.isArray(lisatiedotRaw) ? lisatiedotRaw : [];
+          const lisatiedotLs = lisatiedotArrRaw
+            .map((d: unknown) => toLocalizedString(d))
+            .filter((ls: LocalizedString) => !isEmptyLs(ls));
+          const lisatiedot: LocalizedString[] = lisatiedotLs.map(
+            (ls: LocalizedString, idx: number) =>
+              mapLocalized(ls, idx === 0 ? capFirstStr : lowerFirstStr),
+          );
+          if (isEmptyLs(nimi)) return null;
           return {
             nimi,
             vuodet: Number.isFinite(vuodet) ? (vuodet as number) : null,
@@ -266,130 +402,139 @@ export async function raportti(state: AgentinTilaState) {
   }
 
   let rakenne: RaporttiOsaaminenKohta | undefined;
+  let ytoTiedot: RaporttiYtoTiedot | undefined;
   try {
-    const details = await EperusteetService.getTutkintoDetails(tutkintoIdStr, kieliLang);
+    const details = await EperusteetService.getTutkintoDetailsLocalized(profiiliIdStr);
 
-    const isCommonUnitsName = (name: string): boolean => {
-      const n = String(name || "").toLowerCase();
-      return (
-        n.includes("yhteiset tutkinnon osat") ||
-        n.includes("gemensamma examensdelar") ||
-        n.includes("common units")
+    /**
+     * Rajaa rakennepuu opiskelijan valitseman osaamisalan mukaan **ennen** kuin
+     * tutkinnon osat arvioidaan raporttiin. Tällöin:
+     *
+     * - **Asetettu osaamisala** (esim. `"1797"`): raportissa näkyvät
+     *   ainoastaan yhteiset pakolliset osat + valitun osaamisalan
+     *   pakolliset osat + valinnaiset osat. Muiden osaamisalojen pakolliset
+     *   osat jätetään pois.
+     * - **"Ei vielä valittu"** (`osaamisalaKoodi == null` ja tutkinnolla
+     *   on osaamisaloja): raportille jäävät **kaikkien** osaamisalojen
+     *   pakolliset osat, jotta osaamista voi tunnistaa koko tutkintoon
+     *   silloin kun opiskelija tekee valintansa vasta myöhemmin.
+     *   Osaamisalakohtaiset osat rajataan pois vain haastattelusta;
+     *   raportilla valinnan puuttuminen ainoastaan merkitään.
+     *   Osaamisalaryhmät säilyvät nimineen, joten opiskelija
+     *   näkee mikä osa kuuluu mihin alaan.
+     * - **Tutkinto ilman osaamisaloja**: pruning ei muuta rakennetta,
+     *   koska kaikki osat ovat joko `yhteinen_pakollinen` tai `valinnainen`
+     *   (kaikki tutkinnon pakolliset osat pysyvät mukana).
+     *
+     * Rajaus on tärkeä ennen kallista LLM-arviointia, koska se
+     * (1) rajaa `osaaminenSuhteessaTutkintoon`-rakenteen opiskelijan osaamisalaan
+     * kuuluviin osiin ja (2) säästää LLM-kutsuja niiltä unit-solmuilta, joita opiskelijan
+     * osaamisala ei kosketa.
+     */
+    const filteredRakenne = pruneRakenneByOsaamisala(
+      details?.rakenne ?? null,
+      (state.osaamisalaKoodi as string | null | undefined) ?? null,
+      { sisallytaKaikkiIlmanValintaa: true },
+    );
+
+    /**
+     * Yhteisten tutkinnon osien sääntöarviointi (OPH-3887-2026, liitteet 1–4).
+     *
+     * Lähteenä on **vain** Oma opintopolku -tuonnin `ytoLahteet` (11.8.2026
+     * linjaus): käsin syötetyt esitiedot eivät riitä YTO-osaamisen
+     * tunnistamiseen, koska säännöt tarvitsevat oppiaine- ja moduulitason
+     * laajuudet. Ilman lähdettä koko YTO-haara jää `ei_tunnistettu`-tasolle
+     * eikä sitä paikata LLM:llä.
+     */
+    const kohdeKausi = paatteleKohdeKausi(details?.voimaantulo);
+    const ytoArvio = arvioiYto(
+      (opiskelija as { ytoLahteet?: YtoLahde[] } | null | undefined)?.ytoLahteet,
+      kohdeKausi,
+    );
+    if (ytoArvio) {
+      ytoTiedot = {
+        matriisit: ytoArvio.matriisit,
+        kohdeKausi: ytoArvio.kohdeKausi,
+        lahteet: ytoArvio.lahteet,
+        taydennysMerkintoja: ytoArvio.taydennysMerkintoja,
+      };
+      logger.info(
+        `[raportti][YTO] sääntöarvio: kausi ${ytoArvio.kohdeKausi}, matriisit ` +
+          `${ytoArvio.matriisit.join("+") || "-"}, ${ytoArvio.lahteet.length} lähdettä`,
       );
-    };
+    } else {
+      logger.info("[raportti][YTO] ei Opintopolku-lähdettä — YTO-osat jäävät tunnistamatta");
+    }
 
-    const compareToThreshold = (
-      y: number | null | undefined,
-      m: number | null | undefined,
-      ty: number,
-      tm: number,
-    ): 1 | 0 | -1 => {
-      const year = typeof y === "number" ? y : null;
-      const month = typeof m === "number" ? m : null;
-      if (!year) return 0;
-      if (year > ty) return 1;
-      if (year < ty) return -1;
-
-      if (month == null) return 0;
-      return month >= tm ? 1 : -1;
-    };
-
-    const getNum = (v: any): number | null => {
-      const n = Number(v);
-      return Number.isFinite(n) && n > 0 ? n : null;
-    };
-
-    const evaluateCommonUnitsBaseline = (): {
-      taso: "osaamista" | "jonkin_verran_osaamista" | "ei_tunnistettu";
-      reason: string;
-    } => {
-      try {
-        const koulutukset: any[] = Array.isArray((opiskelija as any)?.opinnot?.koulutukset)
-          ? (opiskelija as any).opinnot.koulutukset
-          : [];
-
-        let hasOsaamista = false;
-        let hasJvo = false;
-
-        for (const k of koulutukset) {
-          const tyyppi = k?.tyyppi;
-          const valmistui = k?.valmistui === true;
-
-          if (tyyppi === "lukio") {
-            if (valmistui) {
-              const vy = getNum(k?.valmistumisvuosi);
-              if (vy != null && vy >= 2005) {
-                logger.debug(`YTO: completed modern lukio detected (year ${vy})`);
-                hasOsaamista = true;
-              }
-            } else {
-              const ay = getNum(k?.aloittamisvuosi);
-              if (ay != null && ay >= 2005) {
-                logger.debug(`YTO: ongoing lukio detected (start year ${ay})`);
-                hasJvo = true;
-              }
-            }
-            continue;
-          }
-
-          if (tyyppi === "ammatillinenKoulutus") {
-            const aste = String(k?.ammattiTutkinnonAste || "").toLowerCase();
-            if (aste !== "perustutkinto") continue;
-            if (valmistui) {
-              const vy = getNum(k?.valmistumisvuosi);
-              if (vy != null && vy >= 2015) {
-                logger.debug(`YTO: completed modern PT detected (year ${vy})`);
-                hasOsaamista = true;
-              }
-            } else {
-              const ay = getNum(k?.aloittamisvuosi);
-              if (ay != null && ay >= 2015) {
-                logger.debug(`YTO: ongoing PT detected (start year ${ay})`);
-                hasJvo = true;
-              }
-            }
-          }
-        }
-
-        if (hasOsaamista) {
-          return {
-            taso: "osaamista",
-            reason: "Baseline from studies (completed lukio >= 2005 or PT >= 2015)",
-          };
-        }
-        if (hasJvo) {
-          return {
-            taso: "jonkin_verran_osaamista",
-            reason: "Baseline from studies (ongoing lukio >= 2005 or PT >= 2015)",
-          };
-        }
-      } catch (err) {
-        logger.warn("YTO: baseline evaluation failed:", err);
+    /**
+     * Yhden YTO-tutkinnon osan (esim. "Viestintä- ja vuorovaikutusosaaminen")
+     * arvio osa-alueistaan. Ei LLM-kutsua: osa-alueiden vastaavuus on
+     * OPH:n taulukossa, eikä sitä tulkita kielimallilla.
+     */
+    const arvioiYtoYksikko = (
+      nimi: LocalizedString,
+    ): { taso: UnitArvio["taso"]; osaAlueet?: RaporttiOsaAlue[]; taydennysMerkinta?: boolean } => {
+      if (!ytoArvio) return { taso: "ei_tunnistettu" };
+      const ytoOsa = paatteleYtoOsa(nimi);
+      if (!ytoOsa) {
+        logger.warn(
+          `[raportti][YTO] tuntematon yhteinen tutkinnon osa "${resolveLocalizedString(nimi, kieliLang, kieliLang)}" — ei osa-aluearviota`,
+        );
+        return { taso: "ei_tunnistettu" };
       }
-      return { taso: "ei_tunnistettu", reason: "" };
+      const osaAlueet = osaAlueetYtoOsalle(ytoArvio, ytoOsa);
+      const taso = ytoOsanTaso(osaAlueet);
+      // Tähti tarkoittaa "vastaa muuten, mutta osa tavoitteista täydennettävänä",
+      // joten se on mielekäs vain täysin tunnistetulla tutkinnon osalla. Jos osa
+      // osa-alueista jää tunnistamatta, tähti näkyy vain niillä osa-alueriveillä,
+      // joita se koskee.
+      const taydennysMerkinta =
+        taso === "osaamista" && osaAlueet.some((osaAlue) => osaAlue.taydennysMerkinta === true);
+      return { taso, osaAlueet, taydennysMerkinta };
     };
 
+    type UnitArvio = {
+      taso: "osaamista" | "jonkin_verran_osaamista" | "ei_tunnistettu";
+      analyysi?: RaporttiUnitAnalyysi;
+    };
+
+    /**
+     * Arvioi yhden tutkinnon osan osaamistason ja muodostaa analyysitekstin.
+     *
+     * Tutkinnon osien deduplikointi on `eperusteetService`-parserin vastuulla:
+     * {@link pruneRakenneByOsaamisala} palauttaa rakennepuun, jossa kukin
+     * tutkinnon osa esiintyy vain kerran (tyyppi C:n — esim. sote/taide —
+     * osaamisalahaarojen toistot karsitaan jo parserissa). Siksi raporttinoodi
+     * ei enää pidä omaa arviointivälimuistia saman osan toistuvien LLM-kutsujen
+     * estämiseksi — vastuu on yhdessä paikassa (parserissa). Rinnakkaisten
+     * LLM-kutsujen määrää rajoittaa edelleen semafori
+     * ({@link LLM_MAX_CONCURRENCY}) ja porrastus ({@link throttleLLMStart}).
+     */
     async function arvioiTasoJaAnalyysi(
       nimi: string,
-      context: any,
-      underCommonUnits: boolean,
-    ): Promise<{
-      taso: "osaamista" | "jonkin_verran_osaamista" | "ei_tunnistettu";
-      analyysi: string;
-    }> {
+      context: RakenneNodeLocalizedUnit,
+    ): Promise<UnitArvio> {
       const stripHtml = (html: string) =>
         String(html || "")
           .replace(/<[^>]*>/g, " ")
           .replace(/\s+/g, " ")
           .trim();
       const limit = (s: string | null, max: number) => (s && s.length > max ? s.slice(0, max) : s);
-      const oso =
-        typeof context?.ammattitaidonOsoittamistavat === "string"
-          ? stripHtml(context.ammattitaidonOsoittamistavat)
-          : null;
-      const kohdealueetArr = Array.isArray(context?.ammattitaitovaatimustenKohdealueet)
-        ? (context.ammattitaitovaatimustenKohdealueet as string[])
+      // Tutkinnon osan kentät tulevat LocalizedString-muodossa
+      // getTutkintoDetailsLocalized-kutsusta — resolvoidaan haastattelun
+      // alkuperäisellä kielellä LLM-prompttia varten.
+      const osoLocalized = context?.ammattitaidonOsoittamistavat as
+        | LocalizedString
+        | null
+        | undefined;
+      const osoStr = resolveLocalizedString(osoLocalized, kieliLang, kieliLang);
+      const oso = osoStr ? stripHtml(osoStr) : null;
+      const kohdealueetLocalizedArr = Array.isArray(context?.ammattitaitovaatimustenKohdealueet)
+        ? (context.ammattitaitovaatimustenKohdealueet as LocalizedString[])
         : [];
+      const kohdealueetArr = kohdealueetLocalizedArr
+        .map((ls) => resolveLocalizedString(ls, kieliLang, kieliLang))
+        .filter((s) => s.length > 0);
       const kohdealueetStr = kohdealueetArr.length > 0 ? kohdealueetArr.join("; ") : null;
       const tutkinnonOsanTiedot = {
         tutkinnonOsa: {
@@ -400,47 +545,6 @@ export async function raportti(state: AgentinTilaState) {
         ammattitaidonOsoittamistavat: limit(oso, 10000),
         ammattitaitovaatimustenKohdealueet: limit(kohdealueetStr, 10000),
       };
-      const jarjestysOhjeKielittain: Record<Lang, string> = {
-        fi: "- Erottele kategoriat erillisiksi riveiksi tässä järjestyksessä: Työkokemus, Opinnot, Harrastukset.",
-        sv: "- Dela upp kategorierna på separata rader i denna ordning: Arbetserfarenhet, Studier, Hobbyer.",
-        en: "- Separate the categories into distinct lines in this order: Work experience, Studies, Hobbies.",
-      };
-      const riviFormaattiKielittain: Record<Lang, string> = {
-        fi: '- Rivin muoto: "Työkokemus: <lyhyt perustelu>" (tai "Opinnot: ...", "Harrastukset: ...").',
-        sv: '- Radformat: "Arbetserfarenhet: <kort motivering>" (eller "Studier: ...", "Hobbyer: ...").',
-        en: '- Line format: "Work experience: <short justification>" (or "Studies: ...", "Hobbies: ...").',
-      };
-      const jarjestysOhje = jarjestysOhjeKielittain[kieliLang] || jarjestysOhjeKielittain.fi;
-      const riviFormaatti = riviFormaattiKielittain[kieliLang] || riviFormaattiKielittain.fi;
-
-      if (underCommonUnits) {
-        const baseline = evaluateCommonUnitsBaseline();
-        if (baseline.taso !== "ei_tunnistettu") {
-          logger.debug(`YTO: baseline result for "${nimi}": ${baseline.taso} (${baseline.reason})`);
-          const reasonByLang: Record<Lang, string> = {
-            fi:
-              baseline.taso === "osaamista"
-                ? "Peruste: valmistunut lukiosta 8/2005 jälkeen tai ammatillinen perustutkinto suoritettu 8/2015 jälkeen."
-                : "Peruste: keskeneräiset lukio-opinnot 8/2005 jälkeen tai keskeneräinen ammatillinen perustutkinto 8/2015 jälkeen.",
-            sv:
-              baseline.taso === "osaamista"
-                ? "Grund: avlagd gymnasieexamen efter 8/2005 eller yrkesinriktad grundexamen efter 8/2015."
-                : "Grund: pågående gymnasiestudier efter 8/2005 eller pågående yrkesinriktad grundexamen efter 8/2015.",
-            en:
-              baseline.taso === "osaamista"
-                ? "Basis: completed upper secondary after 8/2005 or VET basic qualification after 8/2015."
-                : "Basis: ongoing upper secondary studies after 8/2005 or ongoing VET basic qualification after 8/2015.",
-          };
-          return { taso: baseline.taso, analyysi: reasonByLang[kieliLang] || reasonByLang.fi };
-        }
-
-        logger.debug(`YTO: no baseline found for "${nimi}", defaulting to ei_tunnistettu`);
-        return {
-          taso: "ei_tunnistettu",
-          analyysi: "",
-        };
-      }
-
       const prompt = outdent`
           Arvioi opiskelijan osaaminen tutkinnon osaan "${nimi}" ja kirjoita lyhyt perustelu. Käytä kirjoitusmuotona kolmatta persoonaa.
           Opiskelijan profiili (JSON): ${JSON.stringify(OpiskelijaIlmanLupiaJaKortteja)}
@@ -448,23 +552,21 @@ export async function raportti(state: AgentinTilaState) {
           Haastattelun keskusteluhistoria (JSON, siivottu, ilman hylättyjä viestejä): ${JSON.stringify(siivottuHistoria)}
           Tutkinnon osan tiedot (JSON): ${JSON.stringify(tutkinnonOsanTiedot)}
 
-          Muodosta "analyysi" seuraavasti (pidä se yhtenä merkkijonona):
-          ${jarjestysOhje}
-          - Lisää rivi VAIN, jos kyseiselle kategorialle löytyy perusteltu yhteys tämän nimenomaisen tutkinnon osan tietoihin.
-          - TYÖKOKEMUS: arvioi jokaisen työkokemuskohdan todellinen merkitys tähän tutkinnon osaan huomioimalla sekä kesto että tuoreus. Pitkäkestoinen (vähintään ~1 vuosi) ja tuore kokemus on huomattavasti merkittävämpää kuin lyhyt tai vanha. Jos kokemus on sekä lyhytkestoinen (alle ~6 kk) että vanha (päättynyt yli ~10 vuotta sitten), älä huomioi sitä tämän tutkinnon osan analyysissä lainkaan, ellei yhteys ole poikkeuksellisen vahva ja konkreettinen. Lyhyt mutta tuore kokemus tai pitkä mutta vanha kokemus voidaan mainita tapauskohtaisesti, mutta selvästi pienemmällä painoarvolla kuin pitkä ja tuore kokemus.
-          - OPINNOT: arvioi jokaisen opintokohdan todellinen merkitys tähän tutkinnon osaan huomioimalla sekä laajuus että tuoreus. Laaja (tutkinto tai merkittävä opintokokonaisuus) ja tuore koulutus on huomattavasti merkittävämpää kuin lyhyt kurssi tai vanha opinto. Jos opinto on sekä suppea (yksittäinen lyhytkurssi) että vanha (suoritettu yli ~10 vuotta sitten), älä huomioi sitä tämän tutkinnon osan analyysissä lainkaan, ellei yhteys ole poikkeuksellisen vahva ja konkreettinen. Suppea mutta tuore opinto tai laaja mutta vanha opinto voidaan mainita tapauskohtaisesti, mutta selvästi pienemmällä painoarvolla kuin laaja ja tuore opinto.
+          Muodosta "analyysi" eriteltynä kolmeen kategoriaan: "tyokokemus", "opinnot" ja "harrastukset". Jokainen kategoria sisältää VAIN perustelun tekstin (ÄLÄ lisää kategorian otsikkoa tai etuliitettä):
+          - Täytä kategoria VAIN, jos kyseiselle osa-alueelle löytyy perusteltu yhteys tämän nimenomaisen tutkinnon osan tietoihin. Muutoin jätä kategoria tyhjäksi merkkijonoksi.
+          - "tyokokemus": arvioi jokaisen työkokemuskohdan todellinen merkitys tähän tutkinnon osaan huomioimalla sekä kesto että tuoreus. Pitkäkestoinen (vähintään ~1 vuosi) ja tuore kokemus on huomattavasti merkittävämpää kuin lyhyt tai vanha. Jos kokemus on sekä lyhytkestoinen (alle ~6 kk) että vanha (päättynyt yli ~10 vuotta sitten), älä huomioi sitä lainkaan, ellei yhteys ole poikkeuksellisen vahva ja konkreettinen. Lyhyt mutta tuore kokemus tai pitkä mutta vanha kokemus voidaan mainita tapauskohtaisesti, mutta selvästi pienemmällä painoarvolla kuin pitkä ja tuore kokemus.
+          - "opinnot": arvioi jokaisen opintokohdan todellinen merkitys tähän tutkinnon osaan huomioimalla sekä laajuus että tuoreus. Laaja (tutkinto tai merkittävä opintokokonaisuus) ja tuore koulutus on huomattavasti merkittävämpää kuin lyhyt kurssi tai vanha opinto. Jos opinto on sekä suppea (yksittäinen lyhytkurssi) että vanha (suoritettu yli ~10 vuotta sitten), älä huomioi sitä lainkaan, ellei yhteys ole poikkeuksellisen vahva ja konkreettinen. Suppea mutta tuore opinto tai laaja mutta vanha opinto voidaan mainita tapauskohtaisesti, mutta selvästi pienemmällä painoarvolla kuin laaja ja tuore opinto.
+          - "harrastukset": huomioi VAIN harrastukset, joissa on pitkäaikaista ja vakavaa/merkittävää panostusta; ohita lyhytaikaiset tai satunnaiset.
           - Hyödynnä "liittyyTutkintoon"-merkintää sekä opinnoissa että työkokemuksessa: priorisoi kohdat, joissa arvo on "liittyy", toissijaisesti "saattaa_liittya"; älä huomioi "ei_liity".
           - Perustele lyhyesti viittaamalla juuri tähän tutkinnon osaan liittyvään tekemiseen/osaamiseen.
           - Pyri vertaamaan havaittua osaamista tutkinnon osan ammattitaitovaatimuksiin ja ammattitaidon osoittamistapoihin; älä tee yli-tulkintoja tai päättele puuttuvaa tietoa.
           - Älä johda erityisosaamista pelkkien siirrettävien yleisten taitojen perusteella; vaadi suora kytkentä tämän tutkinnon osan ammattitaitovaatimuksiin tai ammattitaidon osoittamistapoihin.
-          - Jos käyttäjä on eksplisiittisesti kertonut, ettei kokemusta ole tietyltä osa-alueelta, älä lisää siitä riviä.
-          - Nimeä lyhyesti vähintään yksi tähän tutkinnon osaan kuuluva ammattitaitovaatimus tai ammattitaidon osoittamistapa, johon havainto kiinnittyy; muussa tapauksessa jätä rivi pois.
-          - Harrastuksista huomioi VAIN harrastukset, joissa on pitkäaikaista ja vakavaa/merkittävää panostusta; ohita lyhytaikaiset tai satunnaiset.
-          - Älä pidä kortteja tai passeja (esimerkiksi hygieniapassi, anniskelupassi, työturvallisuuskortti, ajokortti) näyttönä siitä, että tämän tutkinnon osan ammattitaitovaatimukset täyttyvät; voit mainita ne analyysissä vain taustatietona, mutta ne eivät saa vaikuttaa tason valintaan.
-          ${riviFormaatti}
-          - Älä käytä luettelomerkkejä tai lisätekstiä. Erota rivit rivinvaihdolla (\n).
-          - Jos mikään kategoria ei täyty, käytä tyhjää merkkijonoa.
-          - Kirjoita analyysi VAIN kielellä "${kieliPrompt}", äläkä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty.
+          - Jos käyttäjä on eksplisiittisesti kertonut, ettei kokemusta ole tietyltä osa-alueelta, jätä kyseinen kategoria tyhjäksi.
+          - Nimeä lyhyesti vähintään yksi tähän tutkinnon osaan kuuluva ammattitaitovaatimus tai ammattitaidon osoittamistapa, johon havainto kiinnittyy; muussa tapauksessa jätä kategoria tyhjäksi.
+          - Älä pidä kortteja tai passeja (esimerkiksi hygieniapassi, anniskelupassi, työturvallisuuskortti, ajokortti) näyttönä siitä, että tämän tutkinnon osan ammattitaitovaatimukset täyttyvät; voit mainita ne vain taustatietona, mutta ne eivät saa vaikuttaa tason valintaan.
+          - Pidä kunkin kategorian teksti lyhyenä (1–2 virkettä). Älä käytä luettelomerkkejä.
+
+          Kielet: laadi jokainen kategoria ENSIN kielellä "${kieliPrompt}" ja KÄÄNNÄ se sen jälkeen muille pyydetyille kielille muuttamatta sisältöä tai merkitystä (älä arvioi uudelleen, vain käännä). Jokainen kategoria on objekti { "fi": "...", "sv": "...", "en": "..." }; tyhjä kategoria on { "fi": "", "sv": "", "en": "" }.
           ${kieliLisaohje.trimEnd()}
 
           Luokittelusääntö:
@@ -477,18 +579,39 @@ export async function raportti(state: AgentinTilaState) {
           - Jos olet epävarma tai perustelut jäävät yleisiksi, valitse "ei_tunnistettu".
 
           Palauta TÄSMÄLLEEN seuraava JSON-muoto ilman lisätekstiä tai koodiaidaksi merkittyä lohkoa:
-          {"taso":"<osaamista|jonkin_verran_osaamista|ei_tunnistettu>","analyysi":"<0-3 riviä kategoriakohtaista analyysiä>"}
+          {"taso":"<osaamista|jonkin_verran_osaamista|ei_tunnistettu>","analyysi":{"tyokokemus":{"fi":"","sv":"","en":""},"opinnot":{"fi":"","sv":"","en":""},"harrastukset":{"fi":"","sv":"","en":""}}}
         `;
-      await throttleLLMStart();
-      logger.debug(
-        `[raportti][LLM][unit_arvio] calling LLM for "${nimi}" (underCommonUnits=${underCommonUnits}) at ${new Date().toISOString()}`,
-      );
-      const parsed: any = await runLLMWithRetry({
-        prompt,
-        timeoutMs: 30_000,
-        responseType: "json",
-        model: "think",
-        tag: "raportti_unit_arvio",
+      // Rajoita rinnakkaisten LLM-kutsujen määrää (semafori) ja porrasta
+      // aloitukset. Slotti pidetään varattuna koko kutsun ajan, jotta
+      // lennossa olevien kutsujen määrä ei ylitä `LLM_MAX_CONCURRENCY`:ä.
+      await acquireLLMSlot();
+      let parsed: unknown;
+      let callStartMs = 0;
+      let callEndMs = 0;
+      try {
+        await throttleLLMStart();
+        callStartMs = Date.now();
+        parsed = await runLLMWithRetry({
+          prompt,
+          // Analyysi tuotetaan kolmella kielellä (tyokokemus/opinnot/harrastukset
+          // × fi/sv/en), mikä kasvattaa "think"-mallin tuotosta merkittävästi.
+          // Pidempi aikakatkaisu estää AbortErrorin, joka kaataisi koko raportin.
+          timeoutMs: 45_000,
+          responseType: "json",
+          model: "think",
+          tag: "raportti_unit_arvio",
+        });
+        callEndMs = Date.now();
+      } finally {
+        releaseLLMSlot();
+      }
+      // Kerää ajoitustiedot yhteenvetoa varten: viive = aika unit-vaiheen
+      // alusta tämän kutsun varsinaiseen aloitukseen (semaforin ja porrastuksen
+      // aiheuttama jonotus), kesto = LLM-kutsun kokonaiskesto uudelleenyrityksineen.
+      unitTimings.push({
+        nimi,
+        viiveS: (callStartMs - unitPhaseStart) / 1000,
+        kestoS: (callEndMs - callStartMs) / 1000,
       });
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
         logger.error(
@@ -497,51 +620,58 @@ export async function raportti(state: AgentinTilaState) {
         throw new Error("LLM step failed: raportti_unit_arvio");
       }
 
-      const rawTaso = String(parsed?.taso || "").toLowerCase();
+      const vastaus = parsed as { taso?: unknown; analyysi?: unknown };
+      const rawTaso = String(vastaus?.taso || "").toLowerCase();
       const taso: "osaamista" | "jonkin_verran_osaamista" | "ei_tunnistettu" =
         rawTaso.includes("osaamista") && !rawTaso.includes("jonkin")
           ? "osaamista"
           : rawTaso.includes("jonkin")
             ? "jonkin_verran_osaamista"
             : "ei_tunnistettu";
-      let analyysi = String(parsed?.analyysi ?? "")
-        .replace(/\r\n/g, "\n")
-        .trim();
-      if (analyysi) {
-        const normalized = analyysi
-          .split("\n")
-          .map((line: string) => line.trim())
-          .filter(Boolean);
-        const pickFirstFor = (category: string) =>
-          normalized.find((l: string) =>
-            l.toLowerCase().startsWith(`${category.toLowerCase()}:`),
-          ) || null;
-        const categoriesByLang: Record<Lang, string[]> = {
-          fi: ["Työkokemus", "Opinnot", "Harrastukset"],
-          sv: ["Arbetserfarenhet", "Studier", "Hobbyer"],
-          en: ["Work experience", "Studies", "Hobbies"],
-        };
-        const categories = categoriesByLang[kieliLang] || categoriesByLang.fi;
-        const ordered = categories.map((c) => pickFirstFor(c)).filter(Boolean) as string[];
-        analyysi = ordered.join("\n");
-      } else {
-        analyysi = "";
-      }
 
-      return { taso, analyysi };
+      const rawAnalyysi = (vastaus?.analyysi ?? {}) as Record<string, unknown>;
+      const analyysi: RaporttiUnitAnalyysi = {};
+      const tyokokemusLs = toLocalizedString(rawAnalyysi.tyokokemus);
+      const opinnotLs = toLocalizedString(rawAnalyysi.opinnot);
+      const harrastuksetLs = toLocalizedString(rawAnalyysi.harrastukset);
+      if (Object.keys(tyokokemusLs).length > 0) analyysi.tyokokemus = tyokokemusLs;
+      if (Object.keys(opinnotLs).length > 0) analyysi.opinnot = opinnotLs;
+      if (Object.keys(harrastuksetLs).length > 0) analyysi.harrastukset = harrastuksetLs;
+
+      return {
+        taso,
+        analyysi: Object.keys(analyysi).length > 0 ? analyysi : undefined,
+      };
     }
 
     async function mapNode(
-      node: any,
+      node: RakenneNodeLocalized | null | undefined,
       underCommonUnits: boolean,
     ): Promise<RaporttiOsaaminenKohta | null> {
       if (!node) return null;
       if (node.type === "unit") {
-        const nimi = node.nimi ?? "";
-        const { taso, analyysi } = await arvioiTasoJaAnalyysi(nimi, node, underCommonUnits);
+        // Tutkinnon osa: nimi säilyy LocalizedString-muodossa lopulliseen
+        // raporttiin (PDF resolvoi sen valitulla kielellä).
+        // LLM-promptiin (`arvioiTasoJaAnalyysi`) annetaan haastattelun
+        // alkuperäisellä kielellä resolvoitu nimi.
+        const nimiLocalized = (node.nimi as LocalizedString | null | undefined) ?? {};
+        if (underCommonUnits) {
+          const { taso, osaAlueet, taydennysMerkinta } = arvioiYtoYksikko(nimiLocalized);
+          return {
+            type: "unit",
+            nimi: nimiLocalized,
+            tutkinnonOsaId: node.tutkinnonOsaId ?? null,
+            laajuus: node.laajuus ?? null,
+            taso,
+            ...(osaAlueet?.length ? { osaAlueet } : {}),
+            ...(taydennysMerkinta ? { taydennysMerkinta } : {}),
+          };
+        }
+        const nimiPrompt = resolveLocalizedString(nimiLocalized, kieliLang, kieliLang);
+        const { taso, analyysi } = await arvioiTasoJaAnalyysi(nimiPrompt, node);
         return {
           type: "unit",
-          nimi,
+          nimi: nimiLocalized,
           tutkinnonOsaId: node.tutkinnonOsaId ?? null,
           laajuus: node.laajuus ?? null,
           taso,
@@ -549,11 +679,12 @@ export async function raportti(state: AgentinTilaState) {
         };
       }
       if (node.type === "group") {
-        const nimi = node.nimi ?? null;
+        const nimi = (node.nimi as LocalizedString | null | undefined) ?? null;
         const children = Array.isArray(node.osat) ? node.osat : [];
-        const nextUnderCommon = underCommonUnits || isCommonUnitsName(String(nimi || ""));
+        const nextUnderCommon =
+          underCommonUnits || ryhmaNimiMatchesTokens(nimi, YTO_RYHMA_NIMI_TOKENS);
         const mappedChildren = (
-          await Promise.all(children.map((child: any) => mapNode(child, nextUnderCommon)))
+          await Promise.all(children.map((child) => mapNode(child, nextUnderCommon)))
         ).filter(Boolean) as RaporttiOsaaminenKohta[];
         return {
           type: "group",
@@ -566,8 +697,48 @@ export async function raportti(state: AgentinTilaState) {
       return null;
     }
 
-    const mapped = await mapNode(details?.rakenne, false);
-    if (mapped) rakenne = mapped;
+    // Unit-arvioiden ajoitusten keruu. `unitPhaseStart` merkitsee hetken, jolloin
+    // rakennepuun läpikäynti (ja LLM-kutsujen laukaisu) alkaa, jotta "viive"
+    // kuvaa nimenomaan semaforin/porrastuksen aiheuttamaa jonotusta — ei
+    // ePerusteet-haun tai pruning-vaiheen kestoa.
+    const unitTimings: { nimi: string; viiveS: number; kestoS: number }[] = [];
+    const unitPhaseStart = Date.now();
+    // Yksi geneerinen aloitusrivi per raportti. Yksittäisten osien tiedot
+    // (viive + kesto) tulostetaan koostettuna alla olevassa yhteenvedossa,
+    // joten per-osa-lokitusta ei tarvita.
+    logger.info(
+      `[raportti][LLM][unit_arvio] Käynnistetään tutkinnon osien LLM-arviointi (enintään ${LLM_MAX_CONCURRENCY} rinnakkain)`,
+    );
+    const mapped = await mapNode(filteredRakenne, false);
+    if (mapped) {
+      rakenne = merkitseTunnistamattomatYtoRyhmat(mapped, (nimi) =>
+        ryhmaNimiMatchesTokens(nimi, YTO_RYHMA_NIMI_TOKENS),
+      );
+    }
+
+    // Kun kaikki LLM-pohjaiset unit-arviot ovat valmiit, tulosta yhteenveto:
+    // kunkin osan viive aloituksesta ja kesto 0,1 s tarkkuudella, sekä
+    // koko vaiheen kesto ja kestojen min/keskiarvo/max.
+    if (unitTimings.length > 0) {
+      const phaseDurationS = (Date.now() - unitPhaseStart) / 1000;
+      const sorted = [...unitTimings].sort((a, b) => a.viiveS - b.viiveS);
+      const kestot = sorted.map((t) => t.kestoS);
+      const summaS = kestot.reduce((a, b) => a + b, 0);
+      const keskiarvoS = summaS / kestot.length;
+      const minS = Math.min(...kestot);
+      const maxS = Math.max(...kestot);
+      const rivit = sorted
+        .map(
+          (t, i) =>
+            `  #${String(i + 1).padStart(3)}  viive ${t.viiveS.toFixed(1).padStart(6)} s | kesto ${t.kestoS.toFixed(1).padStart(6)} s | ${t.nimi}`,
+        )
+        .join("\n");
+      logger.info(
+        `[raportti][LLM][unit_arvio] yhteenveto: ${unitTimings.length} unit-arviota, ` +
+          `vaiheen kokonaiskesto ${phaseDurationS.toFixed(1)} s ` +
+          `(kesto min ${minS.toFixed(1)} s / ka ${keskiarvoS.toFixed(1)} s / max ${maxS.toFixed(1)} s)\n${rivit}`,
+      );
+    }
   } catch (e) {
     const msg = String((e as Error)?.message || "");
 
@@ -578,13 +749,17 @@ export async function raportti(state: AgentinTilaState) {
   }
 
   const raporttiData: RaporttiData = {
-    yhteenveto: yhteenvetoTeksti,
+    yhteenveto: yhteenvetoLocalized,
     aiempiOsaaminen: {
       opinnot,
       opinnotUlkomailla,
       luvatJaKortit,
       tyokokemus,
       vapaaAikaJaHarrastukset,
+      // Kenttäkohtainen alkuperämetatieto raportin "Lähde: Oma opintopolku" -merkintää varten.
+      kenttametatiedot: (
+        opiskelija as { kenttametatiedot?: RaporttiData["aiempiOsaaminen"]["kenttametatiedot"] }
+      )?.kenttametatiedot,
     },
     osaaminenSuhteessaTutkintoon: {
       ...(() => {
@@ -599,7 +774,7 @@ export async function raportti(state: AgentinTilaState) {
               return;
             }
             if (node.type === "group" && Array.isArray(node.osat)) {
-              node.osat.forEach((child) => walk(child));
+              for (const child of node.osat) walk(child);
             }
           };
           walk(rakenne);
@@ -615,42 +790,29 @@ export async function raportti(state: AgentinTilaState) {
         }
       })(),
       rakenne,
+      ...(ytoTiedot ? { yto: ytoTiedot } : {}),
     },
   };
 
   try {
-    const threadId = String((state as any)?.threadId || "").trim();
+    const threadId = String(state.threadId || "").trim();
     if (threadId) {
       const workYears = computeWorkExperienceYears(
         Array.isArray(opiskelija?.tyokokemus) ? opiskelija.tyokokemus : [],
       );
 
-      const osaTulokset: Array<{ tutkinnonOsaId: number | null; tunnistusTaso: string }> = [];
-      const keraaOsat = (node: RaporttiOsaaminenKohta | undefined) => {
-        if (!node) return;
-        if (node.type === "unit") {
-          osaTulokset.push({
-            tutkinnonOsaId: node.tutkinnonOsaId ?? null,
-            tunnistusTaso: node.taso,
-          });
-          return;
-        }
-        if (node.type === "group" && Array.isArray(node.osat)) {
-          node.osat.forEach((child) => keraaOsat(child));
-        }
-      };
-      keraaOsat(rakenne);
+      const osaTulokset = keraaOsaTulokset(rakenne);
 
-      const koulutuksetArr: any[] = Array.isArray(opinnot?.koulutukset) ? opinnot.koulutukset : [];
-      const liittyyFn = (e: any) =>
-        e?.liittyyTutkintoon === "liittyy" || e?.liittyyTutkintoon === "saattaa_liittya";
-      const ammatilliset = koulutuksetArr.filter((k) => k.tyyppi === "ammatillinenKoulutus");
-      const lukiot = koulutuksetArr.filter((k) => k.tyyppi === "lukio");
-      const korkeakoulut = koulutuksetArr.filter(
-        (k) => k.tyyppi === "ammattikorkeakoulu" || k.tyyppi === "yliopisto",
+      const koulutuksetArr: OpiskelijaKoulutus[] = Array.isArray(opinnot?.koulutukset)
+        ? opinnot.koulutukset
+        : [];
+      const ammatilliset = koulutuksetArr.filter(
+        (k): k is AmmatillinenKoulutus => k.tyyppi === "ammatillinenKoulutus",
       );
-      const hasRecognized = osaTulokset.some(
-        (u) => u.tunnistusTaso === "osaamista" || u.tunnistusTaso === "jonkin_verran_osaamista",
+      const lukiot = koulutuksetArr.filter((k): k is LukioKoulutus => k.tyyppi === "lukio");
+      const korkeakoulut = koulutuksetArr.filter(
+        (k): k is AmmattikorkeakouluKoulutus | YliopistoKoulutus =>
+          k.tyyppi === "ammattikorkeakoulu" || k.tyyppi === "yliopisto",
       );
 
       const tutkintoTiedot: TutkintoTiedot = {
@@ -662,27 +824,21 @@ export async function raportti(state: AgentinTilaState) {
         korkeakouluVuosi: korkeakoulut.find((k) => k.valmistui)?.valmistumisvuosi ?? null,
         korkeakouluKesken: korkeakoulut.some((k) => !k.valmistui),
         ulkomaanOpinnot: opinnotUlkomailla?.suorittanut === true,
-        tunnistettuTyokokemuksella: tyokokemus.some(liittyyFn),
-        tunnistettuKoulutuksella: koulutuksetArr.some(liittyyFn) || liittyyFn(opinnot?.perusKoulu),
-        tunnistettuMuulla: vapaaAikaJaHarrastukset.length > 0 && hasRecognized,
         muuOsaaminen: vapaaAikaJaHarrastukset.length > 0,
       };
 
       await kirjaaTilasto({
         threadId,
         tutkintoId: Number(state.tutkintoId || 0),
+        profiiliId: state.profiiliId ?? null,
         tyokokemusVuodet: workYears,
         tulokset: osaTulokset,
         tutkintoTiedot,
       });
 
-      await tallennaRaportti(threadId, {
-        tutkinto: {
-          id: String(state.tutkintoId ?? ""),
-          nimi: String(state.tutkinnonNimi ?? ""),
-        },
-        raportti: raporttiData,
-      });
+      // Valmis raportti (`raportit`-taulu) ja keskeneräisen istunnon poisto
+      // hoidetaan `/api/internal/raportti` -reitillä, jolla on
+      // omistajatieto ja täysi lokalisoitu RaporttiResponse (raportti_data).
     }
   } catch (e) {
     logger.warn("raportti: analytics/persist failed", e);

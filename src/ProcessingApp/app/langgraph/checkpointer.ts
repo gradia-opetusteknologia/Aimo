@@ -30,7 +30,7 @@ declare global {
 const __listeners: Array<() => void> = [];
 
 async function createSaver(schema: string) {
-  const g: any = globalThis as any;
+  const g = globalThis as { __appPgPool?: ConstructorParameters<typeof PostgresSaver>[0] };
   const pool = g.__appPgPool;
   if (!pool)
     throw new Error("App PG pool not initialized. Initialize DB pool before initCheckpointer().");
@@ -59,13 +59,14 @@ export async function forceRefreshCheckpointer(): Promise<void> {
 }
 
 export async function initCheckpointer(): Promise<PostgresSaver> {
-  if (!globalThis.__langgraphCheckpointer) {
+  let checkpointer = globalThis.__langgraphCheckpointer;
+  if (!checkpointer) {
     const schema = process.env.LANGGRAPH_SCHEMA || "public";
-    const checkpointer = await createSaver(schema);
+    checkpointer = await createSaver(schema);
     logger.debug("checkpointer schema: ", schema);
     globalThis.__langgraphCheckpointer = checkpointer;
   }
-  return globalThis.__langgraphCheckpointer!;
+  return checkpointer;
 }
 
 export async function ensureCheckpointerSchemaSetup(): Promise<void> {

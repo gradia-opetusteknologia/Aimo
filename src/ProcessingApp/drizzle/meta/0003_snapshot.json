@@ -1,0 +1,1605 @@
+{
+  "id": "db1cbae4-9aff-4439-8476-f3a3c00cb291",
+  "prevId": "ca5e6f9b-02fe-47c5-a6da-e9cac6b88a95",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.aimo_users": {
+      "name": "aimo_users",
+      "schema": "",
+      "columns": {
+        "aimo_user_id": {
+          "name": "aimo_user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "entra_oid": {
+          "name": "entra_oid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entra_upn": {
+          "name": "entra_upn",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ui_kieli": {
+          "name": "ui_kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kysely_kieli": {
+          "name": "kysely_kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "aimo_users_entra_oid_unique": {
+          "name": "aimo_users_entra_oid_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "entra_oid"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.api_avaimet": {
+      "name": "api_avaimet",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "etuliite": {
+          "name": "etuliite",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hash": {
+          "name": "hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kuvaus": {
+          "name": "kuvaus",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luonut_aimo_user_id": {
+          "name": "luonut_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luotu_at": {
+          "name": "luotu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "viimeisin_kaytto_at": {
+          "name": "viimeisin_kaytto_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voimassa": {
+          "name": "voimassa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "kumottu_at": {
+          "name": "kumottu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "api_avaimet_luonut_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "api_avaimet_luonut_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "api_avaimet",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "luonut_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "api_avaimet_hash_unique": {
+          "name": "api_avaimet_hash_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "hash"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.haastattelu_analytiikka": {
+      "name": "haastattelu_analytiikka",
+      "schema": "",
+      "columns": {
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aloitusaika": {
+          "name": "aloitusaika",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "viimeisin_aktiivisuus": {
+          "name": "viimeisin_aktiivisuus",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tyokokemus_vuodet": {
+          "name": "tyokokemus_vuodet",
+          "type": "numeric(5, 1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kieli": {
+          "name": "kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "peruskoulu_vuosi": {
+          "name": "peruskoulu_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ammatillinen_vuosi": {
+          "name": "ammatillinen_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ammatillinen_kesken": {
+          "name": "ammatillinen_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "lukio_vuosi": {
+          "name": "lukio_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lukio_kesken": {
+          "name": "lukio_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "korkeakoulu_vuosi": {
+          "name": "korkeakoulu_vuosi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "korkeakoulu_kesken": {
+          "name": "korkeakoulu_kesken",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "ulkomaan_opinnot": {
+          "name": "ulkomaan_opinnot",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_tyokokemuksella": {
+          "name": "tunnistettu_tyokokemuksella",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_koulutuksella": {
+          "name": "tunnistettu_koulutuksella",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "tunnistettu_muulla": {
+          "name": "tunnistettu_muulla",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "muu_osaaminen": {
+          "name": "muu_osaaminen",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "osaamisala_koodi": {
+          "name": "osaamisala_koodi",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tutkinto_nimi": {
+          "name": "tutkinto_nimi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "koulutuskoodi_arvo": {
+          "name": "koulutuskoodi_arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "diaarinumero": {
+          "name": "diaarinumero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.istunnon_tila": {
+      "name": "istunnon_tila",
+      "schema": "",
+      "columns": {
+        "omistaja_aimo_user_id": {
+          "name": "omistaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vaihe": {
+          "name": "vaihe",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kieli": {
+          "name": "kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "osaamisala_koodi": {
+          "name": "osaamisala_koodi",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tutkintonimike_koodi": {
+          "name": "tutkintonimike_koodi",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "esitietolomake_sivu": {
+          "name": "esitietolomake_sivu",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "esitietolomake": {
+          "name": "esitietolomake",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "suunnitelma": {
+          "name": "suunnitelma",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "historia": {
+          "name": "historia",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tunnistetut_osaamiset": {
+          "name": "tunnistetut_osaamiset",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "istunnon_tila_omistaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "istunnon_tila_omistaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "istunnon_tila",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "omistaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "istunnon_tila_thread_id_unique": {
+          "name": "istunnon_tila_thread_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "thread_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kayttajan_esitiedot": {
+      "name": "kayttajan_esitiedot",
+      "schema": "",
+      "columns": {
+        "aimo_user_id": {
+          "name": "aimo_user_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "esitiedot": {
+          "name": "esitiedot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "skeema_versio": {
+          "name": "skeema_versio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "kayttajan_esitiedot_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "kayttajan_esitiedot_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "kayttajan_esitiedot",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.konfiguraatio_muutokset": {
+      "name": "konfiguraatio_muutokset",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "muutosaika": {
+          "name": "muutosaika",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tekija_aimo_user_id": {
+          "name": "tekija_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tekija_entra_upn_kopio": {
+          "name": "tekija_entra_upn_kopio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kohdealue": {
+          "name": "kohdealue",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tunniste": {
+          "name": "tunniste",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vanha_arvo": {
+          "name": "vanha_arvo",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "uusi_arvo": {
+          "name": "uusi_arvo",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kuvaus": {
+          "name": "kuvaus",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "konfiguraatio_muutokset_muutosaika_idx": {
+          "name": "konfiguraatio_muutokset_muutosaika_idx",
+          "columns": [
+            {
+              "expression": "muutosaika",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "konfiguraatio_muutokset_kohdealue_muutosaika_idx": {
+          "name": "konfiguraatio_muutokset_kohdealue_muutosaika_idx",
+          "columns": [
+            {
+              "expression": "kohdealue",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "muutosaika",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "konfiguraatio_muutokset_tekija_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "konfiguraatio_muutokset_tekija_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "konfiguraatio_muutokset",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "tekija_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "konfiguraatio_muutokset_kohdealue_check": {
+          "name": "konfiguraatio_muutokset_kohdealue_check",
+          "value": "\"konfiguraatio_muutokset\".\"kohdealue\" in ('tutkinnot', 'tutkinnon_osat', 'osaamisalat', 'asetukset', 'teema', 'saavutettavuusseloste', 'api_avaimet')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.llm_asetukset": {
+      "name": "llm_asetukset",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "endpoint": {
+          "name": "endpoint",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "api_key": {
+          "name": "api_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chat_model": {
+          "name": "chat_model",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chat_reasoning_effort": {
+          "name": "chat_reasoning_effort",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "think_model": {
+          "name": "think_model",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "think_reasoning_effort": {
+          "name": "think_reasoning_effort",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "timeout_multiplier": {
+          "name": "timeout_multiplier",
+          "type": "numeric(3, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivittaja_aimo_user_id": {
+          "name": "paivittaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "llm_asetukset_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "llm_asetukset_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "llm_asetukset",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "paivittaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "llm_asetukset_id_check": {
+          "name": "llm_asetukset_id_check",
+          "value": "\"llm_asetukset\".\"id\" = 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.raportit": {
+      "name": "raportit",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "omistaja_aimo_user_id": {
+          "name": "omistaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kohde_tutkinto_id": {
+          "name": "kohde_tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kohde_profiili_id": {
+          "name": "kohde_profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kohde_osaamisala_koodi": {
+          "name": "kohde_osaamisala_koodi",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alkuperainen_kieli": {
+          "name": "alkuperainen_kieli",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "raportti_data": {
+          "name": "raportti_data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pdf_fi": {
+          "name": "pdf_fi",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pdf_sv": {
+          "name": "pdf_sv",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pdf_en": {
+          "name": "pdf_en",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valmistunut_at": {
+          "name": "valmistunut_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "raportit_omistaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "raportit_omistaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "raportit",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "omistaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "raportit_omistaja_aimo_user_id_unique": {
+          "name": "raportit_omistaja_aimo_user_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "omistaja_aimo_user_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.saavutettavuusseloste": {
+      "name": "saavutettavuusseloste",
+      "schema": "",
+      "columns": {
+        "kieli": {
+          "name": "kieli",
+          "type": "varchar(2)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "sisalto_html": {
+          "name": "sisalto_html",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivittaja_aimo_user_id": {
+          "name": "paivittaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "saavutettavuusseloste_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "saavutettavuusseloste_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "saavutettavuusseloste",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "paivittaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "saavutettavuusseloste_kieli_check": {
+          "name": "saavutettavuusseloste_kieli_check",
+          "value": "\"saavutettavuusseloste\".\"kieli\" in ('fi', 'sv', 'en')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.teema": {
+      "name": "teema",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "smallint",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "primary_color": {
+          "name": "primary_color",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "top_bar_background_color": {
+          "name": "top_bar_background_color",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "top_bar_text_color": {
+          "name": "top_bar_text_color",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "page_background": {
+          "name": "page_background",
+          "type": "varchar(7)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "topbar_data": {
+          "name": "topbar_data",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "topbar_mime": {
+          "name": "topbar_mime",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "report_data": {
+          "name": "report_data",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "report_mime": {
+          "name": "report_mime",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "favicon_data": {
+          "name": "favicon_data",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "favicon_mime": {
+          "name": "favicon_mime",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivittaja_aimo_user_id": {
+          "name": "paivittaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "teema_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "teema_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "teema",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "paivittaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "teema_id_check": {
+          "name": "teema_id_check",
+          "value": "\"teema\".\"id\" = 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tunnistustulokset": {
+      "name": "tunnistustulokset",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "thread_id": {
+          "name": "thread_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tutkinnon_osa_id": {
+          "name": "tutkinnon_osa_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tunnistus_taso": {
+          "name": "tunnistus_taso",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tunnistettu_tyokokemuksella": {
+          "name": "tunnistettu_tyokokemuksella",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tunnistettu_opinnoilla": {
+          "name": "tunnistettu_opinnoilla",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tunnistettu_harrastuksilla": {
+          "name": "tunnistettu_harrastuksilla",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tunnistustulokset_thread_id_haastattelu_analytiikka_thread_id_fk": {
+          "name": "tunnistustulokset_thread_id_haastattelu_analytiikka_thread_id_fk",
+          "tableFrom": "tunnistustulokset",
+          "tableTo": "haastattelu_analytiikka",
+          "columnsFrom": [
+            "thread_id"
+          ],
+          "columnsTo": [
+            "thread_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tutkintokonfiguraatio": {
+      "name": "tutkintokonfiguraatio",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "diaarinumero": {
+          "name": "diaarinumero",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "koulutuskoodi_arvo": {
+          "name": "koulutuskoodi_arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "koulutustyyppi": {
+          "name": "koulutustyyppi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nimi_fi": {
+          "name": "nimi_fi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voimassaolo_alkaa": {
+          "name": "voimassaolo_alkaa",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voimassaolo_loppuu": {
+          "name": "voimassaolo_loppuu",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tutkinto_data": {
+          "name": "tutkinto_data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "haettu_at": {
+          "name": "haettu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "peruste_lahde_paivitetty_at": {
+          "name": "peruste_lahde_paivitetty_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "totsu_id": {
+          "name": "totsu_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "totsu_data": {
+          "name": "totsu_data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "totsu_haettu_at": {
+          "name": "totsu_haettu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "totsu_lahde_paivitetty_at": {
+          "name": "totsu_lahde_paivitetty_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "haku_status": {
+          "name": "haku_status",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'never'"
+        },
+        "haku_virhe": {
+          "name": "haku_virhe",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "luotu_at": {
+          "name": "luotu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivittaja_aimo_user_id": {
+          "name": "paivittaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poistettu_at": {
+          "name": "poistettu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poistaja_aimo_user_id": {
+          "name": "poistaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tutkintokonfiguraatio_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "tutkintokonfiguraatio_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "tutkintokonfiguraatio",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "paivittaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "tutkintokonfiguraatio_poistaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "tutkintokonfiguraatio_poistaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "tutkintokonfiguraatio",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "poistaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tutkintoprofiili": {
+      "name": "tutkintoprofiili",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tutkinto_id": {
+          "name": "tutkinto_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nimi": {
+          "name": "nimi",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jarjestys": {
+          "name": "jarjestys",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "luotu_at": {
+          "name": "luotu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivitetty_at": {
+          "name": "paivitetty_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "paivittaja_aimo_user_id": {
+          "name": "paivittaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poistettu_at": {
+          "name": "poistettu_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poistaja_aimo_user_id": {
+          "name": "poistaja_aimo_user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tutkintoprofiili_tutkinto_id_tutkintokonfiguraatio_id_fk": {
+          "name": "tutkintoprofiili_tutkinto_id_tutkintokonfiguraatio_id_fk",
+          "tableFrom": "tutkintoprofiili",
+          "tableTo": "tutkintokonfiguraatio",
+          "columnsFrom": [
+            "tutkinto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "tutkintoprofiili_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "tutkintoprofiili_paivittaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "tutkintoprofiili",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "paivittaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "tutkintoprofiili_poistaja_aimo_user_id_aimo_users_aimo_user_id_fk": {
+          "name": "tutkintoprofiili_poistaja_aimo_user_id_aimo_users_aimo_user_id_fk",
+          "tableFrom": "tutkintoprofiili",
+          "tableTo": "aimo_users",
+          "columnsFrom": [
+            "poistaja_aimo_user_id"
+          ],
+          "columnsTo": [
+            "aimo_user_id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tutkintoprofiili_osaamisalat": {
+      "name": "tutkintoprofiili_osaamisalat",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "koodi_arvo": {
+          "name": "koodi_arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nimi_fi": {
+          "name": "nimi_fi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kaytossa": {
+          "name": "kaytossa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tutkintoprofiili_osaamisalat_profiili_id_tutkintoprofiili_id_fk": {
+          "name": "tutkintoprofiili_osaamisalat_profiili_id_tutkintoprofiili_id_fk",
+          "tableFrom": "tutkintoprofiili_osaamisalat",
+          "tableTo": "tutkintoprofiili",
+          "columnsFrom": [
+            "profiili_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tutkintoprofiili_osaamisala_uniq": {
+          "name": "tutkintoprofiili_osaamisala_uniq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profiili_id",
+            "koodi_arvo"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tutkintoprofiili_tutkinnon_osat": {
+      "name": "tutkintoprofiili_tutkinnon_osat",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "koodi_arvo": {
+          "name": "koodi_arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nimi_fi": {
+          "name": "nimi_fi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pakollisuus": {
+          "name": "pakollisuus",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "osaamisala_koodiarvo": {
+          "name": "osaamisala_koodiarvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kaytossa": {
+          "name": "kaytossa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tutkintoprofiili_tutkinnon_osat_profiili_id_tutkintoprofiili_id_fk": {
+          "name": "tutkintoprofiili_tutkinnon_osat_profiili_id_tutkintoprofiili_id_fk",
+          "tableFrom": "tutkintoprofiili_tutkinnon_osat",
+          "tableTo": "tutkintoprofiili",
+          "columnsFrom": [
+            "profiili_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tutkintoprofiili_osa_uniq": {
+          "name": "tutkintoprofiili_osa_uniq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profiili_id",
+            "koodi_arvo"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tutkintoprofiili_tutkintonimikkeet": {
+      "name": "tutkintoprofiili_tutkintonimikkeet",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigserial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profiili_id": {
+          "name": "profiili_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tutkintonimike_arvo": {
+          "name": "tutkintonimike_arvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "osaamisala_koodiarvo": {
+          "name": "osaamisala_koodiarvo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "nimi_fi": {
+          "name": "nimi_fi",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kaytossa": {
+          "name": "kaytossa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "tutkintoprofiili_tutkintonimikkeet_profiili_id_tutkintoprofiili_id_fk": {
+          "name": "tutkintoprofiili_tutkintonimikkeet_profiili_id_tutkintoprofiili_id_fk",
+          "tableFrom": "tutkintoprofiili_tutkintonimikkeet",
+          "tableTo": "tutkintoprofiili",
+          "columnsFrom": [
+            "profiili_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tutkintoprofiili_nimike_uniq": {
+          "name": "tutkintoprofiili_nimike_uniq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "profiili_id",
+            "tutkintonimike_arvo",
+            "osaamisala_koodiarvo"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -21,23 +21,17 @@
 
 import AddIcon from "@mui/icons-material/Add";
 import { Button, Container, Stack, Typography } from "@mui/material";
-import {
-  type OpiskelijaProfiiliInput,
-  OpiskelijaTyokokemus,
-  type Tyoaikamuoto,
-} from "@ostu/models";
+import type { OpiskelijaProfiiliInput, Tyoaikamuoto } from "@ostu/models";
 import { useEffect, useRef, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import TyokokemusKortti, {
   type TyokokemusKorttiForm,
+  type TyokokemusLomake,
 } from "~/components/opinnot/tyokokemus.kortti";
 import { focusFirstError, shakeErrorElements, type ViewProps } from "~/types/view.props";
 import { sanitizeUserInput } from "~/utils/inputSanitization";
 
-type FormShape = {
-  items: TyokokemusKorttiForm[];
-};
 export default function TyökokemusView({
   opiskelijaProfiili,
   setOpiskelijaProfiili,
@@ -50,20 +44,18 @@ export default function TyökokemusView({
   ) => void;
 } & Partial<ViewProps>) {
   const { t } = useTranslation();
-  const initialItems: TyokokemusKorttiForm[] = (opiskelijaProfiili?.tyokokemus ?? []).map(
-    (r: any) => ({
-      tehtava: r.tehtava ?? "",
-      tyonantaja: r.tyonantaja ?? "",
-      alkuKuukausi: r.alkuKuukausi ? String(r.alkuKuukausi) : undefined,
-      alkuVuosi: r.alkuVuosi ? String(r.alkuVuosi) : undefined,
-      loppuKuukausi: r.loppuKuukausi ? String(r.loppuKuukausi) : undefined,
-      loppuVuosi: r.loppuVuosi ? String(r.loppuVuosi) : undefined,
-      jatkuuEdelleen: r.loppuKuukausi == null && r.loppuVuosi == null,
-      isPatkaTyo: !!r.isPatkaTyo,
-      tyoaikamuoto: r.tyoaikamuoto ?? undefined,
-      kokonaiskestoKk: r.kokonaiskestoKk ? String(r.kokonaiskestoKk) : undefined,
-    }),
-  );
+  const initialItems: TyokokemusKorttiForm[] = (opiskelijaProfiili?.tyokokemus ?? []).map((r) => ({
+    tehtava: r.tehtava ?? "",
+    tyonantaja: r.tyonantaja ?? "",
+    alkuKuukausi: r.alkuKuukausi ? String(r.alkuKuukausi) : undefined,
+    alkuVuosi: r.alkuVuosi ? String(r.alkuVuosi) : undefined,
+    loppuKuukausi: r.loppuKuukausi ? String(r.loppuKuukausi) : undefined,
+    loppuVuosi: r.loppuVuosi ? String(r.loppuVuosi) : undefined,
+    jatkuuEdelleen: r.loppuKuukausi == null && r.loppuVuosi == null,
+    isPatkaTyo: !!r.isPatkaTyo,
+    tyoaikamuoto: r.tyoaikamuoto ?? undefined,
+    kokonaiskestoKk: r.kokonaiskestoKk ? String(r.kokonaiskestoKk) : undefined,
+  }));
   const {
     control,
     watch,
@@ -71,7 +63,7 @@ export default function TyökokemusView({
     handleSubmit,
     clearErrors,
     formState: { errors },
-  } = useForm<FormShape>({
+  } = useForm<TyokokemusLomake>({
     mode: "onTouched",
     reValidateMode: "onChange",
     shouldUnregister: true,
@@ -94,6 +86,7 @@ export default function TyökokemusView({
       });
     }
   }, [lastAddedIndex]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     const arr: TyokokemusKorttiForm[] = Array.isArray(items) ? items : [];
     const allComplete =
@@ -155,6 +148,7 @@ export default function TyökokemusView({
       )();
     }
   }, [triggerValidation, handleSubmit]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     const mapped = (Array.isArray(items) ? items : []).filter(Boolean).map((it) => {
       const jatkuu = !!it.jatkuuEdelleen;
@@ -185,7 +179,7 @@ export default function TyökokemusView({
           * = {t("common.required")}
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          {t("tyokokemus.formIntro")}
+          {t("tyokokemus.formIntro")} {t("common.eiArkaluonteisiaTietoja")}
         </Typography>
         <Stack ref={listRef} spacing={2}>
           {fields.map((f, idx) => (
@@ -210,7 +204,7 @@ export default function TyökokemusView({
               const newIdx = fields.length;
               append({} as TyokokemusKorttiForm);
               setLastAddedIndex(newIdx);
-              requestAnimationFrame(() => clearErrors(`items.${newIdx}` as any));
+              requestAnimationFrame(() => clearErrors(`items.${newIdx}`));
             }}
           >
             {t("tyokokemus.add")}

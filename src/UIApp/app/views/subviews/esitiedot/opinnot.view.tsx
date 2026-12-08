@@ -35,13 +35,15 @@ import {
   Typography,
 } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
-import type {
-  KoulutusTyyppi,
-  OpinnotPerusKoulu,
-  OpinnotPerusKouluStatus,
-  OpinnotUlkomailla,
-  OpiskelijaKoulutus,
-  OpiskelijaProfiiliInput,
+import {
+  type KoulutusTyyppi,
+  MAX_ESITIETO_TEKSTIN_PITUUS,
+  type MuuKoulutus,
+  type OpinnotPerusKoulu,
+  type OpinnotPerusKouluStatus,
+  type OpinnotUlkomailla,
+  type OpiskelijaKoulutus,
+  type OpiskelijaProfiiliInput,
 } from "@ostu/models";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -119,7 +121,7 @@ export default function OpinnotView({
     initialJatkoOpinnot && initialJatkoOpinnot.length > 0 ? initialJatkoOpinnot : typesFromProfile;
   const existingMuuKoulutus = (
     (opiskelijaProfiili?.opinnot?.koulutukset as OpiskelijaKoulutus[]) ?? []
-  ).find((k) => k.tyyppi === "muu") as any;
+  ).find((k): k is MuuKoulutus => k.tyyppi === "muu");
   const defaultMuuKuvaus = existingMuuKoulutus?.kuvaus || undefined;
   const existingPerusKoulu =
     (opiskelijaProfiili?.opinnot?.perusKoulu as Partial<OpinnotPerusKoulu> | undefined) ?? {};
@@ -154,7 +156,6 @@ export default function OpinnotView({
     control,
     watch,
     getValues,
-    trigger,
     handleSubmit,
     formState: { errors, isValid },
   } = useForm<OpinnotForm>({
@@ -230,6 +231,7 @@ export default function OpinnotView({
     "yliopisto",
     "muu",
   ];
+  // biome-ignore lint/correctness/useExhaustiveDependencies: taulukot verrataan JSON.stringify-syvävertailulla; showMuuKuvaus johdetaan niistä
   useEffect(() => {
     setOpiskelijaProfiili((prev) => {
       const safeLukio = sanitizeUserInput(ulkomaaLukioKuvaus ?? "");
@@ -262,11 +264,11 @@ export default function OpinnotView({
         return items;
       };
       const foreignItems = buildForeignItems();
-      const koulutukset = (prev.opinnot.koulutukset ?? []).filter((k: any) =>
+      const koulutukset = (prev.opinnot.koulutukset ?? []).filter((k) =>
         suomenJalkiOpinnot.includes(k.tyyppi as KoulutusTyyppi),
       );
       if (showMuuKuvaus && safeSuomiMuu.trim()) {
-        const existingMuuIdx = koulutukset.findIndex((k: any) => k.tyyppi === "muu");
+        const existingMuuIdx = koulutukset.findIndex((k) => k.tyyppi === "muu");
         const muuItem = { tyyppi: "muu" as const, kuvaus: safeSuomiMuu.trim() };
         if (existingMuuIdx > -1) {
           koulutukset[existingMuuIdx] = { ...koulutukset[existingMuuIdx], ...muuItem };
@@ -318,6 +320,7 @@ export default function OpinnotView({
     setOpiskelijaProfiili,
     t,
   ]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: onJatkoOpinnotChange on vanhemman inline-funktio; ilmoitetaan vain sisällön muuttuessa
   useEffect(() => {
     onJatkoOpinnotChange?.(suomenJalkiOpinnot as KoulutusTyyppi[]);
   }, [JSON.stringify(suomenJalkiOpinnot)]);
@@ -518,7 +521,7 @@ export default function OpinnotView({
                               }}
                             />
                           }
-                          label={t(optionLabelKey[key] as any)}
+                          label={t(optionLabelKey[key])}
                         />
                       ))}
                     </Stack>
@@ -549,9 +552,11 @@ export default function OpinnotView({
                       multiline
                       minRows={3}
                       label={t("opinnot.jatkoOpinnot.otherLabel")}
-                      slotProps={{ input: { inputProps: { maxLength: 1024 } } }}
+                      slotProps={{
+                        input: { inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS } },
+                      }}
                       error={!!fieldState.error}
-                      helperText={fieldState.error?.message || " "}
+                      helperText={fieldState.error?.message || t("common.eiArkaluonteisiaTietoja")}
                     />
                   )}
                 />
@@ -696,11 +701,11 @@ export default function OpinnotView({
                                     }}
                                   />
                                 }
-                                label={t(foreignOptionLabelKey[key] as any)}
+                                label={t(foreignOptionLabelKey[key])}
                               />
                               {checked && (
                                 <Controller
-                                  name={fieldName as any}
+                                  name={fieldName}
                                   control={control}
                                   rules={{
                                     validate: (v) => {
@@ -709,9 +714,7 @@ export default function OpinnotView({
                                         []) as ForeignStudyType[];
                                       const needs = u === "kylla" && types.includes(key);
                                       if (!needs) return true;
-                                      return (
-                                        (v && v.trim() !== "") || (t(errorKey as any) as string)
-                                      );
+                                      return (v && v.trim() !== "") || (t(errorKey) as string);
                                     },
                                   }}
                                   render={({ field: descField, fieldState: descState }) => (
@@ -722,9 +725,16 @@ export default function OpinnotView({
                                       multiline
                                       minRows={3}
                                       label={t(labelKey)}
-                                      slotProps={{ input: { inputProps: { maxLength: 1024 } } }}
+                                      slotProps={{
+                                        input: {
+                                          inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS },
+                                        },
+                                      }}
                                       error={!!descState.error}
-                                      helperText={descState.error?.message || " "}
+                                      helperText={
+                                        descState.error?.message ||
+                                        t("common.eiArkaluonteisiaTietoja")
+                                      }
                                     />
                                   )}
                                 />

@@ -1,0 +1,103 @@
+{
+  "jakolinkki": { "voimassaAsti": "2099-12-31" },
+  "henkilö": { "oid": "1.2.246.562.24.00000000042", "sukunimi": "Testi" },
+  "opiskeluoikeudet": [
+    {
+      "tyyppi": { "koodiarvo": "perusopetus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.120", "nimi": { "fi": "Esimerkin peruskoulu" } },
+      "päättymispäivä": "2002-06-01",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "1993-08-12",
+            "tila": { "koodiarvo": "lasna", "koodistoUri": "koskiopiskeluoikeudentila" }
+          },
+          {
+            "alku": "2002-06-01",
+            "tila": { "koodiarvo": "valmistunut", "koodistoUri": "koskiopiskeluoikeudentila" }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "perusopetuksenoppimaara" },
+          "vahvistus": { "päivä": "2002-06-01" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "201101", "nimi": { "fi": "Perusopetuksen oppimäärä" } }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "ylioppilastutkinto", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.122",
+        "nimi": { "fi": "Ylioppilastutkintolautakunta" }
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "ylioppilastutkinto" },
+          "vahvistus": { "päivä": "2005-05-28" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "301000", "nimi": { "fi": "Ylioppilastutkinto" } },
+            "perusteenNimi": { "fi": "Ylioppilastutkinto" }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "korkeakoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.123", "nimi": { "fi": "Aalto-yliopisto" } },
+      "alkamispäivä": "2005-07-14",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2005-08-01",
+            "tila": { "koodiarvo": "1", "koodistoUri": "virtaopiskeluoikeudentila" }
+          },
+          {
+            "alku": "2008-01-09",
+            "tila": { "koodiarvo": "4", "koodistoUri": "virtaopiskeluoikeudentila" }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "korkeakoulututkinto" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "751101", "nimi": { "fi": "Dipl.ins., konetekniikka" } },
+            "perusteenNimi": { "fi": "Diplomi-insinööri, konetekniikka" }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "korkeakoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.123", "nimi": { "fi": "Aalto-yliopisto" } },
+      "alkamispäivä": "2008-01-09",
+      "päättymispäivä": "2012-09-26",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2008-01-09",
+            "tila": { "koodiarvo": "1", "koodistoUri": "virtaopiskeluoikeudentila" }
+          },
+          {
+            "alku": "2012-09-27",
+            "tila": { "koodiarvo": "3", "koodistoUri": "virtaopiskeluoikeudentila" }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "korkeakoulututkinto" },
+          "vahvistus": { "päivä": "2012-09-26" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "751601", "nimi": { "fi": "Dipl.ins., tuotantotalous" } },
+            "perusteenNimi": { "fi": "Diplomi-insinööri, tuotantotalous" }
+          }
+        }
+      ]
+    }
+  ]
+}

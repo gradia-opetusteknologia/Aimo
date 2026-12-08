@@ -19,9 +19,12 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { createContext as createRouterContext } from "react-router";
+// Aiemmin tässä määriteltiin React Routerin `RouterContextProvider`-kontekstit
+// (csp nonce, teema, saavutettavuusseloste). TanStack Startissa nämä kulkevat
+// pyyntökohtaisen ALS-skoopin (csp nonce, ks. `app/i18n/requestI18n.ts`) ja
+// juuriloaderin (teema/saavutettavuusseloste) kautta. Tähän jää vain jaetut
+// tyypit, joita näkymät/PDF käyttävät.
 
-export const cspNonceContext = createRouterContext<string | undefined>(undefined);
 export type CustomThemeConfig = {
   primaryColor?: string;
   topBarBackgroundColor?: string;
@@ -33,8 +36,5 @@ export type CustomThemeConfig = {
     favicon?: string;
   };
 };
-export const ostuBotThemeConfigContext = createRouterContext<CustomThemeConfig | null>(null);
+
 export type AccessibilityStatementData = Record<string, string>;
-export const accessibilityStatementContext = createRouterContext<AccessibilityStatementData | null>(
-  null,
-);

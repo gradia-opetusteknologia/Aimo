@@ -35,8 +35,9 @@ import {
   Typography,
 } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
+import { MAX_ESITIETO_TEKSTIN_PITUUS } from "@ostu/models";
 import { useEffect, useRef } from "react";
-import { Controller, type UseFormTrigger, type UseFormWatch } from "react-hook-form";
+import { type Control, Controller, type UseFormTrigger, type UseFormWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import EntryCardBase from "~/components/opinnot/entry.card.base";
 
@@ -52,6 +53,9 @@ export type TyokokemusKorttiForm = {
   tyoaikamuoto?: string;
   kokonaiskestoKk?: string;
 };
+export type TyokokemusLomake = {
+  items: TyokokemusKorttiForm[];
+};
 const kuukaudet = Array.from({ length: 12 }, (_, i) => String(i + 1));
 export default function TyokokemusKortti({
   index,
@@ -64,17 +68,16 @@ export default function TyokokemusKortti({
   errorPulseToken = 0,
 }: {
   index: number;
-  control: any;
-  watch: UseFormWatch<any>;
+  control: Control<TyokokemusLomake>;
+  watch: UseFormWatch<TyokokemusLomake>;
   onRemove?: () => void;
-  trigger?: UseFormTrigger<any>;
+  trigger?: UseFormTrigger<TyokokemusLomake>;
   autoFocus?: boolean;
   hasError?: boolean;
   errorPulseToken?: number;
 }) {
   const { t } = useTranslation();
   const loppuKuukausi = watch(`items.${index}.loppuKuukausi`);
-  const loppuVuosi = watch(`items.${index}.loppuVuosi`);
   const alkuKuukausi = watch(`items.${index}.alkuKuukausi`);
   const alkuVuosi = watch(`items.${index}.alkuVuosi`);
   const jatkuuEdelleen = watch(`items.${index}.jatkuuEdelleen`);
@@ -85,7 +88,7 @@ export default function TyokokemusKortti({
       return;
     }
     prevLoppuKuu.current = loppuKuukausi;
-    if (trigger) trigger(`items.${index}.loppuVuosi` as any);
+    if (trigger) trigger(`items.${index}.loppuVuosi`);
   }, [loppuKuukausi, trigger, index]);
   const prevAlku = useRef(`${alkuKuukausi}-${alkuVuosi}`);
   useEffect(() => {
@@ -94,15 +97,15 @@ export default function TyokokemusKortti({
       return;
     }
     prevAlku.current = key;
-    if (trigger) trigger(`items.${index}.loppuVuosi` as any);
+    if (trigger) trigger(`items.${index}.loppuVuosi`);
   }, [alkuKuukausi, alkuVuosi, trigger, index]);
   const prevJatkuu = useRef(jatkuuEdelleen);
   useEffect(() => {
     const was = !!prevJatkuu.current;
     prevJatkuu.current = jatkuuEdelleen;
     if (was && !jatkuuEdelleen && trigger) {
-      trigger(`items.${index}.loppuKuukausi` as any);
-      trigger(`items.${index}.loppuVuosi` as any);
+      trigger(`items.${index}.loppuKuukausi`);
+      trigger(`items.${index}.loppuVuosi`);
     }
   }, [jatkuuEdelleen, trigger, index]);
   return (
@@ -119,7 +122,7 @@ export default function TyokokemusKortti({
     >
       <Stack spacing={2}>
         <Controller
-          name={`items.${index}.isPatkaTyo` as any}
+          name={`items.${index}.isPatkaTyo`}
           control={control}
           render={({ field }) => (
             <FormControlLabel
@@ -135,7 +138,7 @@ export default function TyokokemusKortti({
         />
 
         <Controller
-          name={`items.${index}.tehtava` as any}
+          name={`items.${index}.tehtava`}
           control={control}
           rules={{ required: t("tyokokemus.item.errors.required") as string }}
           render={({ field, fieldState }) => (
@@ -148,6 +151,7 @@ export default function TyokokemusKortti({
               }
               required
               fullWidth
+              slotProps={{ input: { inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS } } }}
               error={!!fieldState.error}
               helperText={fieldState.error?.message || " "}
               autoFocus={autoFocus}
@@ -156,7 +160,7 @@ export default function TyokokemusKortti({
         />
 
         <Controller
-          name={`items.${index}.tyonantaja` as any}
+          name={`items.${index}.tyonantaja`}
           control={control}
           rules={{ required: t("tyokokemus.item.errors.required") as string }}
           render={({ field, fieldState }) => (
@@ -173,6 +177,7 @@ export default function TyokokemusKortti({
               fullWidth
               multiline={!!isPatkaTyo}
               minRows={isPatkaTyo ? 2 : undefined}
+              slotProps={{ input: { inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS } } }}
               error={!!fieldState.error}
               helperText={fieldState.error?.message || " "}
             />
@@ -186,7 +191,7 @@ export default function TyokokemusKortti({
               <span style={visuallyHidden}> ({t("common.required")})</span>
             </FormLabel>
             <Controller
-              name={`items.${index}.tyoaikamuoto` as any}
+              name={`items.${index}.tyoaikamuoto`}
               control={control}
               rules={{ required: t("tyokokemus.item.errors.required") as string }}
               render={({ field, fieldState }) => (
@@ -228,7 +233,7 @@ export default function TyokokemusKortti({
               <FormControl fullWidth>
                 <InputLabel id={`alkuK-${index}`}>{t("tyokokemus.item.alkuKuukausi")}</InputLabel>
                 <Controller
-                  name={`items.${index}.alkuKuukausi` as any}
+                  name={`items.${index}.alkuKuukausi`}
                   control={control}
                   rules={{ required: t("tyokokemus.item.errors.month_required") as string }}
                   render={({ field, fieldState }) => (
@@ -242,7 +247,7 @@ export default function TyokokemusKortti({
                       >
                         {kuukaudet.map((m) => (
                           <MenuItem key={m} value={m}>
-                            {t(`months.${m}` as any)}
+                            {t(`months.${m}`)}
                           </MenuItem>
                         ))}
                       </Select>
@@ -256,7 +261,7 @@ export default function TyokokemusKortti({
                 />
               </FormControl>
               <Controller
-                name={`items.${index}.alkuVuosi` as any}
+                name={`items.${index}.alkuVuosi`}
                 control={control}
                 rules={{
                   required: t("tyokokemus.item.errors.year_required") as string,
@@ -281,7 +286,7 @@ export default function TyokokemusKortti({
             </Stack>
 
             <Controller
-              name={`items.${index}.jatkuuEdelleen` as any}
+              name={`items.${index}.jatkuuEdelleen`}
               control={control}
               render={({ field }) => (
                 <FormControlLabel
@@ -312,7 +317,7 @@ export default function TyokokemusKortti({
               <FormControl fullWidth>
                 <InputLabel id={`loppuK-${index}`}>{t("tyokokemus.item.loppuKuukausi")}</InputLabel>
                 <Controller
-                  name={`items.${index}.loppuKuukausi` as any}
+                  name={`items.${index}.loppuKuukausi`}
                   control={control}
                   rules={{ required: t("tyokokemus.item.errors.month_required") as string }}
                   render={({ field, fieldState }) => (
@@ -326,7 +331,7 @@ export default function TyokokemusKortti({
                       >
                         {kuukaudet.map((m) => (
                           <MenuItem key={m} value={m}>
-                            {t(`months.${m}` as any)}
+                            {t(`months.${m}`)}
                           </MenuItem>
                         ))}
                       </Select>
@@ -340,7 +345,7 @@ export default function TyokokemusKortti({
                 />
               </FormControl>
               <Controller
-                name={`items.${index}.loppuVuosi` as any}
+                name={`items.${index}.loppuVuosi`}
                 control={control}
                 rules={{
                   required: t("tyokokemus.item.errors.year_required") as string,
@@ -403,7 +408,7 @@ export default function TyokokemusKortti({
               {t("tyokokemus.item.kokonaiskestoHelp")}
             </Typography>
             <Controller
-              name={`items.${index}.kokonaiskestoKk` as any}
+              name={`items.${index}.kokonaiskestoKk`}
               control={control}
               rules={{ required: t("tyokokemus.item.errors.required") as string }}
               render={({ field, fieldState }) => (

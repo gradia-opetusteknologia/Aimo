@@ -21,6 +21,7 @@
 
 const SUSPICIOUS_UNICODE_REGEX = /[\u202A-\u202E\u200B-\u200F\u2060\uFEFF]/g;
 
+// biome-ignore lint/suspicious/noControlCharactersInRegex: ohjausmerkkien poisto on tämän regexin tarkoitus
 const CONTROL_CHARS_REGEX = /[\u0000-\u0008\u000B-\u000C\u000E-\u001F\u007F-\u009F]/g;
 
 function stripUnicodeTagBlocks(input: string): string {
@@ -70,11 +71,11 @@ export function sanitizeDeepStrings<T>(value: T): T {
     return value.map((v) => sanitizeDeepStrings(v)) as unknown as T;
   }
   if (value && typeof value === "object") {
-    const result: any = {};
-    for (const [key, v] of Object.entries(value as any)) {
+    const result: Record<string, unknown> = {};
+    for (const [key, v] of Object.entries(value)) {
       result[key] = sanitizeDeepStrings(v);
     }
-    return result;
+    return result as T;
   }
   return value;
 }

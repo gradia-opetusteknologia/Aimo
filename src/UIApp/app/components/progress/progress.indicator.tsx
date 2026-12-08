@@ -47,28 +47,18 @@ export default function ProgressIndicator({
 }: ProgressIndicatorProps) {
   const theme = useTheme();
   const { t } = useTranslation();
-  const translateKey = (key: string): string => t(key as any);
+  const translateKey = (key: string): string => t(key);
   const steps = stage.steps.map((label, idx) => ({ id: String(idx), label }));
   const activeIndex = stage.stepIndex ?? 0;
   const emphasize = stage.emphasizeActiveLabel !== false;
-  const segments = Math.max(1, steps.length - 1);
-  const stepHeight = 50;
-  const axisHeight = segments * stepHeight;
-  const toolbarHeight = (theme.mixins.toolbar as any)?.minHeight ?? 64;
+  const minStepHeight = 50;
+  const toolbarMinHeight = theme.mixins.toolbar?.minHeight;
+  const toolbarHeight = typeof toolbarMinHeight === "number" ? toolbarMinHeight : 64;
   const dotSize = 16;
   const dotRadius = dotSize / 2;
-  const segmentPx = stepHeight;
   const isLastStep = activeIndex === steps.length - 1;
-  const fixedStepProgress = isLastStep ? 0 : 0.3;
-  const verticalTrackTop = dotRadius;
-  const verticalTrackHeight = axisHeight - 2 * dotRadius;
-  const activeFillHeightPx = Math.max(
-    0,
-    Math.min(verticalTrackHeight, (activeIndex + fixedStepProgress) * segmentPx - verticalTrackTop),
-  );
-  const tailLength = axisHeight / segments;
   const hasTail = stage.stageIndex === 1 || stage.stageIndex === stage.stageCount;
-  const verticalContainerHeight = axisHeight + 30 + (hasTail ? tailLength + dotRadius + 4 : 0);
+  const tailLength = minStepHeight;
   return (
     <Box
       component="nav"
@@ -160,142 +150,138 @@ export default function ProgressIndicator({
           sx={{
             position: "relative",
             display: "flex",
-            flexDirection: "row",
+            flexDirection: "column",
             alignItems: "flex-start",
-            height: verticalContainerHeight,
             boxSizing: "border-box",
             width: "100%",
           }}
         >
-          <Box
-            role="presentation"
-            sx={{
-              position: "relative",
-              width: 4,
-              height: axisHeight,
-              borderRadius: 2,
-              mr: 2,
-              ml: 2,
-              overflow: "visible",
-            }}
-          >
-            <Box
-              sx={{
-                position: "absolute",
-                left: 0,
-                borderRadius: 2,
-                bgcolor: (t) => (t as any).palette.secondaryContainer,
-                top: `${verticalTrackTop}px`,
-                height: `${verticalTrackHeight}px`,
-                width: "100%",
-              }}
-            />
-
-            <Box
-              sx={{
-                position: "absolute",
-                left: 0,
-                bgcolor: "primary.main",
-                borderRadius: 2,
-                transition: "all 250ms ease",
-                width: "100%",
-                top: `${verticalTrackTop}px`,
-                height: `${activeFillHeightPx}px`,
-              }}
-            />
-
-            {steps.map((_, index) => {
-              const isActive = index === activeIndex;
-              const isCompleted = index < activeIndex;
-              const position = `${(index / segments) * 100}%`;
-              return (
+          {steps.map((step, index) => {
+            const isActive = index === activeIndex;
+            const isCompleted = index < activeIndex;
+            const isLast = index === steps.length - 1;
+            const showConnector = !isLast;
+            const connectorFill =
+              index < activeIndex ? 1 : index === activeIndex && !isLastStep ? 0.3 : 0;
+            const labelText = translateStepLabels
+              ? translateKey(`stageStep.${step.label}`)
+              : step.label;
+            return (
+              <Box
+                key={step.id}
+                sx={{
+                  display: "flex",
+                  flexDirection: "row",
+                  alignItems: "flex-start",
+                  minHeight: isLast
+                    ? hasTail
+                      ? `${dotSize + tailLength}px`
+                      : undefined
+                    : `${minStepHeight}px`,
+                  width: "100%",
+                }}
+              >
                 <Box
-                  key={`dot-${index}`}
+                  role="presentation"
                   sx={{
-                    position: "absolute",
-                    transform: "translate(-50%, -50%)",
-                    top: position,
-                    left: "50%",
-                    width: 16,
-                    height: 16,
-                    borderRadius: "50%",
-                    bgcolor: (t) =>
-                      isCompleted || isActive
-                        ? (t as any).palette.primary.main
-                        : (t as any).palette.secondaryContainer,
+                    position: "relative",
+                    width: 4,
+                    ml: 2,
+                    mr: 2,
+                    flexShrink: 0,
+                    alignSelf: "stretch",
+                    overflow: "visible",
                   }}
-                />
-              );
-            })}
+                >
+                  {showConnector && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        left: 0,
+                        top: `${dotRadius}px`,
+                        bottom: `-${dotRadius}px`,
+                        width: "100%",
+                        borderRadius: 2,
+                        bgcolor: (t) => t.palette.secondaryContainer,
+                        overflow: "hidden",
+                      }}
+                    >
+                      {connectorFill > 0 && (
+                        <Box
+                          sx={{
+                            position: "absolute",
+                            left: 0,
+                            top: 0,
+                            width: "100%",
+                            height: `${connectorFill * 100}%`,
+                            bgcolor: "primary.main",
+                            borderRadius: 2,
+                            transition: "all 250ms ease",
+                          }}
+                        />
+                      )}
+                    </Box>
+                  )}
 
-            {hasTail && (
-              <>
-                <Box
-                  sx={{
-                    position: "absolute",
-                    left: 0,
-                    bottom: -(tailLength + dotRadius),
-                    width: "100%",
-                    height: tailLength,
-                    bgcolor: (t) => (t as any).palette.secondaryContainer,
-                    borderRadius: 2,
-                  }}
-                />
+                  {isLast && hasTail && (
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        left: 0,
+                        top: `${dotSize}px`,
+                        width: "100%",
+                        height: `${tailLength}px`,
+                        bgcolor: (t) => t.palette.secondaryContainer,
+                        borderRadius: 2,
+                      }}
+                    >
+                      {(stage.completeToNext || isLastStep) && (
+                        <Box
+                          sx={{
+                            position: "absolute",
+                            left: 0,
+                            top: 0,
+                            width: "100%",
+                            height: stage.completeToNext ? "100%" : "30%",
+                            bgcolor: "primary.main",
+                            borderRadius: 2,
+                          }}
+                        />
+                      )}
+                    </Box>
+                  )}
 
-                {stage.completeToNext && (
                   <Box
                     sx={{
-                      position: "absolute",
-                      left: 0,
-                      bottom: -(tailLength + dotRadius),
-                      width: "100%",
-                      height: tailLength,
-                      bgcolor: "primary.main",
-                      borderRadius: 2,
+                      position: "relative",
+                      zIndex: 1,
+                      width: dotSize,
+                      height: dotSize,
+                      ml: `${-(dotSize - 4) / 2}px`,
+                      borderRadius: "50%",
+                      bgcolor: (t) =>
+                        isCompleted || isActive
+                          ? t.palette.primary.main
+                          : t.palette.secondaryContainer,
                     }}
                   />
-                )}
+                </Box>
 
-                {!stage.completeToNext && isLastStep && (
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      left: 0,
-                      top: `${axisHeight + dotRadius}px`,
-                      width: "100%",
-                      height: `${0.3 * tailLength}px`,
-                      bgcolor: "primary.main",
-                      borderRadius: 2,
-                    }}
-                  />
-                )}
-              </>
-            )}
-          </Box>
-
-          <Box sx={{ ml: 1.5, position: "relative", height: axisHeight, minWidth: 120 }}>
-            {steps.map((step, index) => {
-              const isActive = index === activeIndex;
-              const isCompleted = index < activeIndex;
-              const position = `${(index / segments) * 100}%`;
-              const labelText = translateStepLabels
-                ? translateKey(`stageStep.${step.label}`)
-                : step.label;
-              return (
                 <Typography
-                  key={`vlabel-${step.id}`}
                   component="span"
                   variant="body"
                   aria-current={isActive ? "step" : undefined}
                   sx={{
-                    position: "absolute",
-                    top: position,
-                    transform: "translateY(-50%)",
+                    display: "block",
+                    position: "relative",
+                    ml: 1.5,
                     fontWeight: isActive && emphasize ? 700 : 500,
                     textDecoration: isActive && emphasize ? "underline" : "none",
                     lineHeight: 1.1,
                     maxWidth: 140,
+                    minWidth: 120,
                     wordBreak: "break-word",
+                    pb: isLast ? 0 : 1,
                   }}
                 >
                   {labelText}
@@ -316,9 +302,9 @@ export default function ProgressIndicator({
                     {` (${isCompleted ? t("status.completed") : isActive ? t("status.in_progress") : t("status.not_started")})`}
                   </Box>
                 </Typography>
-              );
-            })}
-          </Box>
+              </Box>
+            );
+          })}
         </Box>
 
         {allStageTitles && stage.stageIndex === 1 && (

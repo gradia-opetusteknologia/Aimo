@@ -37,10 +37,10 @@ export default function HandheldProgressStrip({
 }: HandheldProgressStripProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const stageLabel = t(`stage.${stage.stageTitle}` as any);
+  const stageLabel = t(`stage.${stage.stageTitle}`);
   const currentStepLabel = stage.steps[stage.stepIndex]
     ? translateStepLabels
-      ? t(`stageStep.${stage.steps[stage.stepIndex]}` as any)
+      ? t(`stageStep.${stage.steps[stage.stepIndex]}`)
       : stage.steps[stage.stepIndex]
     : "";
   const totalSteps = stage.steps.length;

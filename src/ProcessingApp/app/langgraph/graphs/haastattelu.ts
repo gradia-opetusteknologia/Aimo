@@ -25,7 +25,7 @@ import { analysoiVastaus } from "../nodes/analysoiVastaus";
 import { muodostaKysymys } from "../nodes/muodostaKysymys";
 import { raportti } from "../nodes/raportti";
 import { suunnitelma } from "../nodes/suunnitelma";
-import { AgentinTila } from "../schemas/agentinTila";
+import { AgentinTila, type AgentinTilaState } from "../schemas/agentinTila";
 
 let compiledPromise: ReturnType<typeof build> | undefined;
 let unsubscribe: (() => void) | undefined;
@@ -52,7 +52,7 @@ async function build() {
 
   g.addConditionalEdges(
     START,
-    (s: any) => {
+    (s: AgentinTilaState) => {
       if (s?.entry === "vastaa") return "AnalysoiVastaus";
 
       if (s?.entry === "raportti") return "Raportti";
@@ -73,7 +73,7 @@ async function build() {
 
   g.addConditionalEdges(
     "Suunnitelma",
-    (s: any) => {
+    (s: AgentinTilaState) => {
       if (s?.entry === "aloitaHaastattelu") return "END";
       return "MuodostaKysymys";
     },

@@ -19,9 +19,9 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+import path from "node:path";
 import { logger } from "@ostu/utils";
 import { Font } from "@react-pdf/renderer";
-import path from "path";
 
 let registered = false;
 export function registerPdfFonts() {

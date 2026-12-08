@@ -39,8 +39,9 @@ export function useCspNonce(): string | null {
     const el = document.querySelector('meta[name="csp-nonce"]') as HTMLMetaElement | null;
     if (el?.content) return el.content;
   }
-  if (typeof window !== "undefined" && (window as any).__cspNonce) {
-    return (window as any).__cspNonce as string;
+  if (typeof window !== "undefined") {
+    const cspNonce = (window as Window & { __cspNonce?: string }).__cspNonce;
+    if (cspNonce) return cspNonce;
   }
   return null;
 }

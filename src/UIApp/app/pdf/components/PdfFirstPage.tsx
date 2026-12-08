@@ -19,8 +19,9 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import type { RaporttiData } from "@ostu/models";
+import type { LocalizedString, RaporttiData } from "@ostu/models";
 import { Image, Page, Text, View } from "@react-pdf/renderer";
+import type { Kaantaja } from "~/utils/ytoFormatter";
 import { Header } from "./Header";
 import { Legend } from "./Legend";
 import type { PdfStyles } from "./PdfStyles";
@@ -28,15 +29,24 @@ import type { PdfStyles } from "./PdfStyles";
 export function PdfFirstPage({
   t,
   tutkintoNimi,
+  osaamisalaNimi,
+  osaamisalaEiValittu = false,
+  tutkintonimike,
   data,
   logoSrc,
   styles,
+  resolveLocalized,
 }: {
-  t: (k: string, o?: any) => string;
+  t: Kaantaja;
   tutkintoNimi: string;
+  osaamisalaNimi?: string;
+  /** Tutkinnolla on osaamisaloja, mutta osaamisalaa ei ole valittu. */
+  osaamisalaEiValittu?: boolean;
+  tutkintonimike?: string;
   data: RaporttiData;
   logoSrc?: string | null;
   styles: PdfStyles;
+  resolveLocalized: (value: LocalizedString | null | undefined) => string;
 }) {
   return (
     <Page size="A4" style={styles.page} wrap>
@@ -58,11 +68,28 @@ export function PdfFirstPage({
           </Text>
         </View>
 
+        {osaamisalaNimi || osaamisalaEiValittu ? (
+          <View>
+            <Text>
+              {t("raporttiPdf.header.osaamisala")}:{" "}
+              {osaamisalaNimi || t("raporttiPdf.header.osaamisalaEiValittu")}
+            </Text>
+          </View>
+        ) : null}
+
+        {tutkintonimike ? (
+          <View>
+            <Text>
+              {t("raporttiPdf.header.tutkintonimike")}: {tutkintonimike}
+            </Text>
+          </View>
+        ) : null}
+
         <View style={styles.divider} />
 
         <Text style={styles.sectionTitle}>1. {t("raporttiPdf.sections.summary")}</Text>
         <View style={styles.bubble}>
-          <Text>{data.yhteenveto}</Text>
+          <Text>{resolveLocalized(data.yhteenveto)}</Text>
         </View>
 
         <View style={{ height: 12 }} />
@@ -83,7 +110,7 @@ export function PdfFirstPage({
           <Text style={styles.footerNote}>{t("raporttiPdf.disclaimer")}</Text>
         </View>
 
-        <View style={{ marginTop: 10, marginBottom: 24 }}>
+        <View style={{ marginTop: 10 }}>
           <Text style={styles.watermarkNote}>{t("raporttiPdf.aiNote")}</Text>
         </View>
       </View>

@@ -21,22 +21,20 @@
 
 import AddIcon from "@mui/icons-material/Add";
 import { Button, Container, Stack, Typography } from "@mui/material";
-import {
-  AmmatillinenKoulutus,
-  OpiskelijaKoulutus,
-  type OpiskelijaProfiiliInput,
-} from "@ostu/models";
+import type { OpiskelijaProfiiliInput } from "@ostu/models";
 import { useEffect, useRef, useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import AmmattiKortti, { type AmmattiKorttiForm } from "~/components/opinnot/ammatti.kortti";
+import AmmattiKortti, {
+  type AmmattiKorttiForm,
+  type AmmattiLomake,
+} from "~/components/opinnot/ammatti.kortti";
 import { focusFirstError, shakeErrorElements, type ViewProps } from "~/types/view.props";
 import { sanitizeUserInput } from "~/utils/inputSanitization";
 import { onkoVuosiAlueella } from "~/utils/yearValidation";
 
-type FormShape = {
-  items: AmmattiKorttiForm[];
-};
+type Koulutus = OpiskelijaProfiiliInput["opinnot"]["koulutukset"][number];
+
 export default function AmmattiOpinnotView({
   opiskelijaProfiili,
   setOpiskelijaProfiili,
@@ -50,8 +48,11 @@ export default function AmmattiOpinnotView({
 } & Partial<ViewProps>) {
   const { t } = useTranslation();
   const initialItems: AmmattiKorttiForm[] = (opiskelijaProfiili?.opinnot?.koulutukset ?? [])
-    .filter((k) => k?.tyyppi === "ammatillinenKoulutus")
-    .map((k: any) => ({
+    .filter(
+      (k): k is Extract<Koulutus, { tyyppi: "ammatillinenKoulutus" }> =>
+        k?.tyyppi === "ammatillinenKoulutus",
+    )
+    .map((k) => ({
       ammattiTutkinnonAste: k.ammattiTutkinnonAste,
       tutkintoTaiPaaine: k.tutkintoTaiPaaine ?? "",
       valmistui: k.valmistui ? "kylla" : "ei",
@@ -59,7 +60,7 @@ export default function AmmattiOpinnotView({
       aloittamisvuosi: k.aloittamisvuosi ? String(k.aloittamisvuosi) : undefined,
       lopettamisvuosi: k.lopettamisvuosi ? String(k.lopettamisvuosi) : undefined,
       suorituksenOsuus: k.suorituksenOsuus ?? undefined,
-      jatkuuEdelleen: !k.valmistui && !k.lopettamisvuosi ? true : false,
+      jatkuuEdelleen: !k.valmistui && !k.lopettamisvuosi,
     }));
   const {
     control,
@@ -68,7 +69,7 @@ export default function AmmattiOpinnotView({
     handleSubmit,
     clearErrors,
     formState: { errors },
-  } = useForm<FormShape>({
+  } = useForm<AmmattiLomake>({
     mode: "onTouched",
     reValidateMode: "onChange",
     shouldUnregister: true,
@@ -91,6 +92,7 @@ export default function AmmattiOpinnotView({
       });
     }
   }, [lastAddedIndex]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     const isValidYear = (v?: string) => !!v && onkoVuosiAlueella(v);
     const viewValid =
@@ -133,10 +135,11 @@ export default function AmmattiOpinnotView({
       )();
     }
   }, [triggerValidation, handleSubmit]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     setOpiskelijaProfiili((prev) => {
       const others = (prev.opinnot.koulutukset ?? []).filter(
-        (k: any) => k?.tyyppi !== "ammatillinenKoulutus",
+        (k) => k?.tyyppi !== "ammatillinenKoulutus",
       );
       const mapped = (Array.isArray(items) ? items : [])
         .filter((it) => it && (it.valmistui === "kylla" || it.valmistui === "ei"))
@@ -212,7 +215,7 @@ export default function AmmattiOpinnotView({
               const newIdx = fields.length;
               append({} as AmmattiKorttiForm);
               setLastAddedIndex(newIdx);
-              requestAnimationFrame(() => clearErrors(`items.${newIdx}` as any));
+              requestAnimationFrame(() => clearErrors(`items.${newIdx}`));
             }}
           >
             {t("ammatti.add")}

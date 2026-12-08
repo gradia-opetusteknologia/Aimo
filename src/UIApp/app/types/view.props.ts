@@ -91,5 +91,9 @@ export interface ProfileContextProps {
 export interface TutkintoContextProps {
   tutkintoId: number | null;
   tutkintoName?: string;
+  /** Valitun osaamisalan lokalisoitu nimi, jos osaamisala valittu. */
+  osaamisalaName?: string;
+  /** Valitun tutkintonimikkeen lokalisoitu nimi, jos nimike valittu. */
+  tutkintonimikeName?: string;
 }
 export interface YhteenvetoViewProps extends ViewProps, TutkintoContextProps, ProfileContextProps {}

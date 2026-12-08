@@ -20,16 +20,11 @@
  */
 
 import { Text, View } from "@react-pdf/renderer";
+import type { Kaantaja } from "~/utils/ytoFormatter";
 import { Dot, DoubleDot, OutlineDot } from "./Dot";
 import type { PdfStyles } from "./PdfStyles";
 
-export function HorizontalLegend({
-  t,
-  styles,
-}: {
-  t: (key: string, opt?: any) => string;
-  styles: PdfStyles;
-}) {
+export function HorizontalLegend({ t }: { t: Kaantaja; styles: PdfStyles }) {
   return (
     <View>
       <View

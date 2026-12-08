@@ -33,10 +33,6 @@ const LOG_LEVEL = process.env.DB_MIGRATIONS_LOG_LEVEL || "summary";
 function logDebug(...args) {
   if (LOG_LEVEL === "verbose") logger.info(...args);
 }
-function logInfo(...args) {
-  if (LOG_LEVEL !== "silent") logger.info(...args);
-}
-
 const YELLOW = "\x1b[33m";
 const RESET = "\x1b[0m";
 

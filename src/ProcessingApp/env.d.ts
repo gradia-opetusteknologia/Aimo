@@ -26,6 +26,7 @@ interface ImportMetaEnv {
   readonly OPENAI_ENDPOINT?: string;
   readonly OPENAI_CHAT_MODEL?: string;
   readonly OPENAI_THINK_MODEL?: string;
+  readonly OPENAI_HIDE_API_KEY?: string;
 }
 
 interface ImportMeta {

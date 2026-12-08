@@ -1,0 +1,1 @@
+ALTER TABLE "raportit" ADD COLUMN "lahde_thread_id" text;

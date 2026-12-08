@@ -21,8 +21,16 @@
 
 // Scheduled database cleanup for:
 // 1. LangGraph Postgres checkpointer tables (TTL in hours)
-// 2. Interview snapshots – haastattelut table only (retention in days)
-// 3. Statistics data – haastattelu_analytiikka + cascaded tables (TTL in hours, disabled by default)
+// 2. Keskeneräiset istunnot – istunnon_tila (säilytys päivinä)
+// 3. Valmiit raportit – raportit (säilytys päivinä)
+// 3.5 Käyttäjäidentiteetit – aimo_users (säilytys päivinä last_seen_at:sta, aina päällä)
+// 4. Tilastodata – haastattelu_analytiikka + tunnistustulokset (säilytys päivinä)
+//
+// Useamman ProcessingApp-replikan rinnakkainen ajo estetään
+// pg_advisory_lock:lla, jotta vain yksi instanssi siivoaa kerrallaan.
+
+/** Kiinteä advisory-lock-avain tietokannan siivoukselle. */
+const CLEANUP_ADVISORY_LOCK_KEY = 928374651;
 
 import { logger } from "@ostu/utils";
 
@@ -133,27 +141,26 @@ async function runCheckpointerCleanup(pool) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Interview snapshots cleanup
+// 2. Keskeneräisten istuntojen siivous (istunnon_tila)
 // ---------------------------------------------------------------------------
 
 /**
- * Delete rows from the haastattelut table (suunnitelma, historia, raportti, raportti_pdf)
- * older than INTERVIEW_RETENTION_DAYS. Only touches the haastattelut table;
- * haastattelu_analytiikka and tunnistustulokset are left intact.
+ * Poistaa `istunnon_tila`-rivit, joita ei ole päivitetty
+ * `AIMO_SESSION_RETENTION_DAYS` päivään (oletus 180 ~ 6 kk).
  * @param {import('pg').Pool} pool
  */
-async function runInterviewCleanup(pool) {
-  const enabled = (process.env.INTERVIEW_CLEANUP_ENABLED ?? "true") === "true";
+async function runSessionCleanup(pool) {
+  const enabled = (process.env.SESSION_CLEANUP_ENABLED ?? "true") === "true";
   if (!enabled) {
-    logger.info("Interview cleanup disabled (INTERVIEW_CLEANUP_ENABLED != true)");
+    logger.info("Session cleanup disabled (SESSION_CLEANUP_ENABLED != true)");
     return;
   }
 
-  const retentionDaysEnv = process.env.INTERVIEW_RETENTION_DAYS || "182";
+  const retentionDaysEnv = process.env.AIMO_SESSION_RETENTION_DAYS || "180";
   const retentionDays = Number.parseInt(retentionDaysEnv, 10);
   if (!Number.isFinite(retentionDays) || retentionDays <= 0) {
     logger.warn(
-      `Invalid INTERVIEW_RETENTION_DAYS '${retentionDaysEnv}', skipping interview cleanup.`,
+      `Invalid AIMO_SESSION_RETENTION_DAYS '${retentionDaysEnv}', skipping session cleanup.`,
     );
     return;
   }
@@ -162,24 +169,18 @@ async function runInterviewCleanup(pool) {
   const threshold = new Date(Date.now() - retentionDays * 24 * 3600 * 1000);
   threshold.setUTCHours(0, 0, 0, 0);
 
-  const ivTable = `"${appSchema}"."haastattelut"`;
+  const table = `"${appSchema}"."istunnon_tila"`;
 
-  logger.info(
-    `Interview cleanup: retention=${retentionDays}d, threshold=${threshold.toISOString()}`,
-  );
+  logger.info(`Session cleanup: retention=${retentionDays}d, threshold=${threshold.toISOString()}`);
 
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-    const del = `
-      delete from ${ivTable}
-      where created_at < $1
-      returning 1
-    `;
+    const del = `delete from ${table} where updated_at < $1 returning 1`;
     const { rows } = await client.query(del, [threshold.toISOString()]);
     const deleted = Array.isArray(rows) ? rows.length : 0;
     await client.query("COMMIT");
-    logger.info(`Interview cleanup: deleted ${deleted} haastattelut row(s).`);
+    logger.info(`Session cleanup: deleted ${deleted} istunnon_tila row(s).`);
   } catch (e) {
     try {
       await client.query("ROLLBACK");
@@ -189,42 +190,169 @@ async function runInterviewCleanup(pool) {
     client.release();
   }
 
-  logger.info("Interview cleanup completed.");
+  logger.info("Session cleanup completed.");
 }
 
 // ---------------------------------------------------------------------------
-// 3. Statistics cleanup (disabled by default)
+// 3. Valmiiden raporttien siivous (raportit)
 // ---------------------------------------------------------------------------
 
 /**
- * Delete haastattelu_analytiikka rows older than STATISTICS_RETENTION_HOURS.
- * FK ON DELETE CASCADE automatically removes related tunnistustulokset
- * and any remaining haastattelut rows for the same thread_id.
+ * Poistaa `raportit`-rivit, jotka ovat valmistuneet yli
+ * `AIMO_REPORT_RETENTION_DAYS` päivää sitten (oletus 180 ~ 6 kk).
+ * Poistetusta raportista ei jää käyttäjälle näkyvää merkintää.
  * @param {import('pg').Pool} pool
  */
-async function runStatisticsCleanup(pool) {
-  const enabled = (process.env.STATISTICS_CLEANUP_ENABLED ?? "false") === "true";
+async function runReportCleanup(pool) {
+  const enabled = (process.env.REPORT_CLEANUP_ENABLED ?? "true") === "true";
   if (!enabled) {
-    logger.info("Statistics cleanup disabled (STATISTICS_CLEANUP_ENABLED != true)");
+    logger.info("Report cleanup disabled (REPORT_CLEANUP_ENABLED != true)");
     return;
   }
 
-  const retentionHoursEnv = process.env.STATISTICS_RETENTION_HOURS || "4320";
-  const retentionHours = Number.parseInt(retentionHoursEnv, 10);
-  if (!Number.isFinite(retentionHours) || retentionHours <= 0) {
+  const retentionDaysEnv = process.env.AIMO_REPORT_RETENTION_DAYS || "180";
+  const retentionDays = Number.parseInt(retentionDaysEnv, 10);
+  if (!Number.isFinite(retentionDays) || retentionDays <= 0) {
     logger.warn(
-      `Invalid STATISTICS_RETENTION_HOURS '${retentionHoursEnv}', skipping statistics cleanup.`,
+      `Invalid AIMO_REPORT_RETENTION_DAYS '${retentionDaysEnv}', skipping report cleanup.`,
     );
     return;
   }
 
   const appSchema = sanitizeIdent(process.env.APP_SCHEMA || "public");
-  const threshold = new Date(Date.now() - retentionHours * 3600 * 1000);
+  const threshold = new Date(Date.now() - retentionDays * 24 * 3600 * 1000);
+  threshold.setUTCHours(0, 0, 0, 0);
+
+  const table = `"${appSchema}"."raportit"`;
+
+  logger.info(`Report cleanup: retention=${retentionDays}d, threshold=${threshold.toISOString()}`);
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const del = `delete from ${table} where valmistunut_at < $1 returning 1`;
+    const { rows } = await client.query(del, [threshold.toISOString()]);
+    const deleted = Array.isArray(rows) ? rows.length : 0;
+    await client.query("COMMIT");
+    logger.info(`Report cleanup: deleted ${deleted} raportit row(s).`);
+  } catch (e) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {}
+    throw e;
+  } finally {
+    client.release();
+  }
+
+  logger.info("Report cleanup completed.");
+}
+
+// ---------------------------------------------------------------------------
+// 3.5 Käyttäjäidentiteettien siivous (aimo_users)
+// ---------------------------------------------------------------------------
+
+/**
+ * Poistaa vanhentuneet, datattomat `aimo_users`-rivit (GDPR: ei jätetä orpoa
+ * `EntraOid -> AimoUserId` -mappausta pyörimään loputtomiin). Säilytysaika
+ * `AIMO_USER_RETENTION_DAYS` (oletus 180 ~ 6 kk) lasketaan `last_seen_at`:sta,
+ * joka päivittyy joka kirjautumisella — aktiivista käyttäjää ei siis koskaan
+ * poisteta. Poisto kohdistuu vain käyttäjiin, joilla ei ole enää keskeneräistä
+ * istuntoa eikä raporttia (sisältö siivotaan omissa vaiheissaan ensin).
+ *
+ * Poikkeus cascaden no-op-luonteeseen: `kayttajan_esitiedot` on tarkoituksella
+ * sidottu tämän vaiheen elinkaareen eikä siivoudu omassa vaiheessaan. Se on
+ * käyttäjäprofiilin pysyvää sisältöä, jolla seuraava kysely esitäytetään, joten
+ * se poistuu vasta kun koko identiteetti poistuu — cascade hoitaa sen ilman
+ * erillistä ehtoa tai ympäristömuuttujaa. Rivin olemassaolo ei myöskään estä
+ * käyttäjän poistoa (ei `not exists` -ehtoa alla): muuten kerran kyselyn
+ * tehnyttä käyttäjää ei voisi koskaan siivota.
+ *
+ * Tämä vaihe on aina päällä (ei enable-lippua).
+ * @param {import('pg').Pool} pool
+ */
+async function runUserDataCleanup(pool) {
+  const retentionDaysEnv = process.env.AIMO_USER_RETENTION_DAYS || "180";
+  const retentionDays = Number.parseInt(retentionDaysEnv, 10);
+  if (!Number.isFinite(retentionDays) || retentionDays <= 0) {
+    logger.warn(`Invalid AIMO_USER_RETENTION_DAYS '${retentionDaysEnv}', skipping user cleanup.`);
+    return;
+  }
+
+  const appSchema = sanitizeIdent(process.env.APP_SCHEMA || "public");
+  const threshold = new Date(Date.now() - retentionDays * 24 * 3600 * 1000);
+  threshold.setUTCHours(0, 0, 0, 0);
+
+  const usersTable = `"${appSchema}"."aimo_users"`;
+  const sessionTable = `"${appSchema}"."istunnon_tila"`;
+  const reportTable = `"${appSchema}"."raportit"`;
+
+  logger.info(`User cleanup: retention=${retentionDays}d, threshold=${threshold.toISOString()}`);
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const del = `
+      delete from ${usersTable} u
+      where u.last_seen_at < $1
+        and not exists (
+          select 1 from ${sessionTable} s where s.omistaja_aimo_user_id = u.aimo_user_id)
+        and not exists (
+          select 1 from ${reportTable} r where r.omistaja_aimo_user_id = u.aimo_user_id)
+      returning 1
+    `;
+    const { rows } = await client.query(del, [threshold.toISOString()]);
+    const deleted = Array.isArray(rows) ? rows.length : 0;
+    await client.query("COMMIT");
+    logger.info(`User cleanup: deleted ${deleted} aimo_users row(s).`);
+  } catch (e) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {}
+    throw e;
+  } finally {
+    client.release();
+  }
+
+  logger.info("User cleanup completed.");
+}
+
+// ---------------------------------------------------------------------------
+// 4. Statistics cleanup
+// ---------------------------------------------------------------------------
+
+/**
+ * Poistaa `haastattelu_analytiikka`-rivit, joiden viimeisin aktiivisuus on yli
+ * `STATISTICS_RETENTION_DAYS` päivää vanha (oletus 1825 ~ 5 vuotta). Tilastorivit
+ * eivät sisällä käyttäjätunnistetta eivätkä ole viiteavaimella kiinni
+ * käyttäjässä, istunnossa tai raportissa, joten ne säilyvät henkilötiedon
+ * siivouksesta riippumatta ja säilytysaika voi olla selvästi pidempi.
+ * `tunnistustulokset` poistuu viiteavaimen ON DELETE CASCADE -säännöllä.
+ * @param {import('pg').Pool} pool
+ */
+async function runStatisticsCleanup(pool) {
+  const enabled = (process.env.STATISTICS_CLEANUP_ENABLED ?? "true") === "true";
+  if (!enabled) {
+    logger.info("Statistics cleanup disabled (STATISTICS_CLEANUP_ENABLED != true)");
+    return;
+  }
+
+  const retentionDaysEnv = process.env.STATISTICS_RETENTION_DAYS || "1825";
+  const retentionDays = Number.parseInt(retentionDaysEnv, 10);
+  if (!Number.isFinite(retentionDays) || retentionDays <= 0) {
+    logger.warn(
+      `Invalid STATISTICS_RETENTION_DAYS '${retentionDaysEnv}', skipping statistics cleanup.`,
+    );
+    return;
+  }
+
+  const appSchema = sanitizeIdent(process.env.APP_SCHEMA || "public");
+  const threshold = new Date(Date.now() - retentionDays * 24 * 3600 * 1000);
+  threshold.setUTCHours(0, 0, 0, 0);
 
   const iaTable = `"${appSchema}"."haastattelu_analytiikka"`;
 
   logger.info(
-    `Statistics cleanup: retention=${retentionHours}h, threshold=${threshold.toISOString()}`,
+    `Statistics cleanup: retention=${retentionDays}d, threshold=${threshold.toISOString()}`,
   );
 
   const client = await pool.connect();
@@ -239,7 +367,7 @@ async function runStatisticsCleanup(pool) {
     const deleted = Array.isArray(rows) ? rows.length : 0;
     await client.query("COMMIT");
     logger.info(
-      `Statistics cleanup: deleted ${deleted} haastattelu_analytiikka row(s) (+ cascaded tunnistustulokset, haastattelut).`,
+      `Statistics cleanup: deleted ${deleted} haastattelu_analytiikka row(s) (+ cascaded tunnistustulokset).`,
     );
   } catch (e) {
     try {
@@ -258,29 +386,75 @@ async function runStatisticsCleanup(pool) {
 // ---------------------------------------------------------------------------
 
 /**
- * Run all database cleanup stages sequentially.
+ * Suorita siivousvaiheet annetun callbackin sisällä vain, jos advisory-lock
+ * saadaan. Estää usean replikan rinnakkaisen ajon.
+ * @param {import('pg').Pool} pool
+ * @param {() => Promise<void>} fn
+ * @returns {Promise<boolean>} `true` jos lukko saatiin ja `fn` ajettiin
+ */
+async function withAdvisoryLock(pool, fn) {
+  const client = await pool.connect();
+  try {
+    const { rows } = await client.query("select pg_try_advisory_lock($1) as locked", [
+      CLEANUP_ADVISORY_LOCK_KEY,
+    ]);
+    if (!rows?.[0]?.locked) {
+      logger.info("Database cleanup: advisory lock held by another instance, skipping this run.");
+      return false;
+    }
+    try {
+      await fn();
+    } finally {
+      try {
+        await client.query("select pg_advisory_unlock($1)", [CLEANUP_ADVISORY_LOCK_KEY]);
+      } catch (e) {
+        logger.warn("Database cleanup: advisory unlock failed", e);
+      }
+    }
+    return true;
+  } finally {
+    client.release();
+  }
+}
+
+/**
+ * Run all database cleanup stages sequentially under an advisory lock.
  * @param {import('pg').Pool} pool
  */
 export async function runDatabaseCleanup(pool) {
   logger.info("Starting database cleanup...");
 
-  try {
-    await runCheckpointerCleanup(pool);
-  } catch (e) {
-    logger.error("Checkpointer cleanup failed:", e);
-  }
+  await withAdvisoryLock(pool, async () => {
+    try {
+      await runCheckpointerCleanup(pool);
+    } catch (e) {
+      logger.error("Checkpointer cleanup failed:", e);
+    }
 
-  try {
-    await runInterviewCleanup(pool);
-  } catch (e) {
-    logger.error("Interview cleanup failed:", e);
-  }
+    try {
+      await runSessionCleanup(pool);
+    } catch (e) {
+      logger.error("Session cleanup failed:", e);
+    }
 
-  try {
-    await runStatisticsCleanup(pool);
-  } catch (e) {
-    logger.error("Statistics cleanup failed:", e);
-  }
+    try {
+      await runReportCleanup(pool);
+    } catch (e) {
+      logger.error("Report cleanup failed:", e);
+    }
+
+    try {
+      await runUserDataCleanup(pool);
+    } catch (e) {
+      logger.error("User cleanup failed:", e);
+    }
+
+    try {
+      await runStatisticsCleanup(pool);
+    } catch (e) {
+      logger.error("Statistics cleanup failed:", e);
+    }
+  });
 
   logger.info("Database cleanup finished.");
 }
@@ -306,8 +480,9 @@ export function scheduleDatabaseCleanup(pool) {
       } catch (e) {
         logger.error("Database cleanup run failed:", e);
       } finally {
-        const dayMs = 24 * 60 * 60 * 1000;
-        setTimeout(() => scheduleNext(), dayMs).unref();
+        // Minuutin viive vie kellon ajoajan ohi, jolloin seuraava ajo osuu huomiseen eikä tähän
+        // samaan ajoaikaan.
+        setTimeout(() => scheduleNext(), 60 * 1000).unref();
       }
     }, delay).unref();
   };

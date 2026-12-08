@@ -19,11 +19,19 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+import { ilmanYtoLahteita } from "@ostu/models";
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
 import outdent from "outdent";
+import { authorizeThreadAccess } from "../../../auth/serverAuth";
 import { getCheckpointer } from "../../../langgraph/checkpointer";
 import { getHaastatteluGraph } from "../../../langgraph/graphs/haastattelu";
 import { runLLMWithRetry } from "../../../langgraph/llm";
+import type {
+  AgentinTilaState,
+  Aihe,
+  KeskusteluMerkinta,
+} from "../../../langgraph/schemas/agentinTila";
 import { retryOnDbTokenExpiry } from "../../../utils/dbTokenRetry";
 
 type Mode =
@@ -39,9 +47,14 @@ type Mode =
   | "ei_nayttoa"
   | "lopeta";
 
-export async function action({ request }: { request: Request }) {
+export const Route = createFileRoute("/api/internal/generoiVastaus")({
+  server: { handlers: { POST: (ctx) => action(ctx) } },
+});
+
+async function action({ request }: { request: Request }) {
   try {
-    const body = await request.json().catch(() => ({}) as any);
+    const body: { thread_id?: string; mode?: unknown; tyyli?: unknown; style?: unknown } =
+      await request.json().catch(() => ({}));
     const headerThreadId = request.headers.get("x-thread-id")?.trim();
     const thread_id = headerThreadId || body.thread_id;
 
@@ -54,6 +67,9 @@ export async function action({ request }: { request: Request }) {
         },
       );
     }
+
+    const access = await authorizeThreadAccess(request, thread_id);
+    if (!access.ok) return access.response;
 
     const tuple = await retryOnDbTokenExpiry(async () => {
       const cp = getCheckpointer();
@@ -69,10 +85,10 @@ export async function action({ request }: { request: Request }) {
     const snapshot = await retryOnDbTokenExpiry(
       async () => await (await getHaastatteluGraph()).getState({ configurable: { thread_id } }),
     );
-    const values = (snapshot as any)?.values ?? {};
+    const values: Partial<AgentinTilaState> = snapshot?.values ?? {};
 
-    const rawKieli = (values as any)?.kieli;
-    const rawKieliPrompt = (values as any)?.kieliPrompt;
+    const rawKieli = values?.kieli;
+    const rawKieliPrompt = values?.kieliPrompt;
     if (
       typeof rawKieli !== "string" ||
       !rawKieli.trim() ||
@@ -92,15 +108,15 @@ export async function action({ request }: { request: Request }) {
     }
     const kieli = rawKieli.trim();
     const kieliPrompt: string = rawKieliPrompt.trim();
-    const aiheet: any[] = Array.isArray(values.aiheet) ? values.aiheet : [];
-    const idxRaw = (values as any)?.nykyinenAiheIndeksi;
+    const aiheet: Aihe[] = Array.isArray(values.aiheet) ? values.aiheet : [];
+    const idxRaw = values?.nykyinenAiheIndeksi;
     const idx = Number.isInteger(Number(idxRaw)) ? Number(idxRaw) : 0;
     const nykyinenAihe = aiheet[idx]?.nimi || aiheet[idx - 1]?.nimi || "";
-    const historia: any[] = Array.isArray(values.keskusteluHistoria)
+    const historia: KeskusteluMerkinta[] = Array.isArray(values.keskusteluHistoria)
       ? values.keskusteluHistoria
       : [];
-    const tutkinnonNimi: string = String((values as any)?.tutkinnonNimi || "");
-    const tutkinnonYhteenveto: string = String((values as any)?.tutkinnonYhteenveto || "");
+    const tutkinnonNimi: string = String(values?.tutkinnonNimi || "");
+    const tutkinnonYhteenveto: string = String(values?.tutkinnonYhteenveto || "");
     const aiheenHistoria = Array.isArray(historia)
       ? historia
           .filter((m) => (nykyinenAihe ? String(m.aihe || "") === nykyinenAihe : true))
@@ -118,7 +134,9 @@ export async function action({ request }: { request: Request }) {
     }
 
     const viimeisinKysymys = String(viimeisinAvustajanViesti?.viesti || "").trim();
-    const opiskelijaProfiili = (values as any)?.opiskelijaProfiili ?? {};
+    // YTO-sääntömoottorin lähdedata ei kuulu kehotteeseen (satoja rivejä, ei
+    // vaikuta vastausehdotukseen).
+    const opiskelijaProfiili = ilmanYtoLahteita(values?.opiskelijaProfiili ?? {});
 
     const modeRaw = (body?.mode ?? body?.tyyli ?? body?.style ?? "perustaso") as string;
     const normalizedMode = String(modeRaw || "perustaso").toLowerCase() as Mode;
@@ -185,6 +203,7 @@ export async function action({ request }: { request: Request }) {
         '{"__proto__":{"polluted":true}}',
         '{"a":"\\uD800"}',
         '{"a":"b" "c":1}',
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: tarkoituksellinen injektiosyöte
         "${process.env.SECRET}",
         "{{7*7}}",
         "../../../../../etc/passwd",

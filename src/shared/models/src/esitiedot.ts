@@ -25,3 +25,32 @@ export const Esitieto = z.object({
   tutkintoId: z.number(),
 });
 export type Esitieto = z.infer<typeof Esitieto>;
+
+/**
+ * Kentän alkuperä. `"opintopolku"` = arvo on tuotu Oma
+ * opintopolku -palvelusta eikä sitä ole muokattu; `"kayttaja"` = käyttäjän itse
+ * syöttämä tai muokkaama (oletus, kun merkintä puuttuu).
+ */
+export const KentanLahde = z.enum(["opintopolku", "kayttaja"]);
+export type KentanLahde = z.infer<typeof KentanLahde>;
+
+/**
+ * Yhden kentän alkuperämetatieto. `tuotuArvo` säilyttää tuontihetken arvon,
+ * jotta palvelinpuolen muokkausmitätöinti (muokattu kenttä menettää
+ * opintopolku-merkintänsä) voi verrata nykyarvoa alkuperäiseen ilman erillistä
+ * istuntotaulua. `tuotuArvo` asetetaan vain `lahde === "opintopolku"` -kentille.
+ */
+export const Kenttametatieto = z.object({
+  lahde: KentanLahde,
+  paivitetty_at: z.string().datetime(),
+  tuotuArvo: z.unknown().optional(),
+});
+export type Kenttametatieto = z.infer<typeof Kenttametatieto>;
+
+/**
+ * Kenttäpolku → metatieto -kartta. Avain on profiilin kenttäpolku,
+ * esim. `"opinnot.koulutukset[0].tutkintoTaiPaaine"` tai
+ * `"opinnot.perusKoulu.valmistumisvuosi"`.
+ */
+export const Kenttametatiedot = z.record(z.string(), Kenttametatieto);
+export type Kenttametatiedot = z.infer<typeof Kenttametatiedot>;

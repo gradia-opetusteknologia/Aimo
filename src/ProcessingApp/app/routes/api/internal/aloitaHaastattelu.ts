@@ -27,16 +27,38 @@ import {
   type Kieli,
 } from "@ostu/models";
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
+import { resolveRequestUser, unauthorizedResponse } from "../../../auth/serverAuth";
 import { getCheckpointer, initCheckpointer } from "../../../langgraph/checkpointer";
 import { getHaastatteluGraph } from "../../../langgraph/graphs/haastattelu";
+import { poistaSaie } from "../../../langgraph/saikeenPoisto";
+import type { AgentinTilaState } from "../../../langgraph/schemas/agentinTila";
 import { EperusteetService } from "../../../services/eperusteetService";
+import { aloitaHaastatteluIstunto } from "../../../services/istunnotService";
 import { retryOnDbTokenExpiry } from "../../../utils/dbTokenRetry";
 import { sanitizeDeepStrings } from "../../../utils/inputSanitization";
 
-export async function action({ request }: { request: Request }) {
+export const Route = createFileRoute("/api/internal/aloitaHaastattelu")({
+  server: { handlers: { POST: (ctx) => action(ctx) } },
+});
+
+async function action({ request }: { request: Request }) {
   try {
+    // Säie sidotaan heti aloittajan istuntoon, eikä omistajattomaan
+    // säikeeseen pääse kukaan (`authorizeThreadAccess`). Ilman identiteettiä
+    // haastattelua ei siksi aloiteta lainkaan.
+    const user = await resolveRequestUser(request);
+    if (!user) return unauthorizedResponse();
+
     await initCheckpointer();
-    const body = await request.json().catch(() => ({}) as any);
+    const body: {
+      thread_id?: string;
+      kieli?: unknown;
+      profiili_id?: unknown;
+      osaamisala_koodi?: unknown;
+      tutkintonimike_koodi?: unknown;
+      opiskelijaProfiili?: unknown;
+    } = await request.json().catch(() => ({}));
     const headerThread = request.headers.get("x-thread-id")?.trim();
     const provided = body.thread_id || headerThread;
     const thread_id = provided || randomUUID();
@@ -44,7 +66,18 @@ export async function action({ request }: { request: Request }) {
     const validationResult = AloitaHaastatteluRequest.safeParse({
       thread_id: provided,
       kieli: body.kieli,
-      tutkinto_id: body.tutkinto_id,
+      // Profiili ratkaisee käytettävän konfiguraation (tutkinto + TOTSU +
+      // osaamisala-/osa-/nimikevalinnat). Peruste (analytiikan tutkintoId)
+      // resolvoidaan profiilista palvelinpuolella.
+      profiili_id: body.profiili_id,
+      // Osaamisala-koodi (valinnainen) välitetään
+      // ProcessingApp:lle suunnitelma-noodia varten. `undefined` tulkitaan
+      // niin että opiskelija ei ole valinnut osaamisalaa ("Ei vielä
+      // valittu") tai tutkinnolla ei ole osaamisaloja.
+      osaamisala_koodi: body.osaamisala_koodi,
+      // Valittu tutkintonimike (valinnainen). Ei vaikuta sisällön
+      // suodatukseen (se tehdään osaamisalan kautta), vaan kulkee raporttiin.
+      tutkintonimike_koodi: body.tutkintonimike_koodi,
       opiskelijaProfiili: body.opiskelijaProfiili,
     });
 
@@ -70,7 +103,8 @@ export async function action({ request }: { request: Request }) {
       });
       if (tuple) {
         const errorResponse: ErrorResponse = {
-          error: "Säie on jo olemassa. Uutta haastattelua ei voi aloittaa olemassa olevalla thread_id:llä.",
+          error:
+            "Säie on jo olemassa. Uutta haastattelua ei voi aloittaa olemassa olevalla thread_id:llä.",
         };
         return new Response(JSON.stringify(errorResponse), {
           status: 409,
@@ -79,15 +113,15 @@ export async function action({ request }: { request: Request }) {
       }
     }
 
-    const tutkintoIdNum = Number(validatedData.tutkinto_id);
-    const tutkintoIdIsInteger = Number.isInteger(tutkintoIdNum) && isFinite(tutkintoIdNum);
-    const allowedTutkintoIds = await EperusteetService.getValidTutkintoIds();
-    const allowedAsNumbers = allowedTutkintoIds
+    const profiiliIdNum = Number(validatedData.profiili_id);
+    const profiiliIdIsInteger = Number.isInteger(profiiliIdNum) && Number.isFinite(profiiliIdNum);
+    const allowedProfiiliIds = await EperusteetService.getValidProfiiliIds();
+    const allowedAsNumbers = allowedProfiiliIds
       .map((id) => Number(id))
       .filter((n) => Number.isFinite(n));
-    if (!tutkintoIdIsInteger || !allowedAsNumbers.includes(tutkintoIdNum)) {
+    if (!profiiliIdIsInteger || !allowedAsNumbers.includes(profiiliIdNum)) {
       const errorResponse: ErrorResponse = {
-        error: "Invalid tutkinto_id",
+        error: "Invalid profiili_id",
         allowed_ids: allowedAsNumbers,
       };
       return new Response(JSON.stringify(errorResponse), {
@@ -96,7 +130,13 @@ export async function action({ request }: { request: Request }) {
       });
     }
 
-    const graph = await getHaastatteluGraph();
+    // Peruste (analytiikan/raportin tutkintoId) resolvoidaan profiilista. Tämä
+    // talletetaan analytiikkaan ryhmittelyä varten; ajonaikainen konfiguraatio
+    // valitaan profiili-id:llä.
+    const profiiliConfig = await EperusteetService.getTutkintoConfigForProfiili(
+      String(profiiliIdNum),
+    );
+    const tutkintoIdNum = profiiliConfig ? Number(profiiliConfig.id) : Number.NaN;
 
     const kieliPromptMap: Record<Kieli, string> = {
       fi: "suomi",
@@ -107,7 +147,7 @@ export async function action({ request }: { request: Request }) {
     const sanitizedProfile = sanitizeDeepStrings(validatedData.opiskelijaProfiili);
     let llmFailed = false;
     try {
-      const update = await retryOnDbTokenExpiry(
+      await retryOnDbTokenExpiry(
         async () =>
           await (await getHaastatteluGraph()).invoke(
             {
@@ -115,9 +155,12 @@ export async function action({ request }: { request: Request }) {
               kieli: validatedData.kieli,
               kieliPrompt,
               tutkintoId: tutkintoIdNum,
+              profiiliId: profiiliIdNum,
+              osaamisalaKoodi: validatedData.osaamisala_koodi ?? null,
+              tutkintonimikeKoodi: validatedData.tutkintonimike_koodi ?? null,
               opiskelijaProfiili: sanitizedProfile,
               threadId: thread_id,
-            } as any,
+            },
             { configurable: { thread_id } },
           ),
       );
@@ -127,7 +170,37 @@ export async function action({ request }: { request: Request }) {
     }
 
     if (llmFailed) {
+      await poistaSaie(thread_id);
       const errorResponse: ErrorResponse = { error: "Kielimallin kutsu epäonnistui" };
+      return new Response(JSON.stringify(errorResponse), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    const luotu = !provided;
+
+    // Luo (tai päivitä) keskeneräinen istunto
+    // haastatteluvaiheeseen ja liitä `thread_id`. Tämä lukitsee esitietolomakkeen
+    // ja toimii reaaliaikatallennuksen kohteena (suunnitelma/historia kirjoitetaan
+    // tähän riviin `thread_id`:n perusteella). Omistaja resolvoidaan UIApp:n
+    // välittämistä Entra-otsakkeista.
+    try {
+      await aloitaHaastatteluIstunto(user.aimoUserId, {
+        threadId: thread_id,
+        kieli: String(validatedData.kieli),
+        tutkintoId: Number.isFinite(tutkintoIdNum) ? tutkintoIdNum : null,
+        profiiliId: profiiliIdNum,
+        osaamisalaKoodi: validatedData.osaamisala_koodi ?? null,
+        tutkintonimikeKoodi: validatedData.tutkintonimike_koodi ?? null,
+        esitietolomake: sanitizedProfile,
+      });
+    } catch (e) {
+      // Sitomaton säie olisi omistajaton eikä siihen pääsisi kukaan, joten se
+      // poistetaan ja aloitus epäonnistuu kokonaan.
+      logger.error("aloitaHaastattelu: istunnon tallennus epäonnistui", (e as Error)?.message);
+      await poistaSaie(thread_id);
+      const errorResponse: ErrorResponse = { error: "Istunnon tallennus epäonnistui" };
       return new Response(JSON.stringify(errorResponse), {
         status: 500,
         headers: { "Content-Type": "application/json" },
@@ -137,14 +210,12 @@ export async function action({ request }: { request: Request }) {
     const snapshot = await retryOnDbTokenExpiry(
       async () => await (await getHaastatteluGraph()).getState({ configurable: { thread_id } }),
     );
-    const currentState = (snapshot as any)?.values ?? {};
-
-    const luotu = !provided;
+    const currentState: Partial<AgentinTilaState> = snapshot?.values ?? {};
 
     const responseBody: AloitaHaastatteluResponse = {
       thread_id,
       luotu,
-      aiheet: (currentState.aiheet || []).map((a: any) => ({
+      aiheet: (currentState.aiheet || []).map((a) => ({
         nimi: String(a?.nimi || "").trim(),
       })),
     };

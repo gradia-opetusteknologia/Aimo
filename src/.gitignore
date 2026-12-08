@@ -1,4 +1,11 @@
 node_modules/
+
+# Vain Bun on sallittu - estetaan muiden paketinhallintojen lukkotiedostot
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+
 .DS_Store
 .env
 .env.*
@@ -15,3 +22,9 @@ __pycache__/
 # Biome cache
 **/.biomejs-cache/
 
+# Build output
+ProcessingApp/dist/**
+UIApp/dist/**
+
+# Bun cache
+**/.bun-cache/

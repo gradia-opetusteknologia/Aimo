@@ -69,7 +69,6 @@ function buildPdfTheme(themeConfig?: CustomThemeConfig | null): {
       backgroundColor: colors.pageBackground,
     },
     pageContent: {
-      flex: 1,
       flexDirection: "column",
     },
     pageFooter: {

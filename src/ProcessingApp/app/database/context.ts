@@ -23,9 +23,11 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type * as schema from "./schema";
 
-const g = globalThis as any;
-export const DatabaseContext: AsyncLocalStorage<NodePgDatabase<typeof schema>> =
-  g.__dbContext ?? (g.__dbContext = new AsyncLocalStorage());
+const g = globalThis as {
+  __dbContext?: AsyncLocalStorage<NodePgDatabase<typeof schema>>;
+};
+g.__dbContext ??= new AsyncLocalStorage();
+export const DatabaseContext: AsyncLocalStorage<NodePgDatabase<typeof schema>> = g.__dbContext;
 
 export function database() {
   const db = DatabaseContext.getStore();

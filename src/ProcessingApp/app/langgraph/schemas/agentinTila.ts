@@ -94,10 +94,73 @@ export const AgentinTila = Annotation.Root({
 
   paatasonKysymyslaskuri: annotReplaceWith<number>(() => 0),
   raportti: annotReplaceWith<RaporttiData | null>(() => null),
+  /**
+   * Perusteen (tutkinnon) id. Säilytetään analytiikan ja raportin
+   * ryhmittelyä varten (historiallinen snapshot peruste-tasolla).
+   */
   tutkintoId: annotReplaceWith<number | null>(() => null),
+  /**
+   * Profiilin surrogaattitunniste. Ratkaisee ajonaikaisen konfiguraation
+   * (tutkinto + TOTSU + osaamisala-/osa-/nimikevalinnat) lukupolun
+   * (`getTutkintoDetails*` ottaa tämän id:n).
+   */
+  profiiliId: annotReplaceWith<number | null>(() => null),
   tutkinnonNimi: annotReplaceWith<string>(() => ""),
 
+  /**
+   * Opiskelijan valitseman osaamisalan koodiarvo (`osaamisala`-koodisto,
+   * esim. `"1797"`), tai `null` kun tutkinnolla ei ole osaamisaloja tai
+   * opiskelija valitsi "Ei vielä valittu". Suunnitelma-noodi käyttää tätä
+   * rajatakseen käsiteltävät tutkinnon osat, kysymyksenmuodostus saa
+   * lokalisoidun osaamisalan nimen kontekstina, ja raportti-noodi liittää
+   * sen otsikkoon.
+   */
+  osaamisalaKoodi: annotReplaceWith<string | null>(() => null),
+  /**
+   * Opiskelijan valitseman tutkintonimikkeen koodiarvo, tai `null`.
+   * Ei vaikuta sisällön karsintaan (se tehdään osaamisalan kautta), vaan
+   * kulkee raporttinoodille näytettäväksi valitun nimikkeen nimenä.
+   */
+  tutkintonimikeKoodi: annotReplaceWith<string | null>(() => null),
+  /**
+   * Osaamisalan lokalisoitu nimi (`LocalizedString`, valitun kielen
+   * resolvoinnin jälkeen). Asetetaan suunnitelma-noodissa kun
+   * `osaamisalaKoodi` on tunnettu ja löytyy perusteen `osaamisalat`-
+   * listalta. Käytetään prompteissa luettavan kontekstin antamiseksi
+   * LLM:lle.
+   */
+  osaamisalaNimi: annotReplaceWith<string>(() => ""),
+  /**
+   * Tutkintonimike (esim. *Tarjoilija*, *Kokki*) jos osaamisalalla on
+   * `tutkintonimike`-kytkös perusteen `tutkintonimikkeet`-listalta
+   * (`osaamisalaArvo` täytetty). Jos kytkös puuttuu, kenttä
+   * jää tyhjäksi ja raportissa näytetään pelkän osaamisalan nimi.
+   */
+  osaamisalaTutkintonimike: annotReplaceWith<string>(() => ""),
+  /**
+   * Perusteen osaamisalojen nimet silloin kun tutkinnolla **on**
+   * osaamisaloja mutta opiskelija valitsi "Ei vielä valittu". Asetetaan
+   * suunnitelma-noodissa. Kysymyksenmuodostus kertoo listan LLM:lle, jotta
+   * botti tietää valinnan olevan tekemättä eikä kohdista kysymyksiä yhteen
+   * alaan. Tyhjä lista tarkoittaa, että osaamisala on valittu tai
+   * tutkinnolla ei ole osaamisaloja.
+   */
+  osaamisalaVaihtoehdot: annotReplaceWith<string[]>(() => []),
+
   tutkinnonYhteenveto: annotReplaceWith<string>(() => ""),
+  /**
+   * ePerusteiden yleiskuvaus siitä, mitä tutkinnon suorittanut osaa
+   * (`suorittaneenOsaaminen`), pelkkätekstinä haastattelun kielellä. Kuvaus
+   * koskee koko tutkintoa, ei valittua osaamisalaa. Asetetaan suunnitelma-
+   * noodissa; tyhjä merkkijono tarkoittaa, ettei peruste sisällä tekstiä.
+   */
+  tutkinnonSuorittaneenOsaaminen: annotReplaceWith<string>(() => ""),
+  /**
+   * ePerusteiden yleiskuvaus työtehtävistä, joissa tutkinnon
+   * suorittanut voi toimia (`tyotehtavatJoissaVoiToimia`), pelkkätekstinä
+   * haastattelun kielellä. Antaa kysymyksenmuodostukselle työelämän sanastoa.
+   */
+  tutkinnonTyotehtavat: annotReplaceWith<string>(() => ""),
   opiskelijaProfiili: annotReplaceWith<OpiskelijaProfiili>(
     () =>
       ({

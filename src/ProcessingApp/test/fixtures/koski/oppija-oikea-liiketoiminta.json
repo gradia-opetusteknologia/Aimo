@@ -1,0 +1,4453 @@
+{
+  "jakolinkki": {
+    "voimassaAsti": "2099-12-31"
+  },
+  "henkilö": {
+    "oid": "",
+    "syntymäaika": "",
+    "etunimet": "Oikea",
+    "kutsumanimi": "Oikea",
+    "sukunimi": "Liiketoiminta",
+    "äidinkieli": {
+      "koodiarvo": "FI",
+      "nimi": {
+        "fi": "suomi",
+        "sv": "finska",
+        "en": "Finnish"
+      },
+      "koodistoUri": "kieli",
+      "koodistoVersio": 1
+    }
+  },
+  "opiskeluoikeudet": [
+    {
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.96162204109",
+        "oppilaitosnumero": {
+          "koodiarvo": "10067",
+          "nimi": {
+            "fi": "Ammattiopisto Gradia",
+            "sv": "Ammattiopisto Gradia",
+            "en": "Ammattiopisto Gradia"
+          },
+          "koodistoUri": "oppilaitosnumero"
+        },
+        "nimi": {
+          "fi": "Ammattiopisto Gradia",
+          "sv": "Ammattiopisto Gradia",
+          "en": "Ammattiopisto Gradia"
+        },
+        "kotipaikka": {
+          "koodiarvo": "179",
+          "nimi": {
+            "fi": "Jyväskylä",
+            "sv": "Jyväskylä"
+          },
+          "koodistoUri": "kunta"
+        }
+      },
+      "koulutustoimija": {
+        "nimi": {
+          "fi": "Jyväskylän koulutuskuntayhtymä Gradia",
+          "sv": "Jyväskylän koulutuskuntayhtymä Gradia",
+          "en": "Jyväskylän koulutuskuntayhtymä Gradia"
+        }
+      },
+      "alkamispäivä": "2022-08-08",
+      "päättymispäivä": "2025-05-30",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2022-08-08",
+            "tila": {
+              "koodiarvo": "lasna",
+              "nimi": {
+                "fi": "Läsnä",
+                "sv": "Närvarande",
+                "en": "Present"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2023-06-03",
+            "tila": {
+              "koodiarvo": "loma",
+              "nimi": {
+                "fi": "Loma",
+                "sv": "Semester",
+                "en": "Vacation"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2023-08-08",
+            "tila": {
+              "koodiarvo": "lasna",
+              "nimi": {
+                "fi": "Läsnä",
+                "sv": "Närvarande",
+                "en": "Present"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2024-06-01",
+            "tila": {
+              "koodiarvo": "loma",
+              "nimi": {
+                "fi": "Loma",
+                "sv": "Semester",
+                "en": "Vacation"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2024-08-06",
+            "tila": {
+              "koodiarvo": "lasna",
+              "nimi": {
+                "fi": "Läsnä",
+                "sv": "Närvarande",
+                "en": "Present"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2025-05-30",
+            "tila": {
+              "koodiarvo": "valmistunut",
+              "nimi": {
+                "fi": "Valmistunut",
+                "sv": "Utexaminerad",
+                "en": "Graduated"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "331101",
+              "nimi": {
+                "fi": "Liiketoiminnan perustutkinto",
+                "sv": "Grundexamen i affärsverksamhet",
+                "en": "Vocational qualification in Business"
+              },
+              "koodistoUri": "koulutus"
+            },
+            "perusteenDiaarinumero": "OPH-5162-2021",
+            "perusteenNimi": {
+              "fi": "Liiketoiminnan perustutkinto",
+              "sv": "Grundexamen i affärsverksamhet",
+              "en": "Vocational Qualification in Business"
+            },
+            "koulutustyyppi": {
+              "koodiarvo": "1",
+              "nimi": {
+                "fi": "Ammatillinen perustutkinto",
+                "sv": "Yrkesinriktad grundexamen",
+                "en": "Vocational upper secondary qualification"
+              },
+              "koodistoUri": "koulutustyyppi"
+            }
+          },
+          "suoritustapa": {
+            "koodiarvo": "reformi",
+            "nimi": {
+              "fi": "Reformin mukainen näyttö",
+              "sv": "Kunnandet visas i yrkesprov (reformen)",
+              "en": "Reform"
+            },
+            "koodistoUri": "ammatillisentutkinnonsuoritustapa"
+          },
+          "tutkintonimike": [
+            {
+              "koodiarvo": "10059",
+              "nimi": {
+                "fi": "Merkonomi",
+                "sv": "Merkonom",
+                "en": "Holder of a Vocational Qualification in Business"
+              },
+              "koodistoUri": "tutkintonimikkeet"
+            }
+          ],
+          "toimipiste": {
+            "oid": "1.2.246.562.10.92008999028",
+            "nimi": {
+              "fi": "Ammattiopisto Gradia, Harjun kampus, Jyväskylä",
+              "sv": "Ammattiopisto Gradia, Harjun kampus, Jyväskylä",
+              "en": "Ammattiopisto Gradia, Harjun kampus, Jyväskylä"
+            }
+          },
+          "alkamispäivä": "2022-08-08",
+          "vahvistus": {
+            "päivä": "2025-05-30"
+          },
+          "suorituskieli": {
+            "koodiarvo": "FI",
+            "nimi": {
+              "fi": "suomi",
+              "sv": "finska",
+              "en": "Finnish"
+            },
+            "koodistoUri": "kieli"
+          },
+          "osasuoritukset": [
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106374",
+                  "nimi": {
+                    "fi": "Asiakaspalvelu",
+                    "sv": "Kundservice",
+                    "en": "Customer service"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 20.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2023-03-30",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2023-03-30"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106390",
+                  "nimi": {
+                    "fi": "Tuloksellinen toiminta",
+                    "sv": "Resultatinriktad verksamhet",
+                    "en": "Profitable operation"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 20.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2024-05-31",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2024-05-31"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106391",
+                  "nimi": {
+                    "fi": "Työyhteisössä toimiminen",
+                    "sv": "Arbete i en arbetsgemenskap",
+                    "en": "Acting in a work community"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 15.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2023-03-30",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2023-03-30"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106384",
+                  "nimi": {
+                    "fi": "Myynti",
+                    "sv": "Försäljning",
+                    "en": "Sales"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": false,
+                "laajuus": {
+                  "arvo": 30.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2024-05-27",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2024-05-27"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106386",
+                  "nimi": {
+                    "fi": "Palvelumuotoilu",
+                    "sv": "Servicedesign",
+                    "en": "Service design"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": false,
+                "laajuus": {
+                  "arvo": 15.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2024-12-20",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2024-12-20"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106388",
+                  "nimi": {
+                    "fi": "Tapahtumatuotanto",
+                    "sv": "Evenemangsproduktion",
+                    "en": "Event production"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": false,
+                "laajuus": {
+                  "arvo": 15.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "4",
+                    "nimi": {
+                      "fi": "4"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2024-12-11",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2024-12-11"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106734",
+                  "nimi": {
+                    "fi": "Kansainvälisessä työympäristössä toimiminen",
+                    "sv": "Att fungera i en internationell arbetsmiljö",
+                    "en": "Working in an international work environment"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": false,
+                "laajuus": {
+                  "arvo": 15.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "5",
+                    "nimi": {
+                      "fi": "5"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinen15"
+                  },
+                  "päivä": "2025-04-23",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2025-04-23"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "1",
+                  "nimi": {
+                    "fi": "Yhteisten tutkinnon osien osa-alueita, lukio-opintoja tai muita jatko-opintovalmiuksia tukevia opintoja",
+                    "sv": "Delområden av gemensamma examensdelar, gymnasiestudier eller andra studier som stödjer färdigheter för fortsatta studier",
+                    "en": "Sections of common units, studies in general upper secondary school or other studies that support readiness for further education"
+                  },
+                  "koodistoUri": "tutkinnonosatvalinnanmahdollisuus"
+                },
+                "laajuus": {
+                  "arvo": 15.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "1",
+                "nimi": {
+                  "fi": "Ammatilliset tutkinnon osat",
+                  "sv": "Yrkesinriktade examensdelar",
+                  "en": "Vocational units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "Jao0223",
+                      "nimi": {
+                        "fi": "Englanti, A-oppimäärä"
+                      }
+                    },
+                    "perusteenDiaarinumero": "OPH-5162-2021",
+                    "laajuus": {
+                      "arvo": 3.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-04-08",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Lukio-opinnot on tunnustettu lukion opetussuunnitelman perusteista (7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillinenlukionopintoja",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "Jao0224",
+                      "nimi": {
+                        "fi": "Matematiikan lyhyt oppimäärä"
+                      }
+                    },
+                    "perusteenDiaarinumero": "OPH-5162-2021",
+                    "laajuus": {
+                      "arvo": 7.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-04-08",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Lukio-opinnot on tunnustettu lukion opetussuunnitelman perusteista (7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillinenlukionopintoja",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "Jao0225",
+                      "nimi": {
+                        "fi": "Terveystieto"
+                      }
+                    },
+                    "perusteenDiaarinumero": "OPH-5162-2021",
+                    "laajuus": {
+                      "arvo": 5.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-04-08",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Lukio-opinnot on tunnustettu lukion opetussuunnitelman perusteista (7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillinenlukionopintoja",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106727",
+                  "nimi": {
+                    "fi": "Viestintä- ja vuorovaikutusosaaminen",
+                    "sv": "Kunnande i kommunikation och interaktion (12 kp i svenskspråkig utbildning)",
+                    "en": "Communication and interaction competence"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 20.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "2",
+                "nimi": {
+                  "fi": "Yhteiset tutkinnon osat",
+                  "sv": "Gemensamma examensdelar",
+                  "en": "Common units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "Hyväksytty",
+                    "nimi": {
+                      "fi": "Hyväksytty",
+                      "sv": "Godkänd",
+                      "en": "Pass"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinenhyvaksyttyhylatty"
+                  },
+                  "päivä": "2025-04-16",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2025-04-16"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVAI22",
+                      "nimi": {
+                        "fi": "Viestintä ja vuorovaikutus äidinkielellä",
+                        "sv": "Kommunikation och interaktion på modersmålet",
+                        "en": "Communication and interaction in mother tongue"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "kieli": {
+                      "koodiarvo": "FI",
+                      "nimi": {
+                        "fi": "suomi",
+                        "sv": "finska",
+                        "en": "Finnish"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 4.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVTK",
+                      "nimi": {
+                        "fi": "Viestintä ja vuorovaikutus toisella kotimaisella kielellä",
+                        "sv": "Kommunikation och interaktion på det andra inhemska språket",
+                        "en": "Communication and interaction in the second national language"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "kieli": {
+                      "koodiarvo": "SV",
+                      "nimi": {
+                        "fi": "ruotsi",
+                        "sv": "svenska",
+                        "en": "Swedish"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "2",
+                        "nimi": {
+                          "fi": "2"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVVK",
+                      "nimi": {
+                        "fi": "Viestintä ja vuorovaikutus vieraalla kielellä",
+                        "sv": "Kommunikation och interaktion på ett främmande språk",
+                        "en": "Communication and interaction in a foreign language"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 3.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVTD",
+                      "nimi": {
+                        "fi": "Toiminta digitaalisessa ympäristössä",
+                        "sv": "Verksamhet i den digitala miljön",
+                        "en": "Operating in a digital environment"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVTL",
+                      "nimi": {
+                        "fi": "Taide ja luova ilmaisu",
+                        "sv": "Konst och kreativt uttryck",
+                        "en": "Art and creative expression"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2023-01-13",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVVK",
+                      "nimi": {
+                        "fi": "Viestintä ja vuorovaikutus vieraalla kielellä",
+                        "sv": "Kommunikation och interaktion på ett främmande språk",
+                        "en": "Communication and interaction in a foreign language"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 6.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-04-04",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "VVTD",
+                      "nimi": {
+                        "fi": "Toiminta digitaalisessa ympäristössä",
+                        "sv": "Verksamhet i den digitala miljön",
+                        "en": "Operating in a digital environment"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 3.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106728",
+                  "nimi": {
+                    "fi": "Matemaattis-luonnontieteellinen osaaminen",
+                    "sv": "Kunnande i matematik och naturvetenskaper",
+                    "en": "Mathematics and science competence"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 6.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "2",
+                "nimi": {
+                  "fi": "Yhteiset tutkinnon osat",
+                  "sv": "Gemensamma examensdelar",
+                  "en": "Common units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "Hyväksytty",
+                    "nimi": {
+                      "fi": "Hyväksytty",
+                      "sv": "Godkänd",
+                      "en": "Pass"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinenhyvaksyttyhylatty"
+                  },
+                  "päivä": "2025-04-16",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2025-04-16"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MLMA",
+                      "nimi": {
+                        "fi": "Matematiikka ja matematiikan soveltaminen",
+                        "sv": "Matematik och tillämpad matematik",
+                        "en": "Mathematics and application of mathematics"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 4.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MLFK",
+                      "nimi": {
+                        "fi": "Fysikaaliset ja kemialliset ilmiöt ja niiden soveltaminen",
+                        "sv": "Fysikaliska och kemiska fenomen och tillämpning av dem",
+                        "en": "Physical and chemical phenomena and their application"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "3",
+                        "nimi": {
+                          "fi": "3"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "106729",
+                  "nimi": {
+                    "fi": "Yhteiskunta- ja työelämäosaaminen",
+                    "sv": "Kunnande om samhälle och arbetsliv",
+                    "en": "Citizenship and working life competence"
+                  },
+                  "koodistoUri": "tutkinnonosat"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 9.0,
+                  "yksikkö": {
+                    "koodiarvo": "6",
+                    "lyhytNimi": {
+                      "fi": "osp",
+                      "sv": "kp",
+                      "en": "competence points"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tutkinnonOsanRyhmä": {
+                "koodiarvo": "2",
+                "nimi": {
+                  "fi": "Yhteiset tutkinnon osat",
+                  "sv": "Gemensamma examensdelar",
+                  "en": "Common units"
+                },
+                "koodistoUri": "ammatillisentutkinnonosanryhma"
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "Hyväksytty",
+                    "nimi": {
+                      "fi": "Hyväksytty",
+                      "sv": "Godkänd",
+                      "en": "Pass"
+                    },
+                    "koodistoUri": "arviointiasteikkoammatillinenhyvaksyttyhylatty"
+                  },
+                  "päivä": "2025-04-23",
+                  "hyväksytty": true
+                }
+              ],
+              "vahvistus": {
+                "päivä": "2025-04-23"
+              },
+              "tyyppi": {
+                "koodiarvo": "ammatillisentutkinnonosa",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTYK",
+                      "nimi": {
+                        "fi": "Yhteiskunnassa ja kansalaisena toimiminen",
+                        "sv": "Att verka i samhället och som medborgare",
+                        "en": "Operating as a member of society and a citizen"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "2",
+                        "nimi": {
+                          "fi": "2"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Yhteisen tutkinnon osan osa-alue on tunnustettu lukio-opinnoista (lukion opetussuunnitelman perusteet 7.11.2019, OPH-2263-2019)."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTTT",
+                      "nimi": {
+                        "fi": "Työelämässä toimiminen",
+                        "sv": "Att verka i arbetslivet",
+                        "en": "Operating in the world of work"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTOU",
+                      "nimi": {
+                        "fi": "Opiskelu- ja urasuunnitteluvalmiudet",
+                        "sv": "Färdigheter i studie- och karriärplanering",
+                        "en": "Study and career planning capabilities"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "5",
+                        "nimi": {
+                          "fi": "5"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-04-23",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTYY",
+                      "nimi": {
+                        "fi": "Yrittäjyys ja yrittäjämäinen toiminta",
+                        "sv": "Företagsamhet och företagarinriktad verksamhet",
+                        "en": "Entrepreneurship and entrepreneurial activities"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTTH",
+                      "nimi": {
+                        "fi": "Työkyvyn ja hyvinvoinnin ylläpitäminen",
+                        "sv": "Upprätthållande av arbetsförmågan och välbefinnandet",
+                        "en": "Maintaining ability to work and wellbeing at work"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2025-03-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YTKK",
+                      "nimi": {
+                        "fi": "Kestävän kehityksen edistäminen",
+                        "sv": "Främjande av hållbar utveckling",
+                        "en": "Promoting sustainable development"
+                      },
+                      "koodistoUri": "ammatillisenoppiaineet"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "6",
+                        "lyhytNimi": {
+                          "fi": "osp",
+                          "sv": "kp",
+                          "en": "competence points"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "4",
+                        "nimi": {
+                          "fi": "4"
+                        },
+                        "koodistoUri": "arviointiasteikkoammatillinen15"
+                      },
+                      "päivä": "2023-05-30",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "ammatillisentutkinnonosanosaalue",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            }
+          ],
+          "tyyppi": {
+            "koodiarvo": "ammatillinentutkinto",
+            "nimi": {
+              "fi": "Ammatillinen tutkinto",
+              "sv": "Yrkesinriktad examen",
+              "en": "Vocational education  qualification"
+            },
+            "koodistoUri": "suorituksentyyppi"
+          }
+        }
+      ],
+      "tyyppi": {
+        "koodiarvo": "ammatillinenkoulutus",
+        "nimi": {
+          "fi": "Ammatillinen koulutus",
+          "sv": "Yrkesutbildning",
+          "en": "Vocational education and training"
+        },
+        "koodistoUri": "opiskeluoikeudentyyppi"
+      }
+    },
+    {
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.73954234818",
+        "oppilaitosnumero": {
+          "koodiarvo": "00203",
+          "nimi": {
+            "fi": "Jyväskylän Lyseon lukio",
+            "sv": "Jyväskylän Lyseon lukio",
+            "en": "Jyväskylän Lyseon lukio"
+          },
+          "koodistoUri": "oppilaitosnumero"
+        },
+        "nimi": {
+          "fi": "Jyväskylän Lyseon lukio",
+          "sv": "Jyväskylän Lyseon lukio",
+          "en": "Jyväskylän Lyseon lukio"
+        },
+        "kotipaikka": {
+          "koodiarvo": "179",
+          "nimi": {
+            "fi": "Jyväskylä",
+            "sv": "Jyväskylä"
+          },
+          "koodistoUri": "kunta"
+        }
+      },
+      "koulutustoimija": {
+        "nimi": {
+          "fi": "Jyväskylän koulutuskuntayhtymä Gradia",
+          "sv": "Jyväskylän koulutuskuntayhtymä Gradia",
+          "en": "Jyväskylän koulutuskuntayhtymä Gradia"
+        }
+      },
+      "alkamispäivä": "2022-08-10",
+      "päättymispäivä": "2025-05-30",
+      "oppimääräSuoritettu": false,
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2022-08-10",
+            "tila": {
+              "koodiarvo": "lasna",
+              "nimi": {
+                "fi": "Läsnä",
+                "sv": "Närvarande",
+                "en": "Present"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2025-05-30",
+            "tila": {
+              "koodiarvo": "valmistunut",
+              "nimi": {
+                "fi": "Valmistunut",
+                "sv": "Utexaminerad",
+                "en": "Graduated"
+              },
+              "koodistoUri": "koskiopiskeluoikeudentila"
+            }
+          }
+        ]
+      },
+      "suoritukset": [
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "lukionaineopinnot"
+            },
+            "perusteenDiaarinumero": "OPH-2263-2019"
+          },
+          "toimipiste": {
+            "oid": "1.2.246.562.10.73954234818",
+            "nimi": {
+              "fi": "Jyväskylän Lyseon lukio",
+              "sv": "Jyväskylän Lyseon lukio",
+              "en": "Jyväskylän Lyseon lukio"
+            }
+          },
+          "suorituskieli": {
+            "koodiarvo": "FI",
+            "nimi": {
+              "fi": "suomi",
+              "sv": "finska",
+              "en": "Finnish"
+            },
+            "koodistoUri": "kieli"
+          },
+          "osasuoritukset": [
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "AI",
+                  "nimi": {
+                    "fi": "Äidinkieli ja kirjallisuus",
+                    "sv": "Modersmålet och litteratur",
+                    "en": "Mother tongue and literature"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "kieli": {
+                  "koodiarvo": "AI1",
+                  "nimi": {
+                    "fi": "Suomen kieli ja kirjallisuus",
+                    "sv": "Finska och litteratur",
+                    "en": "Finnish language and literature"
+                  },
+                  "koodistoUri": "oppiaineaidinkielijakirjallisuus"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 14.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI1",
+                      "nimi": {
+                        "fi": "Tekstien tulkinta ja kirjoittaminen",
+                        "sv": "Att tolka och producera text",
+                        "en": "Interpreting and writing texts"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-02-08",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI2",
+                      "nimi": {
+                        "fi": "Kieli- ja tekstitietoisuus",
+                        "sv": "Text och språklig medvetenhet",
+                        "en": "Language and textual awareness"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-05-30",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI3",
+                      "nimi": {
+                        "fi": "Vuorovaikutus 1",
+                        "sv": "Kommunikation 1",
+                        "en": "Interaction 1"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-05-30",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI5",
+                      "nimi": {
+                        "fi": "Tekstien tulkinta 1",
+                        "sv": "Att tolka text 1",
+                        "en": "Interpreting texts 1"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-11-22",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI6",
+                      "nimi": {
+                        "fi": "Kirjoittaminen 1",
+                        "sv": "Att producera text 1",
+                        "en": "Writing 1"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-04",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI7",
+                      "nimi": {
+                        "fi": "Vuorovaikutus 2",
+                        "sv": "Kommunikation 2",
+                        "en": "Interaction 2"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-05",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI8",
+                      "nimi": {
+                        "fi": "Kirjallisuus 2",
+                        "sv": "Litteratur 2",
+                        "en": "Literature 2"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-03",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI10",
+                      "nimi": {
+                        "fi": "Kirjoittaminen 2",
+                        "sv": "Att producera text 2",
+                        "en": "Writing 2"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-09-25",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ÄI11",
+                      "nimi": {
+                        "fi": "Tekstien tulkinta 2",
+                        "sv": "Att tolka text 2",
+                        "en": "Interpreting texts 2"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2025-01-29",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "B1",
+                  "nimi": {
+                    "fi": "B1-kieli",
+                    "sv": "B1-språk",
+                    "en": "B1-language"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "kieli": {
+                  "koodiarvo": "SV",
+                  "nimi": {
+                    "fi": "ruotsi",
+                    "sv": "svenska",
+                    "en": "Swedish"
+                  },
+                  "koodistoUri": "kielivalikoima"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 4.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "RUB11",
+                      "nimi": {
+                        "fi": "Opiskelutaidot ja kieli-identiteetin rakentaminen",
+                        "sv": "Studiefärdigheter och språklig medvetenhet",
+                        "en": "Study skills and building linguistic identity"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "SV",
+                      "nimi": {
+                        "fi": "ruotsi",
+                        "sv": "svenska",
+                        "en": "Swedish"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-01-12",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "RUB12",
+                      "nimi": {
+                        "fi": "Ruotsin kieli arjessani",
+                        "sv": "Svenskan i min vardag",
+                        "en": "Swedish in my daily life"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "SV",
+                      "nimi": {
+                        "fi": "ruotsi",
+                        "sv": "svenska",
+                        "en": "Swedish"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 3.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-05-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "A",
+                  "nimi": {
+                    "fi": "A-kieli",
+                    "sv": "A-språk",
+                    "en": "A-language"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "kieli": {
+                  "koodiarvo": "EN",
+                  "nimi": {
+                    "fi": "englanti",
+                    "sv": "engelska",
+                    "en": "English"
+                  },
+                  "koodistoUri": "kielivalikoima"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 16.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "8",
+                    "nimi": {
+                      "fi": "hyvä",
+                      "sv": "god",
+                      "en": "good"
+                    },
+                    "koodistoUri": "arviointiasteikkoyleissivistava"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA1",
+                      "nimi": {
+                        "fi": "Opiskelutaidot ja kieli-identiteetin rakentaminen",
+                        "sv": "Studiefärdigheter och språklig identitet",
+                        "en": "Study skills and building linguistic identity"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "9",
+                        "nimi": {
+                          "fi": "kiitettävä",
+                          "sv": "berömlig",
+                          "en": "excellent"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2022-11-02",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA2",
+                      "nimi": {
+                        "fi": "Englanti globaalina kielenä",
+                        "sv": "Engelskan som globalt språk",
+                        "en": "English as a global language"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 3.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-01-12",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA3",
+                      "nimi": {
+                        "fi": "Englannin kieli ja kulttuuri luovan ilmaisun välineenä",
+                        "sv": "Engelska språket och kulturen som kreativt uttryckssätt",
+                        "en": "English language and culture as instruments for creative expression"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-04-05",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA4",
+                      "nimi": {
+                        "fi": "Englannin kieli vaikuttamisen välineenä",
+                        "sv": "Engelskan som ett verktyg för att påverka",
+                        "en": "English as an instrument for exerting influence"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-11-23",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA5",
+                      "nimi": {
+                        "fi": "Kestävä tulevaisuus ja tiede",
+                        "sv": "Hållbar framtid och vetenskap",
+                        "en": "Sustainable future and science"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-24",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA6",
+                      "nimi": {
+                        "fi": "Englannin kieli jatko-opinnoissa ja työelämässä",
+                        "sv": "Engelska i fortsatta studier och arbetsliv",
+                        "en": "English in further studies and the world of work"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-02",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "ENA7",
+                      "nimi": {
+                        "fi": "Ympäristö ja kestävä elämäntapa",
+                        "sv": "Miljö och hållbar livsstil",
+                        "en": "The environment and a sustainable way of living"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "kieli": {
+                      "koodiarvo": "EN",
+                      "nimi": {
+                        "fi": "englanti",
+                        "sv": "engelska",
+                        "en": "English"
+                      },
+                      "koodistoUri": "kielivalikoima"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-05-28",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "PSO",
+                      "nimi": {
+                        "fi": "Englannin kielen ylioppilaskokeeseen valmentava opintojakso",
+                        "en": "Preparatory course for the English matriculation exam"
+                      }
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "S",
+                        "nimi": {
+                          "fi": "hyväksytty",
+                          "sv": "godkänd",
+                          "en": "pass"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2025-01-28",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionpaikallinenopintojakso",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "MA",
+                  "nimi": {
+                    "fi": "Matematiikka",
+                    "sv": "Matematik",
+                    "en": "Mathematics"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "oppimäärä": {
+                  "koodiarvo": "MAB",
+                  "nimi": {
+                    "fi": "Matematiikka, lyhyt oppimäärä",
+                    "sv": "Matematik, kort lärokurs",
+                    "en": "Mathematics, basic syllabus"
+                  },
+                  "koodistoUri": "oppiainematematiikka"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 14.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "7",
+                    "nimi": {
+                      "fi": "tyydyttävä",
+                      "sv": "nöjaktig",
+                      "en": "satisfactory"
+                    },
+                    "koodistoUri": "arviointiasteikkoyleissivistava"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAY1",
+                      "nimi": {
+                        "fi": "Luvut ja yhtälöt",
+                        "sv": "Tal och ekvationer",
+                        "en": "Numbers and equations"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2022-10-03",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB2",
+                      "nimi": {
+                        "fi": "Lausekkeet ja yhtälöt",
+                        "sv": "Uttryck och ekvationer",
+                        "en": "Expressions and equations"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-05-31",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB3",
+                      "nimi": {
+                        "fi": "Geometria",
+                        "sv": "Geometri",
+                        "en": "Geometry"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "7",
+                        "nimi": {
+                          "fi": "tyydyttävä",
+                          "sv": "nöjaktig",
+                          "en": "satisfactory"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-09-28",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB4",
+                      "nimi": {
+                        "fi": "Matemaattisia malleja",
+                        "sv": "Matematiska modeller",
+                        "en": "Mathematical models"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-11-22",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB5",
+                      "nimi": {
+                        "fi": "Tilastot ja todennäköisyys",
+                        "sv": "Statistik och sannolikhet",
+                        "en": "Statistics and probability"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-04",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB6",
+                      "nimi": {
+                        "fi": "Talousmatematiikan alkeet",
+                        "sv": "Grunder i ekonomisk matematik",
+                        "en": "Elements of mathematical economics"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-09-27",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB7",
+                      "nimi": {
+                        "fi": "Talousmatematiikka",
+                        "sv": "Ekonomisk matematik",
+                        "en": "Mathematical economics"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-09-27",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "MAB8",
+                      "nimi": {
+                        "fi": "Matemaattinen analyysi",
+                        "sv": "Matematisk analys",
+                        "en": "Mathematical analysis"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-11-21",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "FY",
+                  "nimi": {
+                    "fi": "Fysiikka",
+                    "sv": "Fysik",
+                    "en": "Physics"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 2.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "6",
+                    "nimi": {
+                      "fi": "kohtalainen",
+                      "sv": "hjälplig",
+                      "en": "moderate"
+                    },
+                    "koodistoUri": "arviointiasteikkoyleissivistava"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "FY1",
+                      "nimi": {
+                        "fi": "Fysiikka luonnontieteenä",
+                        "sv": "Fysiken som naturvetenskap",
+                        "en": "Physics as a natural science"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-01-10",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "FY2",
+                      "nimi": {
+                        "fi": "Fysiikka, ympäristö ja yhteiskunta",
+                        "sv": "Fysik, miljö och samhälle",
+                        "en": "Physics, the environment and society"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 1.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-01-13",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "YH",
+                  "nimi": {
+                    "fi": "Yhteiskuntaoppi",
+                    "sv": "Samhällslära",
+                    "en": "Social studies"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 10.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "6",
+                    "nimi": {
+                      "fi": "kohtalainen",
+                      "sv": "hjälplig",
+                      "en": "moderate"
+                    },
+                    "koodistoUri": "arviointiasteikkoyleissivistava"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YH1",
+                      "nimi": {
+                        "fi": "Suomalainen yhteiskunta",
+                        "sv": "Det finländska samhället",
+                        "en": "Finnish society"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-06-01",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YH2",
+                      "nimi": {
+                        "fi": "Taloustieto",
+                        "sv": "Ekonomikunskap",
+                        "en": "Economics"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-11-23",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YH3",
+                      "nimi": {
+                        "fi": "Suomi, Eurooppa ja muuttuva maailma",
+                        "sv": "Finland, Europa och en värld i förändring",
+                        "en": "Finland, Europe, and the changing world"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-05",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "YH4",
+                      "nimi": {
+                        "fi": "Lakitieto",
+                        "sv": "Lagkunskap",
+                        "en": "Legal knowledge"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-09-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "PSO",
+                      "nimi": {
+                        "fi": "Yhteiskuntaopin ylioppilaskokeeseen valmentava opintojakso",
+                        "en": "Preparatory course for the social studies matriculation exam"
+                      }
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "S",
+                        "nimi": {
+                          "fi": "hyväksytty",
+                          "sv": "godkänd",
+                          "en": "pass"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2025-01-30",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionpaikallinenopintojakso",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TE",
+                  "nimi": {
+                    "fi": "Terveystieto",
+                    "sv": "Hälsokunskap",
+                    "en": "Health education"
+                  },
+                  "koodistoUri": "koskioppiaineetyleissivistava"
+                },
+                "pakollinen": true,
+                "laajuus": {
+                  "arvo": 8.0,
+                  "yksikkö": {
+                    "koodiarvo": "2",
+                    "lyhytNimi": {
+                      "fi": "op",
+                      "sv": "sp",
+                      "en": "ECTS cr"
+                    },
+                    "koodistoUri": "opintojenlaajuusyksikko"
+                  }
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "7",
+                    "nimi": {
+                      "fi": "tyydyttävä",
+                      "sv": "nöjaktig",
+                      "en": "satisfactory"
+                    },
+                    "koodistoUri": "arviointiasteikkoyleissivistava"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "lukionoppiaine",
+                "koodistoUri": "suorituksentyyppi"
+              },
+              "osasuoritukset": [
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "TE1",
+                      "nimi": {
+                        "fi": "Terveys voimavarana",
+                        "sv": "Hälsan som resurs",
+                        "en": "Health as a resource"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": true,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-06-01",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "TE2",
+                      "nimi": {
+                        "fi": "Terveys ja ympäristö",
+                        "sv": "Hälsa och miljö",
+                        "en": "Health and the environment"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "6",
+                        "nimi": {
+                          "fi": "kohtalainen",
+                          "sv": "hjälplig",
+                          "en": "moderate"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2023-11-27",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "TE3",
+                      "nimi": {
+                        "fi": "Terveys ja yhteiskunta",
+                        "sv": "Hälsa och samhälle",
+                        "en": "Health and society"
+                      },
+                      "koodistoUri": "moduulikoodistolops2021"
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "8",
+                        "nimi": {
+                          "fi": "hyvä",
+                          "sv": "god",
+                          "en": "good"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-04-02",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionvaltakunnallinenmoduuli",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                },
+                {
+                  "koulutusmoduuli": {
+                    "tunniste": {
+                      "koodiarvo": "PSO",
+                      "nimi": {
+                        "fi": "Terveystiedon ylioppilaskokeeseen valmentava opintojakso",
+                        "en": "Preparatory course for the health education matriculation exam"
+                      }
+                    },
+                    "pakollinen": false,
+                    "laajuus": {
+                      "arvo": 2.0,
+                      "yksikkö": {
+                        "koodiarvo": "2",
+                        "lyhytNimi": {
+                          "fi": "op",
+                          "sv": "sp",
+                          "en": "ECTS cr"
+                        },
+                        "koodistoUri": "opintojenlaajuusyksikko"
+                      }
+                    }
+                  },
+                  "arviointi": [
+                    {
+                      "arvosana": {
+                        "koodiarvo": "S",
+                        "nimi": {
+                          "fi": "hyväksytty",
+                          "sv": "godkänd",
+                          "en": "pass"
+                        },
+                        "koodistoUri": "arviointiasteikkoyleissivistava"
+                      },
+                      "päivä": "2024-09-26",
+                      "hyväksytty": true
+                    }
+                  ],
+                  "tunnustettu": {
+                    "selite": {
+                      "fi": "Opintojakso/kurssi suoritettu muussa lukiossa/koulussa."
+                    }
+                  },
+                  "tyyppi": {
+                    "koodiarvo": "lukionpaikallinenopintojakso",
+                    "koodistoUri": "suorituksentyyppi"
+                  }
+                }
+              ]
+            }
+          ],
+          "tyyppi": {
+            "koodiarvo": "lukionaineopinnot",
+            "nimi": {
+              "fi": "Lukion aineopinnot",
+              "sv": "Ämnesstudier i gymnasiet"
+            },
+            "koodistoUri": "suorituksentyyppi"
+          }
+        }
+      ],
+      "tyyppi": {
+        "koodiarvo": "lukiokoulutus",
+        "nimi": {
+          "fi": "Lukiokoulutus",
+          "sv": "Gymnasieutbildning",
+          "en": "General upper secondary education"
+        },
+        "koodistoUri": "opiskeluoikeudentyyppi"
+      }
+    },
+    {
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.57572539237",
+        "oppilaitosnumero": {
+          "koodiarvo": "02504",
+          "nimi": {
+            "fi": "Jyväskylän ammattikorkeakoulu",
+            "sv": "Jyväskylän ammattikorkeakoulu",
+            "en": "Jamk University of Applied Sciences"
+          },
+          "koodistoUri": "oppilaitosnumero"
+        },
+        "nimi": {
+          "fi": "Jyväskylän ammattikorkeakoulu",
+          "sv": "Jyväskylän ammattikorkeakoulu",
+          "en": "Jamk University of Applied Sciences"
+        },
+        "kotipaikka": {
+          "koodiarvo": "179",
+          "nimi": {
+            "fi": "Jyväskylä",
+            "sv": "Jyväskylä"
+          },
+          "koodistoUri": "kunta"
+        }
+      },
+      "alkamispäivä": "2024-08-01",
+      "päättymispäivä": "2024-12-31",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          {
+            "alku": "2024-08-01",
+            "nimi": {
+              "fi": "Avoin amk, 2. asteen opiskelijat",
+              "en": "Avoin amk, 2. asteen opiskelijat"
+            },
+            "tila": {
+              "koodiarvo": "1",
+              "nimi": {
+                "fi": "aktiivinen",
+                "sv": "aktiv",
+                "en": "active"
+              },
+              "koodistoUri": "virtaopiskeluoikeudentila"
+            }
+          },
+          {
+            "alku": "2025-01-01",
+            "nimi": {
+              "fi": "Avoin amk, 2. asteen opiskelijat",
+              "en": "Avoin amk, 2. asteen opiskelijat"
+            },
+            "tila": {
+              "koodiarvo": "6",
+              "nimi": {
+                "fi": "määräaika päättynyt",
+                "sv": "begränsad tid tagit slut",
+                "en": "time limit expired"
+              },
+              "koodistoUri": "virtaopiskeluoikeudentila"
+            }
+          }
+        ]
+      },
+      "lisätiedot": {
+        "virtaOpiskeluoikeudenTyyppi": {
+          "koodiarvo": "20",
+          "nimi": {
+            "fi": "Opiskeluyhteistyö muun kuin korkeakoulun kanssa",
+            "sv": "Studiesamarbete med andra än högskolor",
+            "en": "Educational cooperation with non-higher education institutions"
+          },
+          "koodistoUri": "virtaopiskeluoikeudentyyppi"
+        }
+      },
+      "suoritukset": [
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "ZJAAVOIN ZZ00CK91-3003",
+              "nimi": {
+                "fi": "InnoFlash",
+                "en": "InnoFlash"
+              }
+            },
+            "nimi": {
+              "fi": "InnoFlash",
+              "en": "InnoFlash"
+            },
+            "laajuus": {
+              "arvo": 2.0,
+              "yksikkö": {
+                "koodiarvo": "2",
+                "lyhytNimi": {
+                  "fi": "op",
+                  "sv": "sp",
+                  "en": "ECTS cr"
+                },
+                "koodistoUri": "opintojenlaajuusyksikko"
+              }
+            }
+          },
+          "toimipiste": {
+            "oid": "1.2.246.562.10.57572539237",
+            "nimi": {
+              "fi": "Jyväskylän ammattikorkeakoulu",
+              "sv": "Jyväskylän ammattikorkeakoulu",
+              "en": "Jamk University of Applied Sciences"
+            }
+          },
+          "vahvistus": {
+            "päivä": "2024-10-30"
+          },
+          "suorituskieli": {
+            "koodiarvo": "FI",
+            "nimi": {
+              "fi": "suomi",
+              "sv": "finska",
+              "en": "Finnish"
+            },
+            "koodistoUri": "kieli"
+          },
+          "tyyppi": {
+            "koodiarvo": "korkeakoulunopintojakso",
+            "koodistoUri": "suorituksentyyppi"
+          }
+        },
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "20",
+              "nimi": {
+                "fi": "Opiskeluyhteistyö muun kuin korkeakoulun kanssa",
+                "sv": "Studiesamarbete med andra än högskolor",
+                "en": "Educational cooperation with non-higher education institutions"
+              },
+              "koodistoUri": "virtaopiskeluoikeudentyyppi"
+            },
+            "nimi": {
+              "fi": "Avoin amk, 2. asteen opiskelijat",
+              "en": "Avoin amk, 2. asteen opiskelijat"
+            }
+          },
+          "toimipiste": {
+            "oid": "1.2.246.562.10.57572539237",
+            "nimi": {
+              "fi": "Jyväskylän ammattikorkeakoulu",
+              "sv": "Jyväskylän ammattikorkeakoulu",
+              "en": "Jamk University of Applied Sciences"
+            }
+          },
+          "tyyppi": {
+            "koodiarvo": "muukorkeakoulunsuoritus",
+            "koodistoUri": "suorituksentyyppi"
+          }
+        }
+      ],
+      "tyyppi": {
+        "koodiarvo": "korkeakoulutus",
+        "nimi": {
+          "fi": "Korkeakoulutus",
+          "sv": "Högskoleutbildning",
+          "en": "Higher education"
+        },
+        "koodistoUri": "opiskeluoikeudentyyppi"
+      }
+    },
+    {
+      "koulutustoimija": {
+        "nimi": {
+          "fi": "Ylioppilastutkintolautakunta",
+          "sv": "Studentexamensnämnden",
+          "en": "The Matriculation Examination Board"
+        }
+      },
+      "suoritukset": [
+        {
+          "koulutusmoduuli": {
+            "tunniste": {
+              "koodiarvo": "301000",
+              "nimi": {
+                "fi": "Ylioppilastutkinto",
+                "sv": "Studentexamen",
+                "en": "Matriculation Examination"
+              },
+              "koodistoUri": "koulutus"
+            }
+          },
+          "toimipiste": {
+            "oid": "1.2.246.562.10.43628088406",
+            "nimi": {
+              "fi": "Ylioppilastutkintolautakunta",
+              "sv": "Studentexamensnämnden",
+              "en": "The Matriculation Examination Board"
+            }
+          },
+          "vahvistus": {
+            "päivä": "2025-05-31"
+          },
+          "osasuoritukset": [
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "A",
+                  "nimi": {
+                    "fi": "Äidinkielen koe, suomi",
+                    "sv": "Provet i modersmålet, finska",
+                    "en": "Mother tongue test, Finnish"
+                  },
+                  "koodistoUri": "koskiyokokeet"
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "C",
+                    "nimi": {
+                      "fi": "Cum laude approbatur"
+                    },
+                    "koodistoUri": "koskiyoarvosanat"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "ylioppilastutkinnonkoe",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "EA",
+                  "nimi": {
+                    "fi": "Englanti, pitkä oppimäärä",
+                    "sv": "Engelska, lång lärokurs",
+                    "en": "English, advanced syllabus"
+                  },
+                  "koodistoUri": "koskiyokokeet"
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "C",
+                    "nimi": {
+                      "fi": "Cum laude approbatur"
+                    },
+                    "koodistoUri": "koskiyoarvosanat"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "ylioppilastutkinnonkoe",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "N",
+                  "nimi": {
+                    "fi": "Matematiikan koe, lyhyt oppimäärä",
+                    "sv": "Matematik, kort lärokurs",
+                    "en": "Mathematics, basic syllabus"
+                  },
+                  "koodistoUri": "koskiyokokeet"
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "B",
+                    "nimi": {
+                      "fi": "Lubenter approbatur"
+                    },
+                    "koodistoUri": "koskiyoarvosanat"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "ylioppilastutkinnonkoe",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "YH",
+                  "nimi": {
+                    "fi": "Yhteiskuntaoppi",
+                    "sv": "Samhällslära",
+                    "en": "Social studies"
+                  },
+                  "koodistoUri": "koskiyokokeet"
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "B",
+                    "nimi": {
+                      "fi": "Lubenter approbatur"
+                    },
+                    "koodistoUri": "koskiyoarvosanat"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "ylioppilastutkinnonkoe",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            },
+            {
+              "koulutusmoduuli": {
+                "tunniste": {
+                  "koodiarvo": "TE",
+                  "nimi": {
+                    "fi": "Terveystieto",
+                    "sv": "Hälsokunskap",
+                    "en": "Health education"
+                  },
+                  "koodistoUri": "koskiyokokeet"
+                }
+              },
+              "arviointi": [
+                {
+                  "arvosana": {
+                    "koodiarvo": "B",
+                    "nimi": {
+                      "fi": "Lubenter approbatur"
+                    },
+                    "koodistoUri": "koskiyoarvosanat"
+                  },
+                  "hyväksytty": true
+                }
+              ],
+              "tyyppi": {
+                "koodiarvo": "ylioppilastutkinnonkoe",
+                "koodistoUri": "suorituksentyyppi"
+              }
+            }
+          ],
+          "tyyppi": {
+            "koodiarvo": "ylioppilastutkinto",
+            "nimi": {
+              "fi": "Ylioppilastutkinto",
+              "sv": "Studentexamen",
+              "en": "Matriculation examination"
+            },
+            "koodistoUri": "suorituksentyyppi"
+          }
+        }
+      ],
+      "tyyppi": {
+        "koodiarvo": "ylioppilastutkinto",
+        "nimi": {
+          "fi": "Ylioppilastutkinto",
+          "sv": "Studentexamen",
+          "en": "Matriculation Examination"
+        },
+        "koodistoUri": "opiskeluoikeudentyyppi"
+      }
+    }
+  ]
+}

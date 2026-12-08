@@ -34,7 +34,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { visuallyHidden } from "@mui/utils";
-import type { LukioKoulutus, OpiskelijaKoulutus, OpiskelijaProfiiliInput } from "@ostu/models";
+import type { OpiskelijaProfiiliInput } from "@ostu/models";
 import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -54,6 +54,7 @@ type LukioForm = {
   lopettamisvuosi?: string;
   jatkuuEdelleen?: boolean;
 };
+type Koulutus = OpiskelijaProfiiliInput["opinnot"]["koulutukset"][number];
 export default function LukioOpinnotView({
   opiskelijaProfiili,
   setOpiskelijaProfiili,
@@ -66,14 +67,16 @@ export default function LukioOpinnotView({
   ) => void;
 } & Partial<ViewProps>) {
   const { t } = useTranslation();
-  const lukio: any = useMemo(
-    () => (opiskelijaProfiili?.opinnot?.koulutukset ?? []).find((k) => k?.tyyppi === "lukio"),
+  const lukio = useMemo(
+    () =>
+      (opiskelijaProfiili?.opinnot?.koulutukset ?? []).find(
+        (k): k is Extract<Koulutus, { tyyppi: "lukio" }> => k?.tyyppi === "lukio",
+      ),
     [opiskelijaProfiili],
   );
   const {
     control,
     watch,
-    trigger,
     handleSubmit,
     formState: { errors },
   } = useForm<LukioForm>({
@@ -86,7 +89,7 @@ export default function LukioOpinnotView({
       suorituksenOsuus: lukio?.suorituksenOsuus ?? undefined,
       aloittamisvuosi: lukio?.aloittamisvuosi ? String(lukio.aloittamisvuosi) : undefined,
       lopettamisvuosi: lukio?.lopettamisvuosi ? String(lukio.lopettamisvuosi) : undefined,
-      jatkuuEdelleen: lukio && !lukio.valmistui && !lukio.lopettamisvuosi ? true : false,
+      jatkuuEdelleen: !!(lukio && !lukio.valmistui && !lukio.lopettamisvuosi),
     },
   });
   const valmistui = watch("valmistui");
@@ -143,7 +146,7 @@ export default function LukioOpinnotView({
   }, [triggerValidation, handleSubmit]);
   useEffect(() => {
     setOpiskelijaProfiili((prev) => {
-      const others = (prev.opinnot.koulutukset ?? []).filter((k: any) => k?.tyyppi !== "lukio");
+      const others = (prev.opinnot.koulutukset ?? []).filter((k) => k?.tyyppi !== "lukio");
       if (valmistui !== "kylla" && valmistui !== "ei") {
         return {
           ...prev,
@@ -185,6 +188,7 @@ export default function LukioOpinnotView({
     aloittamisvuosi,
     lopettamisvuosi,
     jatkuuEdelleen,
+    setOpiskelijaProfiili,
   ]);
   const yearValidateReq = (value?: string) => {
     if (!value || value.trim() === "") return t("lukio.errors.year_required") as string;
@@ -353,7 +357,8 @@ export default function LukioOpinnotView({
                     validate: (v) => {
                       const trimmed = (v ?? "").toString().trim();
                       if (trimmed === "") return t("lukio.errors.year_required") as string;
-                      if (!onkoVuosiAlueella(trimmed)) return t("lukio.errors.year_invalid") as string;
+                      if (!onkoVuosiAlueella(trimmed))
+                        return t("lukio.errors.year_invalid") as string;
                       const startStr = (aloittamisvuosi ?? "").toString().trim();
                       if (onkoVuosiAlueella(startStr)) {
                         const endNum = Number(trimmed);

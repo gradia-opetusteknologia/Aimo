@@ -59,7 +59,7 @@ async function getPgAccessToken() {
   try {
     const credential = pickManagedIdentityCredential();
     const t = await credential.getToken(AZURE_PG_SCOPE, { abortSignal: controller.signal });
-    if (!t || !t.token) throw new Error("Failed to acquire Entra token for Azure PostgreSQL");
+    if (!t?.token) throw new Error("Failed to acquire Entra token for Azure PostgreSQL");
     cached = { token: t.token, exp: t.expiresOnTimestamp ?? Date.now() + 55 * 60_000 };
     try {
       const ttlSec = Math.max(0, Math.round((cached.exp - Date.now()) / 1000));

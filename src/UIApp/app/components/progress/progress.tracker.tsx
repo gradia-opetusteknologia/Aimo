@@ -43,7 +43,7 @@ export default function ProgressTracker({ stage, orientation = "auto", sx }: Pro
   const isSmall = useMediaQuery(theme.breakpoints.down("desktop"));
   const dir = orientation === "auto" ? (isSmall ? "horizontal" : "vertical") : orientation;
   const { t } = useTranslation();
-  const translateKey = (key: string): string => t(key as any);
+  const translateKey = (key: string): string => t(key);
   const steps = stage.steps.map((label, idx) => ({ id: String(idx), label }));
   const activeIndex = stage.stepIndex ?? 0;
   const progressWithinStep = stage.stepFraction ?? 0;
@@ -54,7 +54,8 @@ export default function ProgressTracker({ stage, orientation = "auto", sx }: Pro
     0,
     Math.min(1, activeIndex * segmentSize + clampedWithin * segmentSize),
   );
-  const toolbarHeight = (theme.mixins.toolbar as any)?.minHeight ?? 64;
+  const toolbarMinHeight = theme.mixins.toolbar?.minHeight;
+  const toolbarHeight = typeof toolbarMinHeight === "number" ? toolbarMinHeight : 64;
   const axisHeight = 120;
   const wrapperCommon: SxProps<Theme> =
     dir === "vertical"
@@ -121,13 +122,13 @@ export default function ProgressTracker({ stage, orientation = "auto", sx }: Pro
               }}
             />
 
-            {steps.map((_, index) => {
+            {steps.map((step, index) => {
               const isActive = index === activeIndex;
               const isCompleted = index < activeIndex;
               const position = `${(index / segments) * 100}%`;
               return (
                 <Box
-                  key={`dot-${index}`}
+                  key={`dot-${step.id}`}
                   sx={{
                     position: "absolute",
                     transform: "translate(-50%, -50%)",

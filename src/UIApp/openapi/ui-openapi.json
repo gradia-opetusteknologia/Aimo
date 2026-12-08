@@ -2,8 +2,8 @@
   "openapi": "3.0.0",
   "info": {
     "title": "UIApp-rajapinta",
-    "version": "1.0.0",
-    "description": "OpenAPI-kuvaus UI-sovelluksen julkisille rajapinnoille. Rajapinnat välittävät pyyntöjä ProcessingAppiin tai hoitavat käyttöliittymäkohtaisia toimintoja, kuten lokalisointia."
+    "version": "2.0.0",
+    "description": "OpenAPI-kuvaus UI-sovelluksen HTTP-reiteille. Sovelluslogiikka (tutkinnot, haastattelu, raportti, opiskelijan tarkistus, kieliasetus jne.) on siirretty TanStack Startin `createServerFn`-server-funktioihin (RPC `/_serverFn/<base64>`) keskitetyn auth-middlewaren taakse, eikä niitä kuvata REST-/OpenAPI-rajapintana. Tähän jäävät vain ne reitit, joita infra ja selain tarvitsevat suoralla URL:lla ilman sovelluksen JS:ää."
   },
   "servers": [
     {
@@ -11,176 +11,17 @@
     }
   ],
   "paths": {
-    "/api/tutkinnot": {
+    "/health": {
       "get": {
-        "summary": "Hae lokalisoitu tutkintolista",
+        "summary": "Terveystarkistus (infra/orkestrointi)",
         "responses": {
           "200": {
-            "description": "Onnistunut vastaus",
+            "description": "Palvelu on käytettävissä",
             "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/aloitaHaastattelu": {
-      "post": {
-        "summary": "Aloita uusi haastattelu",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "tutkinto_id": {
-                    "type": "string"
-                  },
-                  "opiskelijaProfiili": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                },
-                "required": ["tutkinto_id"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Haastattelu aloitettu",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "thread_id": {
-                      "type": "string"
-                    },
-                    "luotu": {
-                      "type": "boolean"
-                    },
-                    "viestit": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    }
-                  },
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/aloitaAihe": {
-      "post": {
-        "summary": "Hae nykyisen haastattelun ensimmäinen tai seuraava kysymys",
-        "responses": {
-          "200": {
-            "description": "Onnistunut vastaus",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "viestit": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "vastauksenAnalyysi": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/kayttajanViesti": {
-      "post": {
-        "summary": "Lähetä käyttäjän viesti ja hae seuraava kysymys",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "viesti": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                },
-                "required": ["viesti"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Onnistunut vastaus",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "viestit": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": true
-                      }
-                    },
-                    "vastauksenAnalyysi": {
-                      "type": "object",
-                      "additionalProperties": true
-                    }
-                  },
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/raportti": {
-      "post": {
-        "summary": "Muodosta ja palauta PDF-raportti tai JSON-vastaus",
-        "responses": {
-          "200": {
-            "description": "PDF-raportti tai JSON Accept-otsakkeen mukaan",
-            "content": {
-              "application/pdf": {
+              "text/plain": {
                 "schema": {
                   "type": "string",
-                  "format": "binary"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
+                  "example": "Ok"
                 }
               }
             }
@@ -188,67 +29,17 @@
         }
       }
     },
-    "/api/tarkistaOpiskelija": {
-      "post": {
-        "summary": "Tarkista opiskelijaprofiili",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Tarkistettu profiili",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Virheellinen profiili"
-          }
-        }
-      }
-    },
-    "/api/locales/{lng}/{ns}": {
+    "/logout": {
       "get": {
-        "summary": "Hae kielen i18n-nimiavaruus",
-        "parameters": [
-          {
-            "name": "lng",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "ns",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
+        "summary": "Uloskirjautuminen",
+        "description": "Ohjaa konfiguroituun uloskirjautumis-URL:iin (`AIMO_LOGOUT_URL`, oletus Azure Easy Authin `/.auth/logout`).",
         "responses": {
-          "200": {
-            "description": "Käännösdata",
-            "content": {
-              "application/json": {
+          "302": {
+            "description": "Uudelleenohjaus uloskirjautumis-URL:iin",
+            "headers": {
+              "Location": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true
+                  "type": "string"
                 }
               }
             }
@@ -256,55 +47,46 @@
         }
       }
     },
-    "/api/set-locale": {
-      "post": {
-        "summary": "Aseta käyttöliittymän kieli",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "lng": {
-                    "type": "string"
-                  }
-                },
-                "required": ["lng"]
-              }
-            },
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "lng": {
-                    "type": "string"
-                  }
-                },
-                "required": ["lng"]
-              }
-            }
-          }
-        },
+    "/robots.txt": {
+      "get": {
+        "summary": "robots.txt",
         "responses": {
           "200": {
-            "description": "Kieli asetettu",
+            "description": "robots-säännöt + sitemap-viittaus",
             "content": {
-              "application/json": {
+              "text/plain": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "ok": {
-                      "type": "boolean"
-                    },
-                    "lng": {
-                      "type": "string"
-                    }
-                  },
-                  "required": ["ok", "lng"]
+                  "type": "string"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "summary": "sitemap.xml",
+        "responses": {
+          "200": {
+            "description": "Sivukartta XML-muodossa",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/favicon.ico": {
+      "get": {
+        "summary": "favicon",
+        "responses": {
+          "204": {
+            "description": "Ei sisältöä"
           }
         }
       }

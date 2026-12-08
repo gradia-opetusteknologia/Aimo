@@ -6,11 +6,20 @@
     "utils"
   ],
   "scripts": {
-    "build": "npm run build --workspaces"
+    "build": "bun run --filter '@ostu/models' --filter '@ostu/utils' build"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0",
-    "glob": "^13.0.6",
+    "@types/node": "^25.9.5",
+    "glob": "^14.0.4",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "brace-expansion": "^5.0.12"
+  },
+  "engines": {
+    "bun": ">=1.4.5",
+    "npm": "please-use-bun",
+    "pnpm": "please-use-bun",
+    "yarn": "please-use-bun"
   }
 }

@@ -24,13 +24,17 @@ import {
   Container,
   FormControl,
   FormControlLabel,
-  FormHelperText,
   FormLabel,
   Stack,
   TextField,
   Typography,
 } from "@mui/material";
-import { LuvatJaKortit, type LuvatJaKortitItem, type OpiskelijaProfiiliInput } from "@ostu/models";
+import {
+  LuvatJaKortit,
+  type LuvatJaKortitItem,
+  MAX_ESITIETO_TEKSTIN_PITUUS,
+  type OpiskelijaProfiiliInput,
+} from "@ostu/models";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -58,7 +62,6 @@ export default function LuvatKortitView({
   const {
     control,
     watch,
-    trigger,
     handleSubmit,
     formState: { isValid },
   } = useForm<FormShape>({
@@ -104,6 +107,7 @@ export default function LuvatKortitView({
     tyoturvallisuuskortti: "kortit.options.tyoturvallisuuskortti",
     muu: "kortit.options.muu",
   } as const;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: JSON.stringify on syvävertailu; watch() voi palauttaa saman mutatoidun viittauksen
   useEffect(() => {
     type ItemType = FormShape["items"][number];
     const normalized = (Array.isArray(items) ? items : []).filter(Boolean).map((it: ItemType) => ({
@@ -175,7 +179,7 @@ export default function LuvatKortitView({
                             }}
                           />
                         }
-                        label={t(optionLabels[key] as any)}
+                        label={t(optionLabels[key])}
                       />
                     ))}
                   </Stack>
@@ -199,9 +203,11 @@ export default function LuvatKortitView({
                       fullWidth
                       required
                       label={t("kortit.otherLabel")}
-                      slotProps={{ input: { inputProps: { maxLength: 1024 } } }}
+                      slotProps={{
+                        input: { inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS } },
+                      }}
                       error={!!fieldState.error}
-                      helperText={fieldState.error?.message || " "}
+                      helperText={fieldState.error?.message || t("common.eiArkaluonteisiaTietoja")}
                       autoFocus
                     />
                   )}

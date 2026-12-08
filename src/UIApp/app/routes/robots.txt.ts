@@ -19,15 +19,21 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import type { LoaderFunctionArgs } from "react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
-export async function loader(_args: LoaderFunctionArgs) {
-  const body = ["User-agent: *", "Disallow:", "Sitemap: /sitemap.xml", ""].join("\n");
-  return new Response(body, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "max-age=3600",
+export const Route = createFileRoute("/robots.txt")({
+  server: {
+    handlers: {
+      GET: () => {
+        const body = ["User-agent: *", "Disallow:", "Sitemap: /sitemap.xml", ""].join("\n");
+        return new Response(body, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "max-age=3600",
+          },
+        });
+      },
     },
-  });
-}
+  },
+});

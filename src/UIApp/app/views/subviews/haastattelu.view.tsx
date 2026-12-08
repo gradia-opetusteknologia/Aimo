@@ -28,16 +28,19 @@ import {
   Container,
   Stack,
   TextField,
+  type Theme,
   Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
 import {
   type AloitaHaastatteluResponse,
-  OpiskelijaProfiili,
+  type HaastatteluJatkoResponse,
+  type Kieli,
+  MAX_VIESTI_PITUUS,
   type OpiskelijaProfiiliInput,
-  OpiskelijaProfiili as OpiskelijaProfiiliSchema,
   type VastaaKysymykseenRequest,
+  type VastaaKysymykseenResponse,
   type VastauksenAnalyysi,
   type Viesti,
 } from "@ostu/models";
@@ -45,16 +48,24 @@ import { logger } from "@ostu/utils";
 import { Fragment, memo, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { z } from "zod";
-import { clientFetch } from "~/api/fetchUtils";
+import { invokeServerFn } from "~/api/fetchUtils";
+import {
+  aloitaAiheFn,
+  aloitaHaastatteluFn,
+  generoiVastausFn,
+  haastatteluHistoriaFn,
+  kayttajanViestiFn,
+} from "~/api/serverFns/haastattelu";
 import ErrorState from "~/components/ErrorState";
+import type { TallennuksenTila } from "~/components/feedback/tallennuksen.tila";
 import { ThemedCircularProgress } from "~/components/ThemedCircularProgress";
-import { PIN_THRESHOLD_QUERY } from "~/theme/createAppTheme";
+import { type OstuChatBubbleStyles, PIN_THRESHOLD_QUERY } from "~/theme/createAppTheme";
 import type { ViewProps } from "~/types/view.props";
 import { useFeatureFlags } from "~/utils/featureFlags";
 import { sanitizeUserInput } from "~/utils/inputSanitization";
 
-const chatBubbleSxFn = (role: Viesti["role"]) => (theme: any) => {
-  const chatTokens = theme?.ostu?.chatBubble ?? {};
+const chatBubbleSxFn = (role: Viesti["role"]) => (theme: Theme) => {
+  const chatTokens: Partial<OstuChatBubbleStyles> = theme?.ostu?.chatBubble ?? {};
   const base = chatTokens.base ?? {};
   const roleStyles = role === "user" ? (chatTokens.user ?? {}) : (chatTokens.assistant ?? {});
   return { ...base, ...roleStyles };
@@ -78,6 +89,9 @@ const ASSISTANT_MSG_SX = {
   "& ul:last-of-type, & ol:last-of-type": { marginBlockEnd: 0 },
 } as const;
 const USER_MSG_SX = { wordBreak: "break-word", overflowWrap: "anywhere" } as const;
+const getScrollEl = () =>
+  (document.getElementById("app-scroll") ??
+    document.getElementById("app-content")) as HTMLElement | null;
 const ChatBubble = memo(
   function ChatBubble({
     role,
@@ -94,6 +108,7 @@ const ChatBubble = memo(
           <Typography
             variant="body"
             sx={ASSISTANT_MSG_SX}
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: palvelimella sanitoitu (sanitizeViestit) tai omaa i18n-tekstiä
             dangerouslySetInnerHTML={{ __html: message }}
           />
         ) : (
@@ -107,25 +122,70 @@ const ChatBubble = memo(
   (prev, next) => prev.role === next.role && prev.message === next.message,
 );
 interface HaastatteluViewProps extends Partial<ViewProps> {
-  tutkintoId: number | null;
+  /**
+   * Valittu profiili (surrogaattitunniste) tutkinnon alla. Ratkaisee
+   * käytettävän konfiguraation ja välitetään haastattelun aloituksessa
+   * (`profiili_id`). Ilman profiilia haastattelua ei voi aloittaa.
+   */
+  profiiliId: number | null;
+  /**
+   * Opiskelijan valitseman osaamisalan koodiarvo, tai `null`/`undefined` kun
+   * osaamisalaa ei ole valittu tai tutkinnolla ei ole osaamisaloja.
+   * Välitetään haastattelun aloituksessa, jotta osaamisala kulkee
+   * suunnitelma-, kysymys- ja raporttinoodeille ja näkyy raportissa.
+   */
+  osaamisalaKoodi?: string | null;
+  /**
+   * Opiskelijan valitseman tutkintonimikkeen koodiarvo, tai `null`/
+   * `undefined` kun nimikettä ei ole valittu. Välitetään haastattelun
+   * aloituksessa raporttiin näytettäväksi; sisältösuodatus tapahtuu
+   * `osaamisalaKoodi`-kentän kautta (nimike vain ajaa osaamisalavalinnan).
+   */
+  tutkintonimikeKoodi?: string | null;
   opiskelijaProfiili: OpiskelijaProfiiliInput;
+  /**
+   * Istuntoon lukittu kyselyn kieli. LLM tuottaa kysymykset ja raportin tällä
+   * kielellä, eikä käyttöliittymän kielen vaihto kesken haastattelua muuta
+   * sitä.
+   */
+  kieli: Kieli;
   threadId: string | null;
+  /**
+   * Keskeneräisen haastattelun jatkaminen. Kun `true`, näkymä ei
+   * aloita uutta haastattelua vaan palauttaa aiemman keskustelun pysyvästä
+   * LangGraph-checkpointista ja jatkaa samasta säikeestä (`threadId`).
+   */
+  resume?: boolean;
   onProgressStepChange?: (idx: number) => void;
   onProgressVisibilityChange?: (visible: boolean) => void;
   onProgressCompletedChange?: (done: boolean) => void;
   onTopicsChange?: (topics: string[]) => void;
   onThreadIdChange?: (threadId: string) => void;
+  /**
+   * Yläpalkin tallennusilmaisimen tila.
+   *
+   * Haastattelu tallentuu LangGraph-checkpointiin palvelinpuolella eikä käytä
+   * esitietolomakkeen autotallennusta, mutta opiskelijalle ero ei ole
+   * merkityksellinen: sama kuittaus jokaisen vastauksen jälkeen kertoo, että
+   * keskustelu on tallessa.
+   */
+  onTallennuksenTila?: (tila: TallennuksenTila) => void;
 }
 export default function HaastatteluView({
-  tutkintoId,
+  profiiliId,
+  osaamisalaKoodi,
+  tutkintonimikeKoodi,
   opiskelijaProfiili,
+  kieli,
   threadId,
+  resume = false,
   onValidityChange,
   onProgressStepChange,
   onProgressVisibilityChange,
   onProgressCompletedChange,
   onTopicsChange,
   onThreadIdChange,
+  onTallennuksenTila,
 }: HaastatteluViewProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -154,16 +214,13 @@ export default function HaastatteluView({
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
   const [initialAnnouncement, setInitialAnnouncement] = useState("");
   const prevMessageCountRef = useRef(0);
-  const messageStackRef = useRef<HTMLDivElement | null>(null);
   const lastNewTopicCountRef = useRef<number>(0);
   const prevComposerHeightRef = useRef<number>(0);
   const [composerHeight, setComposerHeight] = useState<number>(0);
   const isAtBottomRef = useRef<boolean>(false);
-  const getScrollEl = () =>
-    (document.getElementById("app-scroll") ??
-      document.getElementById("app-content")) as HTMLElement | null;
   const shouldAutoScrollRef = useRef<boolean>(false);
   const userHasSentMessageRef = useRef<boolean>(false);
+  const pendingResumeScrollRef = useRef<boolean>(false);
   const [chatActivated, setChatActivated] = useState<boolean>(false);
   const [composerBusy, setComposerBusy] = useState<boolean>(false);
   useEffect(() => {
@@ -198,9 +255,10 @@ export default function HaastatteluView({
   const haeViestinAriaLabel = (msg: Viesti): string => {
     const sender = msg.role === "assistant" ? t("haastattelu.botName") : t("haastattelu.you");
     const plain = msg.viesti.replace(/<[^>]*>/g, "").trim();
-    const preview = plain.length > 80 ? plain.substring(0, 80) + "…" : plain;
+    const preview = plain.length > 80 ? `${plain.substring(0, 80)}…` : plain;
     return `${sender}: ${preview}`;
   };
+  // biome-ignore lint/correctness/useExhaustiveDependencies: riippuvuudet ovat laukaisijoita – skrollataan loppuun sisällön muuttuessa
   useEffect(() => {
     if (!userHasSentMessageRef.current) return;
     const scroller = getScrollEl();
@@ -215,6 +273,36 @@ export default function HaastatteluView({
     });
     return () => window.cancelAnimationFrame(id);
   }, [messages, chatLoading, analysisByMessageId, topicTransitionError, suggestionError]);
+  // Keskeneräistä/päättynyttä haastattelua jatkettaessa (resume) keskustelussa on
+  // jo historiaa, mutta käyttäjä ei ole tässä istunnossa lähettänyt viestiä, joten
+  // userHasSentMessageRef:llä portitettu auto-skrollaus ei muuten veisi näkymää
+  // keskustelun loppuun (bugi: jää keskustelun alkuun, esim. "Luo raportti"
+  // -kehotuksen sijaan). Skrollataan kerran heti loppuun, kun palautettu sisältö
+  // on renderöity, ja jätetään auto-skrollaus päälle mahdollisille jatkoviesteille.
+  useEffect(() => {
+    if (!pendingResumeScrollRef.current) return;
+    if (initialLoading || !initialData || messages.length === 0) return;
+    const scroller = getScrollEl();
+    if (!scroller) return;
+    pendingResumeScrollRef.current = false;
+    userHasSentMessageRef.current = true;
+    isAtBottomRef.current = true;
+    shouldAutoScrollRef.current = true;
+    const jumpToBottom = () => {
+      scroller.scrollTop = scroller.scrollHeight;
+    };
+    // Kaksi peräkkäistä framea: ensimmäinen odottaa layoutin (mm. composer ja
+    // ehdotuspainikkeet) asettumisen, toinen varmistaa lopullisen korkeuden.
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      jumpToBottom();
+      raf2 = window.requestAnimationFrame(jumpToBottom);
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [initialLoading, initialData, messages]);
   useEffect(() => {
     const scroller = getScrollEl();
     if (!scroller) return;
@@ -225,9 +313,10 @@ export default function HaastatteluView({
       isAtBottomRef.current = nearBottom;
       shouldAutoScrollRef.current = nearBottom;
     };
-    scroller.addEventListener("scroll", handleScroll, { passive: true } as any);
+    scroller.addEventListener("scroll", handleScroll, { passive: true });
     return () => scroller.removeEventListener("scroll", handleScroll);
   }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: riippuvuudet ovat laukaisijoita – composer renderöityy vasta latauksen jälkeen
   useEffect(() => {
     if (!composerRef.current) return;
     const updateHeight = () =>
@@ -285,29 +374,33 @@ export default function HaastatteluView({
   }, [composerHeight]);
   const isStartingRef = useRef(false);
   async function aloitaHaastattelu() {
-    if (!tutkintoId) return;
+    if (!profiiliId) return;
     onValidityChange?.(false);
     setInitialError(null);
     setInitialLoading(true);
     onProgressVisibilityChange?.(false);
     try {
-      const res = await clientFetch(`/api/aloitaHaastattelu`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tutkinto_id: tutkintoId, opiskelijaProfiili }),
+      const res = await invokeServerFn(aloitaHaastatteluFn, {
+        data: JSON.stringify({
+          // Istuntoon lukittu kieli, ei käyttöliittymän kieli.
+          kieli,
+          profiili_id: profiiliId,
+          ...(osaamisalaKoodi ? { osaamisala_koodi: osaamisalaKoodi } : {}),
+          ...(tutkintonimikeKoodi ? { tutkintonimike_koodi: tutkintonimikeKoodi } : {}),
+          opiskelijaProfiili,
+        }),
       });
       if (!res.ok) throw new Error("Haastattelun aloitus epäonnistui");
       const data: AloitaHaastatteluResponse = await res.json();
       setInitialData(data);
-      const newThreadId =
-        typeof (data as any)?.thread_id === "string" ? (data as any).thread_id.trim() : "";
+      const newThreadId = typeof data?.thread_id === "string" ? data.thread_id.trim() : "";
       if (newThreadId) {
         onThreadIdChange?.(newThreadId);
       } else {
         logger.error("aloitaHaastattelu: thread_id puuttuu vastauksessa");
       }
-      const allTopics = Array.isArray((data as any)?.aiheet)
-        ? ((data as any).aiheet as any[]).map((t) => String((t?.nimi ?? "").trim())).filter(Boolean)
+      const allTopics = Array.isArray(data?.aiheet)
+        ? data.aiheet.map((t) => String((t?.nimi ?? "").trim())).filter(Boolean)
         : [];
       if (allTopics.length === 0) {
         setInitialError("topic_error");
@@ -344,15 +437,129 @@ export default function HaastatteluView({
       onProgressVisibilityChange?.(true);
     }
   }
+  /**
+   * Jatka keskeneräistä haastattelua: hae aiempi keskustelu
+   * pysyvästä checkpointista ja palauta näkymä jatkamaan samasta säikeestä.
+   * Ei kutsuta `aloitaHaastattelu`/`aloitaAihe`, jottei uutta säiettä luoda eikä
+   * historiaa ylikirjoiteta.
+   */
+  async function jatkaHaastattelusta() {
+    if (!threadId) {
+      setInitialError("thread_id_missing");
+      return;
+    }
+    onValidityChange?.(false);
+    setInitialError(null);
+    setInitialLoading(true);
+    onProgressVisibilityChange?.(false);
+    try {
+      const res = await invokeServerFn(haastatteluHistoriaFn, {
+        headers: { "x-thread-id": threadId },
+      });
+      if (!res.ok) throw new Error("Haastattelun jatkaminen epäonnistui");
+      const data: HaastatteluJatkoResponse = await res.json();
+      const allTopics = Array.isArray(data?.aiheet)
+        ? data.aiheet.map((a) => String((a?.nimi ?? "").trim())).filter(Boolean)
+        : [];
+      onTopicsChange?.(allTopics);
+      setInitialData({ thread_id: threadId, luotu: false, aiheet: data.aiheet ?? [] });
+      const now = () => new Date().toString();
+      const base = Date.now();
+      const introt: Viesti[] = [
+        {
+          id: `ui-${base}-1`,
+          date: now(),
+          role: "assistant",
+          aihe: "",
+          viesti: t("haastattelu.intro.bubble1"),
+        },
+        {
+          id: `ui-${base}-2`,
+          date: now(),
+          role: "assistant",
+          aihe: "",
+          viesti: t("haastattelu.intro.bubble2"),
+        },
+      ];
+      const historia = Array.isArray(data?.historia) ? data.historia : [];
+      // Jos palautetussa keskustelussa on jo viestejä (päättynyt haastattelu,
+      // roikkuva käyttäjäviesti tai kesken jäänyt aihesiirtymä), aktivoidaan
+      // näkymä ja pyydetään kertaskrollaus loppuun (ks. resume-skrollausefekti).
+      // Ilman tätä jatkettu haastattelu jäisi keskustelun alkuun.
+      if (historia.length > 0) {
+        setChatActivated(true);
+        pendingResumeScrollRef.current = true;
+      }
+      setMessages([...introt, ...historia]);
+      // Ei jäädä "kirjoittaa"-tilaan: jatkettaessa ei haeta uutta aihetta, joten
+      // chatLoading on vapautettava (paitsi jos historia on tyhjä, jolloin
+      // seuraavan aiheen efekti hakee ensimmäisen kysymyksen ja hoitaa tilan).
+      if (historia.length > 0) setChatLoading(false);
+      if (data?.paattynyt) {
+        setChatEnded(true);
+        onValidityChange?.(true);
+        onProgressCompletedChange?.(true);
+        onProgressStepChange?.(Math.max(0, allTopics.length - 1));
+      } else {
+        const viimeinen = historia[historia.length - 1];
+        if (viimeinen && viimeinen.role === "user" && viimeinen.id) {
+          // Palautuminen "roikkuvasta" käyttäjäviestistä: jos haastattelu ei ole
+          // päättynyt ja historian viimeinen viesti on käyttäjän vastaus, jota EI
+          // seuraa assistentin vastausta (esim. palvelin kaatui kesken vastauksen
+          // generoinnin ennen kuin assistentin kupla ehti checkpointiin), chatti
+          // jäisi jumiin ilman palautumiskeinoa. Merkitään viesti epäonnistuneeksi,
+          // jolloin sen alle ilmestyy sama retry-painike kuin live-virheissä
+          // (handleRetry lähettää viestin uudelleen ja generoi vastauksen) ja
+          // syöttö lukittuu kunnes vastaus on saatu.
+          setFailedMessageIds({ [viimeinen.id]: true });
+        } else if (
+          data?.keskustelunTila === "uusi_aihe" &&
+          viimeinen &&
+          viimeinen.role === "assistant" &&
+          viimeinen.status === "jatka"
+        ) {
+          // Palautuminen keskeneräisestä aihesiirtymästä: aihe on kuitattu
+          // valmiiksi (assistentin "jatka"-kuittaus + keskustelunTila "uusi_aihe"),
+          // mutta seuraavan aiheen ensimmäistä kysymystä ei ehditty generoida
+          // (esim. sivu ladattiin uudelleen aloitaAihe-kutsun aikana). Ilman tätä
+          // käyttäjä jäisi näkemään pelkän kuittauksen ilman kysymystä. Jatketaan
+          // siirtymä automaattisesti; haeSeuraavaAihe hakee seuraavan kysymyksen ja
+          // sillä on oma retry (topicTransitionError), jos haku epäonnistuu.
+          await haeSeuraavaAihe();
+        }
+      }
+    } catch (error) {
+      logger.error("Virhe jatkettaessa haastattelua:", error);
+      setInitialError(error instanceof Error ? error.message : "error");
+    } finally {
+      setInitialLoading(false);
+      onProgressVisibilityChange?.(true);
+    }
+  }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: haastattelu aloitetaan uudelleen valintojen muuttuessa; aloitaHaastattelu luodaan joka renderöinnillä
   useEffect(() => {
-    if (!tutkintoId) return;
+    if (resume) return;
+    if (!profiiliId) return;
     if (initialData !== null) return;
     if (isStartingRef.current) return;
     isStartingRef.current = true;
     aloitaHaastattelu().finally(() => {
       isStartingRef.current = false;
     });
-  }, [tutkintoId, opiskelijaProfiili]);
+  }, [resume, profiiliId, osaamisalaKoodi, tutkintonimikeKoodi, opiskelijaProfiili]);
+  const isResumingRef = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: jatketaan vain säikeen vaihtuessa; jatkaHaastattelusta luodaan joka renderöinnillä
+  useEffect(() => {
+    if (!resume) return;
+    if (initialData !== null) return;
+    if (!threadId) return;
+    if (isResumingRef.current) return;
+    isResumingRef.current = true;
+    jatkaHaastattelusta().finally(() => {
+      isResumingRef.current = false;
+    });
+  }, [resume, threadId]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: haeSeuraavaAihe luodaan joka renderöinnillä; ajetaan tilan muuttuessa
   useEffect(() => {
     if (!initialData) return;
     if (initialLoading) return;
@@ -378,13 +585,11 @@ export default function HaastatteluView({
     setTopicTransitionError(false);
     setChatLoading(true);
     try {
-      const res = await clientFetch("/api/aloitaAihe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-thread-id": threadId },
-        body: JSON.stringify({}),
+      const res = await invokeServerFn(aloitaAiheFn, {
+        headers: { "x-thread-id": threadId },
       });
       if (!res.ok) throw new Error(await res.text().catch(() => res.statusText || "Virhe"));
-      const data = await res.json().catch(() => ({}) as any);
+      const data: Partial<VastaaKysymykseenResponse> = await res.json().catch(() => ({}));
       if (data.viestit && Array.isArray(data.viestit)) {
         data.viestit.forEach(paivitaViestit);
       }
@@ -463,10 +668,9 @@ export default function HaastatteluView({
       viesti: { viesti: text },
     };
     try {
-      const res = await clientFetch("/api/kayttajanViesti", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-thread-id": threadId },
-        body: JSON.stringify(requestBody),
+      const res = await invokeServerFn(kayttajanViestiFn, {
+        data: JSON.stringify(requestBody),
+        headers: { "x-thread-id": threadId },
       });
       if (!res.ok) throw new Error(res.statusText || "Viestin lähetys epäonnistui");
       const data = await res.json();
@@ -488,13 +692,19 @@ export default function HaastatteluView({
         const { [targetUserMessageId]: _, ...rest } = prev;
         return rest;
       });
+      onTallennuksenTila?.("tallennettu");
       return { ok: true, seuraavaToiminto: lastNextActionRef.current };
     } catch (error) {
       logger.error("Error sending message:", error);
       setFailedMessageIds((prev) => ({ ...prev, [targetUserMessageId]: true }));
+      // Epäonnistunut viesti merkitään chattiin omalla uudelleenyrityksellään,
+      // joten yläpalkkiin ei nosteta virhettä — se kuuluu esitietolomakkeen
+      // autotallennukselle ja ohjaisi poistumisdialogin turhaan tallennukseen.
+      onTallennuksenTila?.("idle");
       return { ok: false, seuraavaToiminto: null };
     }
   }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: ajetaan viestien muuttuessa; vanhemman takaisinkutsut eivät ole vakaita
   useEffect(() => {
     if (chatEnded) return;
     const ended = messages.some((m) => m.status === "loppu");
@@ -537,22 +747,21 @@ export default function HaastatteluView({
     setComposerBusy(true);
     setSuggestionError(false);
     try {
-      const res = await clientFetch("/api/generoiVastaus", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-thread-id": threadId },
-        body: JSON.stringify({ mode }),
+      const res = await invokeServerFn(generoiVastausFn, {
+        data: JSON.stringify({ mode }),
+        headers: { "x-thread-id": threadId },
       });
       if (!res.ok) throw new Error(await res.text().catch(() => "Virhe"));
-      const data = await res.json().catch(() => ({}) as any);
+      const data: { suggestion?: string } = await res.json().catch(() => ({}));
       const suggestion = data?.suggestion || "";
       if (suggestion) {
         setInput((prev) =>
-          prev ? (prev.endsWith(" ") ? prev + suggestion : prev + " " + suggestion) : suggestion,
+          prev ? (prev.endsWith(" ") ? prev + suggestion : `${prev} ${suggestion}`) : suggestion,
         );
         if (userHasSentMessageRef.current) shouldAutoScrollRef.current = true;
         inputRef.current?.focus();
       }
-    } catch (e: any) {
+    } catch (e: unknown) {
       logger.error("Virhe haettaessa ehdotusta:", e);
       setSuggestionError(true);
     } finally {
@@ -603,7 +812,14 @@ export default function HaastatteluView({
       )}
       {!initialLoading && initialError && (
         <Container maxWidth="md" sx={{ py: 4 }}>
-          <ErrorState message={t("yhteenveto.loadError")} onRetry={aloitaHaastattelu} />
+          <ErrorState
+            message={
+              initialError === "topic_error"
+                ? t("haastattelu.topicError")
+                : t("haastattelu.loadError")
+            }
+            onRetry={resume ? jatkaHaastattelusta : aloitaHaastattelu}
+          />
         </Container>
       )}
       {!initialLoading && initialData && (
@@ -632,8 +848,7 @@ export default function HaastatteluView({
                 }}
               >
                 {messages.map((msg, index) => {
-                  const hasMessage =
-                    typeof msg.viesti === "string" && msg.viesti.trim().length > 0;
+                  const hasMessage = typeof msg.viesti === "string" && msg.viesti.trim().length > 0;
                   const prevMsg = index > 0 ? messages[index - 1] : undefined;
                   const showAssistantHeader =
                     msg.role === "assistant" && (!prevMsg || prevMsg.role !== "assistant");
@@ -679,7 +894,7 @@ export default function HaastatteluView({
                             tabIndex={-1}
                             sx={(theme) => ({
                               mt: 0.5,
-                              ...chatBubbleSxFn("assistant")(theme as any),
+                              ...chatBubbleSxFn("assistant")(theme),
                             })}
                           >
                             <Typography
@@ -731,7 +946,7 @@ export default function HaastatteluView({
                                 py: 0.75,
                                 borderRadius: 1,
                                 maxWidth: { handheld: "85%", desktop: "65%" },
-                                backgroundColor: (theme) => (theme as any).palette.surfaceAlt,
+                                backgroundColor: (theme) => theme.palette.surfaceAlt,
                                 border: "1px dashed red",
                               }}
                             >
@@ -1066,7 +1281,7 @@ export default function HaastatteluView({
                 slotProps={{
                   input: {
                     inputProps: {
-                      maxLength: 4096,
+                      maxLength: MAX_VIESTI_PITUUS,
                       "aria-label": t("haastattelu.inputPlaceholder"),
                     },
                   },

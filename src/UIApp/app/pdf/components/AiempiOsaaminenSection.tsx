@@ -19,50 +19,66 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import type { RaporttiData } from "@ostu/models";
+// biome-ignore-all lint/suspicious/noArrayIndexKey: PDF renderöidään kerran staattisesta datasta, listoja ei järjestetä uudelleen
+
+import type { LocalizedString, RaporttiData } from "@ostu/models";
 import { Text, View } from "@react-pdf/renderer";
-import React from "react";
 import {
-  type MuotoiltuOsaaminenKohta,
-  haeMuotoillutKortit,
-  haeMuotoiltuUlkomaanPeruskoulu,
-  haeMuotoillutUlkomaanOpinnot,
   haeMuotoillutHarrastukset,
-  haeMuotoiltuPeruskoulu,
+  haeMuotoillutKortit,
   haeMuotoillutOpinnot,
+  haeMuotoillutUlkomaanOpinnot,
+  haeMuotoiltuPeruskoulu,
   haeMuotoiltuTyokokemus,
-  TFunc,
+  haeMuotoiltuUlkomaanPeruskoulu,
+  type MuotoiltuOsaaminenKohta,
 } from "~/utils/aiempiOsaaminenFormatter";
+import type { Kaantaja } from "~/utils/ytoFormatter";
 import type { PdfStyles } from "./PdfStyles";
 
 export function AiempiOsaaminenSection({
   data,
   t,
   styles,
+  resolveLocalized,
 }: {
   data: RaporttiData["aiempiOsaaminen"];
-  t: (key: string, opt?: any) => string;
+  t: Kaantaja;
   styles: PdfStyles;
+  resolveLocalized: (value: LocalizedString | null | undefined) => string;
 }) {
-  const { opinnot, opinnotUlkomailla, luvatJaKortit, tyokokemus, vapaaAikaJaHarrastukset } =
-    data as any;
-  const muotoiltuPeruskoulu = haeMuotoiltuPeruskoulu(opinnot?.perusKoulu, t);
+  const {
+    opinnot,
+    opinnotUlkomailla,
+    luvatJaKortit,
+    tyokokemus,
+    vapaaAikaJaHarrastukset,
+    kenttametatiedot,
+  } = data;
+  const muotoiltuPeruskoulu = haeMuotoiltuPeruskoulu(opinnot?.perusKoulu, t, kenttametatiedot);
   const ulkomaanPeruskoulu = haeMuotoiltuUlkomaanPeruskoulu(opinnot?.perusKoulu, t);
-  const muotoillutOpinnot = haeMuotoillutOpinnot(opinnot?.koulutukset ?? [], t);
+  const muotoillutOpinnot = haeMuotoillutOpinnot(opinnot?.koulutukset ?? [], t, kenttametatiedot);
   const ulkomaanOpinnot = haeMuotoillutUlkomaanOpinnot(opinnotUlkomailla, t);
   const muotoiltuTyokokemus = haeMuotoiltuTyokokemus(tyokokemus ?? [], t);
   const muotoillutKortit = haeMuotoillutKortit(luvatJaKortit?.items ?? [], t);
-  const muotoillutHarrastukset = haeMuotoillutHarrastukset(vapaaAikaJaHarrastukset ?? [], t);
+  const muotoillutHarrastukset = haeMuotoillutHarrastukset(
+    vapaaAikaJaHarrastukset ?? [],
+    t,
+    resolveLocalized,
+  );
   const FormattedItem = ({ item, idx }: { item: MuotoiltuOsaaminenKohta; idx: number }) => (
-    <View key={`item-${idx}`} style={{ marginBottom: 2, flexDirection: "row" }}>
+    <View style={{ marginBottom: 2, flexDirection: "row" }}>
       <Text style={{ width: 12, textAlign: "right", marginRight: 4 }}>{idx + 1}.</Text>
       <View style={{ flex: 1 }}>
         <Text>{item.title}</Text>
         {item.lines.map((line, lIdx) => (
-          <Text key={lIdx} style={{ fontSize: 9, color: "#666", marginTop: 1 }}>
+          <Text key={lIdx} style={[styles.smallMuted, { marginTop: 1 }]}>
             {line}
           </Text>
         ))}
+        {item.lahde === "opintopolku" && (
+          <Text style={[styles.smallMuted, { marginTop: 1 }]}>{t("opintopolku.reportSource")}</Text>
+        )}
       </View>
     </View>
   );
@@ -106,7 +122,9 @@ export function AiempiOsaaminenSection({
         <View style={{ marginTop: 8 }}>
           <Text style={styles.smallTitle}>{t("yhteenveto.tyokokemus")}</Text>
           {muotoiltuTyokokemus.length > 0 ? (
-            muotoiltuTyokokemus.map((item, idx) => <FormattedItem key={idx} item={item} idx={idx} />)
+            muotoiltuTyokokemus.map((item, idx) => (
+              <FormattedItem key={idx} item={item} idx={idx} />
+            ))
           ) : (
             <Text>{t("yhteenveto.empty.tyokokemus")}</Text>
           )}
@@ -115,7 +133,9 @@ export function AiempiOsaaminenSection({
         <View style={{ marginTop: 8 }}>
           <Text style={styles.smallTitle}>{t("raporttiPdf.hobbies.title")}</Text>
           {muotoillutHarrastukset.length > 0 ? (
-            muotoillutHarrastukset.map((item, idx) => <FormattedItem key={idx} item={item} idx={idx} />)
+            muotoillutHarrastukset.map((item, idx) => (
+              <FormattedItem key={idx} item={item} idx={idx} />
+            ))
           ) : (
             <Text>{t("raporttiPdf.hobbies.empty")}</Text>
           )}

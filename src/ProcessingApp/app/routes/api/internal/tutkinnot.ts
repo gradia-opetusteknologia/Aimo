@@ -19,61 +19,34 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { type ErrorResponse, Kieli, type TutkinnotResponse } from "@ostu/models";
+import type { ErrorResponse, TutkinnotResponse } from "@ostu/models";
 import { logger } from "@ostu/utils";
-import { EperusteetService, type Lang } from "../../../services/eperusteetService";
+import { createFileRoute } from "@tanstack/react-router";
+import { EperusteetService } from "../../../services/eperusteetService";
 
-export async function loader({ params }: { params: { kieli?: string } }) {
+export const Route = createFileRoute("/api/internal/tutkinnot")({
+  server: { handlers: { GET: () => loader() } },
+});
+
+/**
+ * Listaa kaikki opiskelijalle valittavissa olevat tutkinnot yhdellä haulla.
+ *
+ * Vastaus on kielriippumaton: nimet ja tutkintonimikkeet palautetaan
+ * `LocalizedString`-muodossa (kaikki kielet kerralla), ja UI-kieli
+ * resolvoidaan vasta kutsujapäässä `resolveLocalizedString`-apurilla. Tämän
+ * vuoksi reitti ei tarvitse kieliparametria.
+ */
+async function loader() {
   try {
-    const langParam = (params.kieli || "").toLowerCase();
-
-    const validationResult = Kieli.safeParse(langParam);
-    if (!validationResult.success) {
-      const errorResponse: ErrorResponse = {
-        error: "Kieli ei ole tuettu",
-        available: ["fi", "sv", "en"],
-      };
-      return new Response(JSON.stringify(errorResponse), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    const lang = validationResult.data as Lang;
-
-    try {
-      const data = await EperusteetService.getAllTutkinnot(lang);
-
-      const response: TutkinnotResponse = data;
-
-      return new Response(JSON.stringify(response), {
-        headers: { "Content-Type": "application/json" },
-      });
-    } catch (err: any) {
-      if (err && err.code === "MISSING_LOCALE") {
-        const errorResponse: ErrorResponse = {
-          error: err.message,
-          field: err.field,
-          lang: err.lang,
-          available: err.available,
-        };
-        return new Response(JSON.stringify(errorResponse), {
-          status: 400,
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      const errorResponse: ErrorResponse = {
-        error: "Tietojen lukeminen epäonnistui",
-      };
-      return new Response(JSON.stringify(errorResponse), {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
+    const data = await EperusteetService.getAllTutkinnotLocalized();
+    const response: TutkinnotResponse = data;
+    return new Response(JSON.stringify(response), {
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (error) {
     logger.error("tutkinnot.loader failed:", (error as Error)?.message, error);
     const errorResponse: ErrorResponse = {
-      error: "Internal server error",
+      error: "Tietojen lukeminen epäonnistui",
     };
     return new Response(JSON.stringify(errorResponse), {
       status: 500,

@@ -21,53 +21,52 @@
 
 import { sql } from "drizzle-orm";
 import { database } from "../database/context";
-import { paivitaHaastatteluAktiivisuus } from "./analyticsService";
 
 function onKaytossa() {
   const v = String(process.env.STORE_INTERVIEWS ?? "true").toLowerCase();
   return v === "true" || v === "1" || v === "yes";
 }
 
-export async function tallennaSuunnitelma(threadId: string, suunnitelma: any) {
+/**
+ * Reaaliaikainen haastattelun suunnitelmaosan tallennus. Kirjoitetaan
+ * keskeneräisen istunnon riville `thread_id`:n perusteella. Rivi on luotu
+ * haastattelun aloituksessa (aloitaHaastattelu), joten UPDATE riittää.
+ */
+export async function tallennaSuunnitelma(threadId: string, suunnitelma: unknown) {
   if (!onKaytossa()) return;
   const db = database();
   await db.execute(sql`
-    INSERT INTO "haastattelut" ("thread_id", "suunnitelma")
-    VALUES (${threadId}, ${JSON.stringify(suunnitelma)}::jsonb)
-    ON CONFLICT ("thread_id") DO UPDATE SET
-      "suunnitelma" = EXCLUDED."suunnitelma"
+    UPDATE "istunnon_tila"
+    SET "suunnitelma" = ${JSON.stringify(suunnitelma)}::jsonb,
+        "updated_at" = now()
+    WHERE "thread_id" = ${threadId}
   `);
 }
 
-export async function tallennaHistoria(threadId: string, historia: any) {
+/**
+ * Reaaliaikainen haastattelun keskusteluhistorian tallennus.
+ */
+export async function tallennaHistoria(threadId: string, historia: unknown) {
   if (!onKaytossa()) return;
   const db = database();
   await db.execute(sql`
-    INSERT INTO "haastattelut" ("thread_id", "historia")
-    VALUES (${threadId}, ${JSON.stringify(historia)}::jsonb)
-    ON CONFLICT ("thread_id") DO UPDATE SET
-      "historia" = EXCLUDED."historia"
+    UPDATE "istunnon_tila"
+    SET "historia" = ${JSON.stringify(historia)}::jsonb,
+        "updated_at" = now()
+    WHERE "thread_id" = ${threadId}
   `);
 }
 
-export async function tallennaRaportti(threadId: string, raportti: any) {
-  await paivitaHaastatteluAktiivisuus(threadId);
+/**
+ * Reaaliaikainen tunnistettujen osaamisten tallennus.
+ */
+export async function tallennaTunnistetutOsaamiset(threadId: string, tunnistetut: unknown) {
   if (!onKaytossa()) return;
   const db = database();
   await db.execute(sql`
-    INSERT INTO "haastattelut" ("thread_id", "raportti")
-    VALUES (${threadId}, ${JSON.stringify(raportti)}::jsonb)
-    ON CONFLICT ("thread_id") DO UPDATE SET
-      "raportti" = EXCLUDED."raportti"
-  `);
-}
-
-export async function tallennaRaporttiPdf(threadId: string, pdfBuffer: Buffer) {
-  if (!onKaytossa()) return;
-  const db = database();
-  await db.execute(sql`
-    UPDATE "haastattelut"
-    SET "raportti_pdf" = ${pdfBuffer}
+    UPDATE "istunnon_tila"
+    SET "tunnistetut_osaamiset" = ${JSON.stringify(tunnistetut)}::jsonb,
+        "updated_at" = now()
     WHERE "thread_id" = ${threadId}
   `);
 }

@@ -20,20 +20,22 @@
  */
 
 import { randomUUID } from "node:crypto";
-import type {
-  ErrorResponse,
-  VastaaKysymykseenResponse,
-  Viesti,
-  ViestinTila,
-} from "@ostu/models";
+import type { ErrorResponse, VastaaKysymykseenResponse, Viesti, ViestinTila } from "@ostu/models";
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
+import { authorizeThreadAccess } from "../../../auth/serverAuth";
 import { getCheckpointer } from "../../../langgraph/checkpointer";
 import { getHaastatteluGraph } from "../../../langgraph/graphs/haastattelu";
+import type { AgentinTilaState } from "../../../langgraph/schemas/agentinTila";
 import { retryOnDbTokenExpiry } from "../../../utils/dbTokenRetry";
 
-export async function action({ request }: { request: Request }) {
+export const Route = createFileRoute("/api/internal/aloitaAihe")({
+  server: { handlers: { POST: (ctx) => action(ctx) } },
+});
+
+async function action({ request }: { request: Request }) {
   try {
-    const body = await request.json().catch(() => ({}) as any);
+    const body: { thread_id?: string } = await request.json().catch(() => ({}));
 
     const headerThreadId = request.headers.get("x-thread-id")?.trim();
     const thread_id = headerThreadId || body.thread_id;
@@ -48,10 +50,13 @@ export async function action({ request }: { request: Request }) {
       });
     }
 
+    const access = await authorizeThreadAccess(request, thread_id);
+    if (!access.ok) return access.response;
+
     const { tuple, snapshot } = await retryOnDbTokenExpiry(async () => {
       const cp = getCheckpointer();
       const t = await cp.getTuple({ configurable: { thread_id } });
-      if (!t) return { tuple: null, snapshot: null as any };
+      if (!t) return { tuple: null, snapshot: null };
       const graph = await getHaastatteluGraph();
       const s = await graph.getState({ configurable: { thread_id } });
       return { tuple: t, snapshot: s };
@@ -67,25 +72,23 @@ export async function action({ request }: { request: Request }) {
       });
     }
 
-    const values = (snapshot as any)?.values ?? {};
-    const aiheet = Array.isArray(values.aiheet) ? (values.aiheet as any[]) : [];
-    const history: any[] = Array.isArray(values.keskusteluHistoria)
-      ? (values.keskusteluHistoria as any[])
-      : [];
+    const values: Partial<AgentinTilaState> = snapshot?.values ?? {};
+    const aiheet = Array.isArray(values.aiheet) ? values.aiheet : [];
+    const history = Array.isArray(values.keskusteluHistoria) ? values.keskusteluHistoria : [];
 
     let nextIndex = 0;
     if (aiheet.length > 0) {
-      nextIndex = aiheet.findIndex((a: any) => {
+      nextIndex = aiheet.findIndex((a) => {
         const name = String(a?.nimi ?? "").trim();
         if (!name) return false;
-        return !history.some((m: any) => String(m?.aihe || "").trim() === name);
+        return !history.some((m) => String(m?.aihe || "").trim() === name);
       });
       if (nextIndex === -1) {
         nextIndex = aiheet.length;
       }
     }
 
-    let update2: any;
+    let update2: AgentinTilaState;
     try {
       update2 = await retryOnDbTokenExpiry(
         async () =>
@@ -101,9 +104,9 @@ export async function action({ request }: { request: Request }) {
               kayttajanKysymysKetjuPituus: 0,
               paatasonKysymyslaskuri: 0,
 
-              viimeisinIntentti: "" as any,
+              viimeisinIntentti: "",
               viimeisinAnalyysi: "",
-            } as any,
+            },
             { configurable: { thread_id } },
           ),
       );
@@ -122,9 +125,9 @@ export async function action({ request }: { request: Request }) {
     const hist = Array.isArray(update2.keskusteluHistoria) ? update2.keskusteluHistoria : [];
     const lastEntry = hist[hist.length - 1];
 
-    const replyAihe = String((lastEntry as any)?.aihe || "");
+    const replyAihe = String(lastEntry?.aihe || "");
 
-    const statusStr = String((lastEntry as any)?.status ?? "");
+    const statusStr = String(lastEntry?.status ?? "");
     const status: ViestinTila | undefined = [
       "jatka",
       "uusi_aihe",

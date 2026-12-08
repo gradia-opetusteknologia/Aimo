@@ -20,7 +20,9 @@
  */
 
 import { z } from "zod";
-import { Kieli } from "./language";
+import { Kenttametatiedot } from "./esitiedot";
+import { Kieli, LocalizedString } from "./language";
+import { Osaamisala } from "./tutkinnot";
 
 export const LiittyyTutkintoon = z.enum(["liittyy", "saattaa_liittya", "ei_liity"]);
 export type LiittyyTutkintoon = z.infer<typeof LiittyyTutkintoon>;
@@ -41,15 +43,19 @@ export const TutkinnonAste = z.enum([
 export type TutkinnonAste = z.infer<typeof TutkinnonAste>;
 export const SuorituksenOsuus = z.enum(["alle_puolet", "noin_puolet", "yli_puolet"]);
 export type SuorituksenOsuus = z.infer<typeof SuorituksenOsuus>;
+// Kelvoton arvo raportoidaan `ctx.addIssue`:lla eikä heittämällä: `.transform`in
+// sisältä heitetty poikkeus karkaisi `safeParse`n ohi kutsujalle asti, jolloin
+// rajapinnat eivät saisi virheestä kenttäpolkua vaan geneerisen 500:n.
 const Vuosi = z
   .union([z.string(), z.number()])
   .nullable()
   .optional()
-  .transform((val) => {
+  .transform((val, ctx) => {
     if (val === null || val === undefined || val === "") return null;
     const num = Number(val);
-    if (isNaN(num) || !Number.isInteger(num)) {
-      throw new Error("year must be a valid integer");
+    if (Number.isNaN(num) || !Number.isInteger(num)) {
+      ctx.addIssue({ code: "custom", message: "year must be a valid integer" });
+      return z.NEVER;
     }
     return num as number;
   });
@@ -57,18 +63,26 @@ const Kuukausi = z
   .union([z.string(), z.number()])
   .nullable()
   .optional()
-  .transform((val) => {
+  .transform((val, ctx) => {
     if (val === null || val === undefined || val === "") return null;
     const num = Number(val);
-    if (isNaN(num) || !Number.isInteger(num) || num < 1 || num > 12) {
-      throw new Error("month must be an integer between 1 and 12");
+    if (Number.isNaN(num) || !Number.isInteger(num) || num < 1 || num > 12) {
+      ctx.addIssue({ code: "custom", message: "month must be an integer between 1 and 12" });
+      return z.NEVER;
     }
     return num as number;
   });
+/**
+ * Esitietolomakkeen vapaatekstikentän enimmäispituus merkkeinä. Sama raja on
+ * käyttöliittymän syötekentissä; palvelin hylkää pidemmät, koska profiili
+ * kulkee sellaisenaan kielimallikehotteisiin ja raporttiin.
+ */
+export const MAX_ESITIETO_TEKSTIN_PITUUS = 1024;
+const EsitietoTeksti = z.string().max(MAX_ESITIETO_TEKSTIN_PITUUS);
 export const AmmatillinenKoulutus = z
   .object({
     tyyppi: z.literal("ammatillinenKoulutus"),
-    tutkintoTaiPaaine: z.string(),
+    tutkintoTaiPaaine: EsitietoTeksti,
     ammattiTutkinnonAste: TutkinnonAste,
     valmistui: z.boolean(),
     valmistumisvuosi: Vuosi,
@@ -76,6 +90,28 @@ export const AmmatillinenKoulutus = z
     lopettamisvuosi: Vuosi,
     suorituksenOsuus: SuorituksenOsuus.nullable().optional(),
     liittyyTutkintoon: LiittyyTutkintoon.optional().default("ei_liity"),
+    /**
+     * Opiskelijan valitsema osaamisala kun tutkinto sisältää osaamisaloja,
+     * tai Oma opintopolku -datasta tunnistettu osaamisala. Kenttä on
+     * **valinnainen**, jolloin sama skeema kattaa kolme tilaa:
+     *
+     * 1. **Tutkinto ilman osaamisaloja** (esim. liiketoiminnan
+     *    perustutkinto OPH-4394-2023, jossa `osaamisalat: []`). Kenttä
+     *    jätetään asettamatta.
+     * 2. **Tutkinto osaamisaloilla, mutta opiskelija valinnut "Ei vielä
+     *    valittu"**. Kenttä jätetään asettamatta.
+     * 3. **Opiskelija valinnut tietyn osaamisalan** tai Koski-tunnistus
+     *    täyttänyt esivalinnan. Kenttä sisältää `Osaamisala`-
+     *    rakenteen, jonka `koodiarvo` on Opetushallituksen
+     *    Koodistopalvelun `osaamisala`-koodiston koodiarvo (esim. `"1797"`)
+     *    ja `nimi` `LocalizedString`-muodossa.
+     *
+     * Tiloja 1 ja 2 ei tällä tasolla eroteta — erotus tehdään ePerusteet-
+     * perusteen `osaamisalat`-listan tyhjyydestä (case 1) tai siitä, että
+     * käyttäjä on käyttöliittymässä eksplisiittisesti valinnut "Ei vielä
+     * valittu" (case 2).
+     */
+    osaamisala: Osaamisala.optional(),
   })
   .strict()
   .superRefine((data, ctx) => {
@@ -108,7 +144,7 @@ export type AmmatillinenKoulutus = z.infer<typeof AmmatillinenKoulutus>;
 export const LukioKoulutus = z
   .object({
     tyyppi: z.literal("lukio"),
-    tutkintoTaiPaaine: z.string(),
+    tutkintoTaiPaaine: EsitietoTeksti,
     valmistui: z.boolean(),
     valmistumisvuosi: Vuosi,
     aloittamisvuosi: Vuosi,
@@ -149,7 +185,7 @@ export type OpintojenTavoite = z.infer<typeof OpintojenTavoite>;
 export const AmmattikorkeakouluKoulutus = z
   .object({
     tyyppi: z.literal("ammattikorkeakoulu"),
-    tutkintoTaiPaaine: z.string(),
+    tutkintoTaiPaaine: EsitietoTeksti,
     opintojenTavoite: OpintojenTavoite.optional().default("tutkinto"),
     valmistui: z.boolean(),
     valmistumisvuosi: Vuosi,
@@ -206,7 +242,8 @@ export type AmmattikorkeakouluKoulutus = z.infer<typeof AmmattikorkeakouluKoulut
 export const YliopistoKoulutus = z
   .object({
     tyyppi: z.literal("yliopisto"),
-    tutkintoTaiPaaine: z.string(),
+    tutkintoTaiPaaine: EsitietoTeksti,
+    opintojenTavoite: OpintojenTavoite.optional().default("tutkinto"),
     valmistui: z.boolean(),
     valmistumisvuosi: Vuosi,
     aloittamisvuosi: Vuosi,
@@ -216,6 +253,23 @@ export const YliopistoKoulutus = z
   })
   .strict()
   .superRefine((data, ctx) => {
+    if (data.opintojenTavoite === "kurssit") {
+      if (data.aloittamisvuosi == null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["aloittamisvuosi"],
+          message: "aloittamisvuosi is required for kurssit",
+        });
+      }
+      if (data.lopettamisvuosi == null) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["lopettamisvuosi"],
+          message: "lopettamisvuosi is required for kurssit",
+        });
+      }
+      return;
+    }
     if (data.valmistui) {
       if (data.valmistumisvuosi == null) {
         ctx.addIssue({
@@ -245,7 +299,7 @@ export type YliopistoKoulutus = z.infer<typeof YliopistoKoulutus>;
 export const MuuKoulutus = z
   .object({
     tyyppi: z.literal("muu"),
-    kuvaus: z.string(),
+    kuvaus: EsitietoTeksti,
     liittyyTutkintoon: LiittyyTutkintoon.optional().default("ei_liity"),
   })
   .strict();
@@ -291,7 +345,7 @@ export type LuvatJaKortit = z.infer<typeof LuvatJaKortit>;
 export const LuvatJaKortitItem = z
   .object({
     id: LuvatJaKortit,
-    kuvaus: z.string().optional(),
+    kuvaus: EsitietoTeksti.optional(),
   })
   .strict()
   .superRefine((data, ctx) => {
@@ -324,7 +378,7 @@ export type UlkomaanOpintoTyyppi = z.infer<typeof UlkomaanOpintoTyyppi>;
 export const UlkomaanOpinto = z
   .object({
     tyyppi: UlkomaanOpintoTyyppi,
-    kuvaus: z.string(),
+    kuvaus: EsitietoTeksti,
   })
   .strict();
 export type UlkomaanOpinto = z.infer<typeof UlkomaanOpinto>;
@@ -341,7 +395,8 @@ export const OpinnotUlkomailla = z
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["opinnot"],
-          message: "Ulkomailla suoritettuja opintoja pitää olla vähintään yksi, kun suorittanut on true",
+          message:
+            "Ulkomailla suoritettuja opintoja pitää olla vähintään yksi, kun suorittanut on true",
         });
       }
     }
@@ -359,8 +414,8 @@ export const Tyoaikamuoto = z.enum(["kokoaikainen", "osa_aikainen"]);
 export type Tyoaikamuoto = z.infer<typeof Tyoaikamuoto>;
 export const OpiskelijaTyokokemus = z
   .object({
-    tehtava: z.string(),
-    tyonantaja: z.string(),
+    tehtava: EsitietoTeksti,
+    tyonantaja: EsitietoTeksti,
     alkuKuukausi: Kuukausi,
     alkuVuosi: Vuosi,
     loppuKuukausi: Kuukausi,
@@ -418,26 +473,142 @@ export const OpiskelijaOpinnot = z
   })
   .strict();
 export type OpiskelijaOpinnot = z.infer<typeof OpiskelijaOpinnot>;
+
+// --- YTO-sääntömoottorin lähdedata (OPH-3887-2026 liitteet 1–4) -----------
+
+/** Laajuuden yksikkö YTO-lähdesuorituksessa (Koski `opintojenlaajuusyksikko`). */
+export const YtoLaajuusYksikko = z.enum(["op", "osp", "kurssi", "muu"]);
+export type YtoLaajuusYksikko = z.infer<typeof YtoLaajuusYksikko>;
+
+/**
+ * Yhden Koski-osasuorituksen kentät YTO-sääntömoottoria varten. Sama
+ * kenttäjoukko kelpaa sekä ylätasolle (lukion oppiaine / ammatillisen
+ * tutkinnon osa) että alatasolle (lukion moduuli / YTO:n osa-alue).
+ */
+const ytoSuoritusKentat = {
+  /** Koodiarvo, esim. `AI`, `ÄI1`, `MAY1`, `YH1`, `VVAI22`, `MLFK`. */
+  koodi: z.string().nullable().optional(),
+  /** Koodiston URI, esim. `moduulikoodistolops2021`, `ammatillisenoppiaineet`. */
+  koodisto: z.string().nullable().optional(),
+  nimi: z.string().nullable().optional(),
+  laajuus: z.number().nullable().optional(),
+  laajuusYksikko: YtoLaajuusYksikko.optional(),
+  /** Koskin `koulutusmoduuli.pakollinen`. Ks. `lukio.ts`: ei luotettava YTO-osa-alueilla. */
+  pakollinen: z.boolean().nullable().optional(),
+  /** Arvosanan koodiarvo, esim. `8` tai `S`. Tarvitaan mm. OP2:n numeerisuuteen. */
+  arvosana: z.string().nullable().optional(),
+  hyvaksytty: z.boolean().nullable().optional(),
+  /** Kielivalikoiman koodiarvo (`SV`, `EN`, `FI`, ...) kieliaineilla. */
+  kieli: z.string().nullable().optional(),
+  /** Matematiikan oppimäärä: `MAA` (pitkä) tai `MAB` (lyhyt). */
+  oppimaara: z.string().nullable().optional(),
+} as const;
+
+export const YtoSuoritusRivi = z.object({ ...ytoSuoritusKentat }).strict();
+export type YtoSuoritusRivi = z.infer<typeof YtoSuoritusRivi>;
+
+/** Ylätason suoritus alasuorituksineen (oppiaine → moduulit, tutkinnon osa → osa-alueet). */
+export const YtoSuoritusRyhma = z
+  .object({ ...ytoSuoritusKentat, osat: z.array(YtoSuoritusRivi).optional() })
+  .strict();
+export type YtoSuoritusRyhma = z.infer<typeof YtoSuoritusRyhma>;
+
+export const YtoLahdeTyyppi = z.enum(["lukio", "ammatillinen_pt"]);
+export type YtoLahdeTyyppi = z.infer<typeof YtoLahdeTyyppi>;
+
+/**
+ * Yksi YTO-tunnistuksen lähdeopiskeluoikeus (lukio tai aiempi ammatillinen
+ * perustutkinto) Oma opintopolku -tuonnista.
+ *
+ * Kenttä asuu **profiilin juuressa** eikä `opinnot.koulutukset[]`-rivillä,
+ * vaikka data koskee samoja opintoja. Syyt:
+ *
+ * 1. Esitietolomakkeen lukio-/ammattinäkymät rakentavat koulutusrivit uudelleen
+ *    lomakkeen kentistä, jolloin rivikohtaiset lisäkentät katoaisivat.
+ * 2. Profiili serialisoidaan sellaisenaan LLM-kehotteisiin (mm. raportin
+ *    yksikköarviot, jotka ajetaan kymmeniä kertoja). Täysi lukion suoritusluettelo
+ *    on satoja rivejä, joten se karsitaan kehotteista `ilmanYtoLahteita`:lla.
+ * 3. `RaporttiAiempiOsaaminen` poimii vain `opinnot`-haaran, joten juuritason
+ *    kenttä ei myöskään vuoda tallennettuun raportti-JSONiin.
+ *
+ * Asetetaan **vain** Koski-parserissa (`koskiParser.ts`), joten kentän olemassaolo
+ * on samalla todiste siitä, että YTO-arviointi perustuu varmennettuun
+ * Opintopolku-dataan (FR: "YTO-osuus vain Opintopolku-linkillä").
+ */
+export const YtoLahde = z
+  .object({
+    tyyppi: YtoLahdeTyyppi,
+    nimi: z.string().nullable().optional(),
+    /** Lähdeperusteen diaarinumero, esim. `OPH-2263-2019` tai `47/011/2014`. */
+    diaarinumero: z.string().nullable().optional(),
+    koulutuskoodi: z.string().nullable().optional(),
+    valmistui: z.boolean(),
+    valmistumisvuosi: Vuosi,
+    aloittamisvuosi: Vuosi,
+    suoritukset: z.array(YtoSuoritusRyhma),
+  })
+  .strict();
+export type YtoLahde = z.infer<typeof YtoLahde>;
+
 export const OpiskelijaProfiili = z
   .object({
     opinnot: OpiskelijaOpinnot,
     opinnotUlkomailla: OpinnotUlkomailla,
     luvatJaKortit: OpiskelijaLuvatJaKortit,
     tyokokemus: z.array(OpiskelijaTyokokemus),
+    /**
+     * Per-kenttä alkuperämetatieto. Asetetaan Oma
+     * opintopolku -tuonnissa esitäytetyille kentille; käsin täytetyille
+     * kentille jätetään asettamatta (tulkitaan `lahde = "kayttaja"`).
+     */
+    kenttametatiedot: Kenttametatiedot.optional(),
+    /** YTO-sääntömoottorin lähdedata Oma opintopolku -tuonnista (ks. {@link YtoLahde}). */
+    ytoLahteet: z.array(YtoLahde).optional(),
+    /**
+     * Oma opintopolku -tuonnin ajankohta ISO-aikaleimana. Asetetaan vain
+     * `koskiParser`issa tuontihetkellä.
+     *
+     * Kenttä on olemassa esitietojen muistamista varten: kun aiemman kyselyn
+     * tiedot esitäytetään uuteen kyselyyn, Opintopolku-data voi olla kuukausia
+     * vanhaa. Aimo ei hae sitä automaattisesti uudelleen eikä mitätöi sitä,
+     * vaan näyttää hakupäivän ja jättää ajantasaisuuden opiskelijan vastuulle.
+     *
+     * Valinnainen, jotta ennen kentän käyttöönottoa tallennetut profiilit
+     * läpäisevät edelleen `.strict()`-validoinnin.
+     */
+    opintopolkuHaettuAt: z.string().datetime().optional(),
+    /**
+     * Opiskelijan vastaus kysymykseen "Onko sinulla työkokemusta?".
+     *
+     * Vastausta ei voi päätellä `tyokokemus`-taulukosta: tyhjä taulukko
+     * tarkoittaa yhtä hyvin "ei työkokemusta" kuin "ei vielä vastattu".
+     * Ilman omaa kenttää "Ei"-vastaus katoaisi tallennuksessa, ja luonnoksesta
+     * jatkava tai esitiedoillaan esitäytetty opiskelija joutuisi vastaamaan
+     * uudelleen.
+     *
+     * Valinnainen, jotta ennen kentän käyttöönottoa tallennetut profiilit
+     * läpäisevät edelleen `.strict()`-validoinnin.
+     */
+    onTyokokemusta: z.boolean().optional(),
   })
   .strict();
 export type OpiskelijaProfiili = z.infer<typeof OpiskelijaProfiili>;
 export type OpiskelijaProfiiliInput = z.input<typeof OpiskelijaProfiili>;
+
+/**
+ * Profiilin karsittu kopio LLM-kehotteita varten: `ytoLahteet` on kone-
+ * luettavaa sääntödataa (satoja moduulirivejä), josta ei ole hyötyä LLM:lle ja
+ * joka kasvattaisi jokaisen kehotteen kokoa merkittävästi. Käytä tätä aina, kun
+ * profiili serialisoidaan kehotteeseen tai lähetetään LLM:n muokattavaksi.
+ */
+export function ilmanYtoLahteita<T>(profiili: T): T {
+  if (!profiili || typeof profiili !== "object") return profiili;
+  const { ytoLahteet: _ytoLahteet, ...rest } = profiili as Record<string, unknown>;
+  return rest as T;
+}
 export const ViestinRooli = z.enum(["user", "assistant", "system"]);
 export type ViestinRooli = z.infer<typeof ViestinRooli>;
-export const ViestinTila = z.enum([
-  "jatka",
-  "uusi_aihe",
-  "loppu",
-  "virhe",
-  "vastaus",
-  "lisatieto",
-]);
+export const ViestinTila = z.enum(["jatka", "uusi_aihe", "loppu", "virhe", "vastaus", "lisatieto"]);
 export type ViestinTila = z.infer<typeof ViestinTila>;
 export const Viesti = z
   .object({
@@ -482,9 +653,13 @@ export const SeuraavaToiminto = z.enum([
 export type SeuraavaToiminto = z.infer<typeof SeuraavaToiminto>;
 export const VastauksenAnalyysi = z
   .object({
-    intentio: VastauksenIntentio,
-    analyysi: z.string(),
+    // Diagnostiset kentät (LLM:n sisäinen päättely). Valinnaisia, koska UIApp
+    // poistaa ne palvelimella kun apuväline `HELPER_SHOW_ANSWER_ANALYSIS` on
+    // pois päältä, jottei sisäistä päättelyä välitetä selaimeen.
+    intentio: VastauksenIntentio.optional(),
+    analyysi: z.string().optional(),
     aihe: z.string().optional(),
+    // Käyttöliittymän ohjauslogiikka tarvitsee tämän lipun tilasta riippumatta.
     seuraavaToiminto: SeuraavaToiminto.optional(),
   })
   .strict();
@@ -493,7 +668,31 @@ export const AloitaHaastatteluRequest = z
   .object({
     thread_id: z.string().optional(),
     kieli: Kieli,
-    tutkinto_id: z.string(),
+    /**
+     * Valitun profiilin surrogaattitunniste (numeerinen merkkijonona).
+     * Ratkaisee käytettävän tutkintokonfiguraation (peruste + TOTSU + karsinta).
+     */
+    profiili_id: z.string(),
+    /**
+     * Opiskelijan valitseman osaamisalan koodiarvo (`osaamisala`-koodisto,
+     * esim. `"1797"`).
+     *
+     * - **Asetettu**: opiskelija valitsi tietyn osaamisalan. LangGraph-noodit
+     *   (suunnitelma, kysymyksenmuodostus, raportti) rajaavat ja
+     *   personoivat sisällön valitun osaamisalan mukaan.
+     * - **`undefined`**: tutkinnolla ei ole osaamisaloja TAI opiskelija
+     *   valitsi "Ei vielä valittu". LangGraph käyttää vain
+     *   yhteisiä pakollisia osia eikä lisää osaamisalakontekstia.
+     */
+    osaamisala_koodi: z.string().optional(),
+    /**
+     * Opiskelijan valitseman tutkintonimikkeen koodiarvo
+     * (`tutkintonimikkeet`-koodisto). Valinnainen: asetetaan vain kun tutkinnolla
+     * on tarjolla tutkintonimikkeitä ja opiskelija on valinnut jonkin niistä.
+     * Sisältösuodatus tehdään edelleen `osaamisala_koodi`-kentän kautta (nimike
+     * vain ajaa osaamisalavalinnan); nimike kulkee raporttiin näytettäväksi.
+     */
+    tutkintonimike_koodi: z.string().optional(),
     opiskelijaProfiili: OpiskelijaProfiili,
   })
   .strict();
@@ -510,13 +709,20 @@ export const AloitaHaastatteluResponse = z
   })
   .strict();
 export type AloitaHaastatteluResponse = z.infer<typeof AloitaHaastatteluResponse>;
+/**
+ * Opiskelijan haastatteluviestin enimmäispituus merkkeinä. Sama raja on
+ * käyttöliittymän syötekentässä; palvelin hylkää pidemmät viestit, jottei
+ * kielimallille voi lähettää rajattoman pitkää syötettä ohi käyttöliittymän.
+ */
+export const MAX_VIESTI_PITUUS = 4096;
+
 export const VastaaKysymykseenRequest = z
   .object({
     thread_id: z.string().optional(),
     viesti: z.union([
-      z.string(),
+      z.string().max(MAX_VIESTI_PITUUS),
       z.object({
-        viesti: z.string(),
+        viesti: z.string().max(MAX_VIESTI_PITUUS),
       }),
     ]),
   })
@@ -540,18 +746,43 @@ export type OsaamisTaso = z.infer<typeof OsaamisTaso>;
 export const RaporttiTutkinto = z
   .object({
     id: z.string(),
-    nimi: z.string(),
+    nimi: LocalizedString,
     laajuus: z.number(),
     laajuusYksikko: z.string(),
-    tutkintoNimike: z.string(),
+    tutkintoNimike: LocalizedString,
+    /**
+     * Opiskelijan valitseman osaamisalan lokalisoitu nimi, kun
+     * tutkinnolla on osaamisaloja ja opiskelija on valinnut jonkin niistä.
+     * Puuttuu, jos tutkinnolla ei ole osaamisaloja tai osaamisalaa ei ole
+     * valittu ("Ei vielä valittu"). Jälkimmäisessä tapauksessa
+     * {@link RaporttiTutkinto.osaamisalaEiValittu} on `true`.
+     * Vanhat tallennetut raportit eivät sisällä kenttää.
+     */
+    osaamisala: LocalizedString.optional(),
+    /**
+     * `true` kun tutkinnolla **on** osaamisaloja mutta opiskelija valitsi
+     * "Ei vielä valittu". Raportti merkitsee tällöin valinnan puuttumisen ja
+     * kertoo, että näkyvissä ovat kaikkien osaamisalojen pakolliset tutkinnon
+     * osat. Erillinen lippu tarvitaan, koska pelkkä puuttuva `osaamisala` ei
+     * erota tätä osaamisalattomasta tutkinnosta — kannassa ja agentin tilassa
+     * molemmat ovat `null`.
+     * Puuttuu vanhoista tallennetuista raporteista.
+     */
+    osaamisalaEiValittu: z.boolean().optional(),
+    /**
+     * Opiskelijan valitseman tutkintonimikkeen lokalisoitu nimi, kun
+     * tutkinnolla on tarjolla tutkintonimikkeitä ja opiskelija on valinnut
+     * jonkin niistä. Puuttuu muutoin (ja vanhoista tallennetuista raporteista).
+     */
+    valittuTutkintonimike: LocalizedString.optional(),
   })
   .strict();
 export type RaporttiTutkinto = z.infer<typeof RaporttiTutkinto>;
 export const VapaaAjanOsaaminen = z
   .object({
-    nimi: z.string(),
+    nimi: LocalizedString,
     vuodet: z.number().int().nullable().optional(),
-    lisatiedot: z.array(z.string()).optional(),
+    lisatiedot: z.array(LocalizedString).optional(),
   })
   .strict();
 export type VapaaAjanOsaaminen = z.infer<typeof VapaaAjanOsaaminen>;
@@ -562,24 +793,79 @@ export const RaporttiAiempiOsaaminen = z
     luvatJaKortit: OpiskelijaLuvatJaKortit,
     tyokokemus: z.array(OpiskelijaTyokokemus),
     vapaaAikaJaHarrastukset: z.array(VapaaAjanOsaaminen),
+    /**
+     * Per-kenttä alkuperämetatieto. Kuljetetaan profiilista raportin
+     * koostamiseen, jotta Oma opintopolku -lähteiset rivit voidaan merkitä
+     * *"Lähde: Oma opintopolku"*.
+     */
+    kenttametatiedot: Kenttametatiedot.optional(),
   })
   .strict();
 export type RaporttiAiempiOsaaminen = z.infer<typeof RaporttiAiempiOsaaminen>;
+/**
+ * Tutkinnon osan LLM-analyysi kategorioittain eriteltynä. Jokainen kategoria on
+ * `LocalizedString`, jossa on vain perustelun teksti (ilman "Kategoria:"-etuliitettä) —
+ * kategorian otsikko tulee käännöksistä (i18n) renderöintihetkellä. Kategoria jätetään
+ * pois, jos kyseiselle osa-alueelle ei löydy perusteltua yhteyttä tutkinnon osaan.
+ */
+export const RaporttiUnitAnalyysi = z
+  .object({
+    tyokokemus: LocalizedString.optional(),
+    opinnot: LocalizedString.optional(),
+    harrastukset: LocalizedString.optional(),
+  })
+  .strict();
+export type RaporttiUnitAnalyysi = z.infer<typeof RaporttiUnitAnalyysi>;
+/**
+ * Yhteisen tutkinnon osan osa-alue raportilla (esim. "Viestintä ja vuorovaikutus
+ * äidinkielellä, 4 osp"). Osa-alueet arvioidaan sääntöpohjaisesti
+ * OPH-3887-2026:n liitteistä, joten ne eivät ole `unit`-solmuja: ne eivät saa
+ * omaa LLM-analyysiä eivätkä kasvata raportin tutkinnon osien lukumääriä.
+ */
+export const RaporttiOsaAlue = z
+  .object({
+    /** Sääntötaulukon tunniste, esim. `VV_AI`. Vakaa avain testeille ja lokitukselle. */
+    id: z.string(),
+    nimi: LocalizedString,
+    /** Osa-alueen laajuus kohdetutkinnossa (osp). */
+    laajuus: z.number().nullable().optional(),
+    taso: OsaamisTaso,
+    /**
+     * OPH-liitteiden "Osaamisen vastaavuus puuttuu …" -merkintä: osaaminen
+     * vastaa muuten kohdetutkinnon tavoitteita, mutta osa tavoitteista jää
+     * täydennettäväksi. Raportilla tähti kahden pallon perässä.
+     */
+    taydennysMerkinta: z.boolean().optional(),
+    /** Lyhyt sääntöperustelu (esim. "Lukio-opinnot, OPH-2263-2019: 12/8 op"). */
+    peruste: LocalizedString.optional(),
+  })
+  .strict();
+export type RaporttiOsaAlue = z.infer<typeof RaporttiOsaAlue>;
 export type RaporttiOsaaminenKohtaUnitType = {
   type: "unit";
-  nimi: string;
+  nimi: LocalizedString;
   tutkinnonOsaId?: number | null;
   laajuus?: number | null;
   taso: OsaamisTaso;
-  analyysi?: string;
+  analyysi?: RaporttiUnitAnalyysi;
+  /** Yhteisten tutkinnon osien sääntöpohjainen osa-aluejaottelu (FR: YTO-raportti). */
+  osaAlueet?: RaporttiOsaAlue[];
+  /** true, kun vähintään yksi osa-alue on merkitty täydennettäväksi (tähti). */
+  taydennysMerkinta?: boolean;
 };
 export type RaporttiOsaaminenKohtaGroupType = {
   type: "group";
-  nimi: string | null;
+  nimi: LocalizedString | null;
   laajuusMin?: number | null;
   laajuusMax?: number | null;
   kuvaus?: string;
   osat?: RaporttiOsaaminenKohtaType[];
+  /**
+   * Yhteisten tutkinnon osien ryhmä, jonka yhtäkään osaa ei tunnistettu.
+   * Raportti näyttää ryhmän kohdalla huomautuksen, että YTO-osaamista
+   * tunnistetaan vain Oma Opintopolku -palvelusta tuoduista tiedoista.
+   */
+  ytoTunnistamatta?: boolean;
 };
 export type RaporttiOsaaminenKohtaType =
   | RaporttiOsaaminenKohtaUnitType
@@ -589,29 +875,62 @@ export const RaporttiOsaaminenKohta: z.ZodType<RaporttiOsaaminenKohtaType> = z.l
     z
       .object({
         type: z.literal("unit"),
-        nimi: z.string(),
+        nimi: LocalizedString,
         tutkinnonOsaId: z.number().nullable().optional(),
         laajuus: z.number().nullable().optional(),
         taso: OsaamisTaso,
-        analyysi: z.string().optional(),
+        analyysi: RaporttiUnitAnalyysi.optional(),
+        osaAlueet: z.array(RaporttiOsaAlue).optional(),
+        taydennysMerkinta: z.boolean().optional(),
       })
       .strict(),
     z
       .object({
         type: z.literal("group"),
-        nimi: z.string().nullable(),
+        nimi: LocalizedString.nullable(),
         laajuusMin: z.number().nullable().optional(),
         laajuusMax: z.number().nullable().optional(),
         kuvaus: z.string().optional(),
         osat: z.array(RaporttiOsaaminenKohta).optional(),
+        ytoTunnistamatta: z.boolean().optional(),
       })
       .strict(),
   ]),
 );
 export type RaporttiOsaaminenKohta = z.infer<typeof RaporttiOsaaminenKohta>;
+/**
+ * Yhteisten tutkinnon osien sääntöpohjaisen arvioinnin metatieto raportille:
+ * mistä lähteistä tunnistus tehtiin ja mitä OPH-vastaavuusmatriisia sovellettiin.
+ * Näytetään raportilla, jotta lukija näkee perusteen (diaarinumero) vuosiluvun
+ * lisäksi ja tähtimerkinnän selityksen.
+ */
+export const RaporttiYtoTiedot = z
+  .object({
+    /** Sovelletut OPH-3887-2026:n liitteet, esim. `["liite1", "liite3"]`. */
+    matriisit: z.array(z.string()).optional(),
+    /** Kohdetutkinnon YTO-rakenteen kausi: `2026` = 1.8.2026 alkaen. */
+    kohdeKausi: z.enum(["2026", "2018"]).optional(),
+    lahteet: z
+      .array(
+        z
+          .object({
+            tyyppi: YtoLahdeTyyppi,
+            nimi: z.string().optional(),
+            diaarinumero: z.string().optional(),
+            vuosi: z.number().int().nullable().optional(),
+            valmistui: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .optional(),
+    /** true, kun raportilla on vähintään yksi tähdellä merkitty osa-alue. */
+    taydennysMerkintoja: z.boolean().optional(),
+  })
+  .strict();
+export type RaporttiYtoTiedot = z.infer<typeof RaporttiYtoTiedot>;
 export const RaporttiData = z
   .object({
-    yhteenveto: z.string(),
+    yhteenveto: LocalizedString,
     aiempiOsaaminen: RaporttiAiempiOsaaminen,
     osaaminenSuhteessaTutkintoon: z.object({
       tasot: z
@@ -629,6 +948,8 @@ export const RaporttiData = z
         })
         .optional(),
       rakenne: RaporttiOsaaminenKohta.optional(),
+      /** Yhteisten tutkinnon osien sääntöarvioinnin metatieto (ks. {@link RaporttiYtoTiedot}). */
+      yto: RaporttiYtoTiedot.optional(),
     }),
   })
   .strict();
@@ -637,8 +958,43 @@ export const RaporttiResponse = z
   .object({
     tutkinto: RaporttiTutkinto,
     raportti: z.union([z.string(), RaporttiData]).nullable(),
+    /**
+     * Haastattelun (ja siten raportin LLM-osien) alkuperäinen kieli. Käytetään
+     * ensisijaisena fallback-kielenä (ennen suomea), kun PDF generoidaan
+     * toiselle kielelle eikä ePerusteet tarjoa käännöstä kentälle, sekä
+     * raportin web-näkymässä silloin, kun `LocalizedString`-arvoa ei ole
+     * käyttöliittymän nykyisellä kielellä.
+     */
+    alkuperainenKieli: Kieli,
   })
   .strict();
 export type RaporttiResponse = z.infer<typeof RaporttiResponse>;
 export const HaastatteluHistoriaResponse = z.array(Viesti);
 export type HaastatteluHistoriaResponse = z.infer<typeof HaastatteluHistoriaResponse>;
+
+/**
+ * Keskeneräisen haastattelun jatkamisen tila (resume). Palautetaan
+ * `GET /api/internal/haastatteluHistoria` -reitiltä, jotta käyttöliittymä voi
+ * palauttaa koko aiemman keskustelun ja jatkaa samasta LangGraph-säikeestä:
+ *  - `historia`: näytettävä keskustelu (piilotetut viestit suodatettu pois),
+ *  - `aiheet`: haastattelun aiheet etenemispalkin palautusta varten,
+ *  - `paattynyt`: tosi, jos haastattelu on jo päättynyt (`status === "loppu"`).
+ */
+export const HaastatteluJatkoResponse = z
+  .object({
+    historia: z.array(Viesti),
+    aiheet: z.array(z.object({ nimi: z.string() })),
+    paattynyt: z.boolean(),
+    /**
+     * Checkpointin tämänhetkinen keskustelun tila. Käyttöliittymä tarvitsee tätä
+     * tunnistaakseen tilanteen, jossa aihe on juuri kuitattu valmiiksi
+     * (`keskustelunTila === "uusi_aihe"` ja viimeinen viesti on assistentin
+     * `jatka`-kuittaus) mutta seuraavan aiheen ensimmäistä kysymystä ei vielä
+     * ehditty generoida — esim. sivu ladattiin uudelleen `aloitaAihe`-kutsun ja
+     * sen valmistumisen välissä. Tällöin näkymä voi jatkaa aihesiirtymän
+     * automaattisesti sen sijaan että jäisi näyttämään kuittausta ilman kysymystä.
+     */
+    keskustelunTila: KeskustelunTila.optional(),
+  })
+  .strict();
+export type HaastatteluJatkoResponse = z.infer<typeof HaastatteluJatkoResponse>;

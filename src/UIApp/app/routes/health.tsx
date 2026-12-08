@@ -20,18 +20,26 @@
  */
 
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
 
-export async function loader() {
-  try {
-    return new Response("Ok", {
-      status: 200,
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
-  } catch (err: any) {
-    logger.error(err);
-    return new Response(JSON.stringify({ error: err.message || "Unknown error" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-}
+export const Route = createFileRoute("/health")({
+  server: {
+    handlers: {
+      GET: async () => {
+        try {
+          return new Response("Ok", {
+            status: 200,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+          });
+        } catch (err: unknown) {
+          logger.error(err);
+          const message = err instanceof Error ? err.message : undefined;
+          return new Response(JSON.stringify({ error: message || "Unknown error" }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+      },
+    },
+  },
+});

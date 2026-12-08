@@ -19,8 +19,10 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { redirect } from "react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export function loader() {
-  return redirect("/");
-}
+export const Route = createFileRoute("/$")({
+  beforeLoad: () => {
+    throw redirect({ to: "/" });
+  },
+});

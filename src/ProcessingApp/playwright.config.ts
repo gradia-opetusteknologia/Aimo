@@ -37,11 +37,22 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    // LANGGRAPH_CHECKPOINTER_SETUP: taulut ennen testejä
-    command: `cross-env NODE_ENV=development LANGGRAPH_CHECKPOINTER_SETUP=true dotenv -- node server.js`,
+    // HUOM: palvelin ei vastaa `/health`-kyselyyn ennen kuin tietokantayhteys
+    // on saatu, ja yhteyttä yritetään uudelleen pitkään. Jos PostgreSQL ei ole
+    // käynnissä (`docker compose up -d postgres`), ainoa oire on tämän
+    // käynnistysodotuksen aikakatkaisu.
+    //
+    // Ympäristömuuttujat annetaan `env`-kentässä eikä komennon etuliitteenä:
+    // Playwright käynnistää komennon alustan omassa shellissä (Windowsilla
+    // cmd.exe), joka ei tue POSIX-tyylistä `VAR=arvo komento` -muotoa.
+    // LANGGRAPH_CHECKPOINTER_SETUP: taulut ennen testejä.
+    command: `bunx --bun vite --port ${port}`,
+    env: { NODE_ENV: "development", LANGGRAPH_CHECKPOINTER_SETUP: "true" },
     url: `http://localhost:${port}/health`,
     reuseExistingServer: true,
-    timeout: 180 * 1000,
+    // Kylmä käynnistys sisältää Viten riippuvuusoptimoinnin, migraatiot ja
+    // checkpointer-taulujen luonnin; lämmin uudelleenkäynnistys on ~15 s.
+    timeout: 5 * 60 * 1000,
   },
   projects: [{ name: "api" }],
 });

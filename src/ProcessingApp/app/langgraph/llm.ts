@@ -19,38 +19,8 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { ChatOpenAI } from "@langchain/openai";
 import { logger } from "@ostu/utils";
-
-const {
-  OPENAI_API_KEY,
-  OPENAI_ENDPOINT,
-  OPENAI_CHAT_MODEL,
-  OPENAI_THINK_MODEL,
-  LLM_TIMEOUT_MULTIPLIER: _rawTimeoutMult,
-} = process.env as Record<string, string | undefined>;
-
-const LLM_TIMEOUT_MULTIPLIER: number =
-  _rawTimeoutMult !== undefined && _rawTimeoutMult.trim() !== "" ? Number(_rawTimeoutMult) : 1.0;
-
-export const Chat_LLM = new ChatOpenAI({
-  model: OPENAI_CHAT_MODEL,
-
-  configuration: {
-    apiKey: OPENAI_API_KEY,
-    baseURL: OPENAI_ENDPOINT,
-  },
-});
-
-export const Think_LLM = new ChatOpenAI({
-  model: OPENAI_THINK_MODEL || OPENAI_CHAT_MODEL,
-
-  reasoning: { effort: "low" },
-  configuration: {
-    apiKey: OPENAI_API_KEY,
-    baseURL: OPENAI_ENDPOINT,
-  },
-});
+import { getLlmRuntime } from "./llmConfig";
 
 export type LLMResponseType = "text" | "json" | "html";
 
@@ -66,6 +36,15 @@ export interface RunLLMOptions {
   tag?: string;
 
   maxAttempts?: number;
+
+  /**
+   * Valinnainen kelpoisuustarkistus jäsennetylle vastaukselle. Ilman tätä
+   * uusintayritys tehdään vain jäsentymättömälle vastaukselle, jolloin
+   * jäsentyvä mutta kutsujan skeemaan sopimaton vastaus jäisi ainoaksi
+   * yritykseksi. Palauta `false`, jolloin ajuri yrittää uudelleen ja päätyy
+   * lopulta `null`iin.
+   */
+  validate?: (parsed: unknown) => boolean;
 }
 
 function stripCodeFences(raw: string): string {
@@ -80,7 +59,7 @@ function stripCodeFences(raw: string): string {
   return content;
 }
 
-function tryParseJsonLoose(raw: string): any | null {
+function tryParseJsonLoose(raw: string): unknown {
   const text = stripCodeFences(raw);
   if (!text) return null;
 
@@ -122,10 +101,10 @@ function tryParseJsonLoose(raw: string): any | null {
 async function invokeOnce(options: RunLLMOptions): Promise<unknown | null> {
   const { prompt, timeoutMs, responseType, model = "chat", tag } = options;
 
-  const llm = model === "think" ? Think_LLM : Chat_LLM;
+  const { client: llm, timeoutMultiplier } = await getLlmRuntime(model);
   const effectiveTimeout =
     typeof timeoutMs === "number" && Number.isFinite(timeoutMs) && timeoutMs > 0
-      ? Math.round(timeoutMs * LLM_TIMEOUT_MULTIPLIER)
+      ? Math.round(timeoutMs * timeoutMultiplier)
       : undefined;
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timeoutId =
@@ -134,14 +113,11 @@ async function invokeOnce(options: RunLLMOptions): Promise<unknown | null> {
   const label = tag ? `[LLM:${tag}]` : "[LLM]";
 
   try {
-    const res = await llm.invoke(
-      prompt as any,
-      {
-        signal: controller?.signal,
-      } as any,
-    );
+    const res = await llm.invoke(prompt, {
+      signal: controller?.signal,
+    });
 
-    const raw = (res as any)?.content ?? "";
+    const raw = res?.content ?? "";
     const stripped = stripCodeFences(String(raw));
 
     if (!stripped) {
@@ -162,9 +138,10 @@ async function invokeOnce(options: RunLLMOptions): Promise<unknown | null> {
 
     return stripped;
   } catch (err) {
-    const message = String((err as any)?.message || err || "");
-    const status = (err as any)?.status;
-    const aborted = (err as any)?.name === "AbortError";
+    const virhe = err as { message?: unknown; status?: unknown; name?: unknown } | null | undefined;
+    const message = String(virhe?.message || err || "");
+    const status = virhe?.status;
+    const aborted = virhe?.name === "AbortError";
 
     if (aborted) {
       logger.warn(`${label} LLM call aborted after ${effectiveTimeout} ms: ${message}`);
@@ -182,8 +159,32 @@ async function invokeOnce(options: RunLLMOptions): Promise<unknown | null> {
   }
 }
 
+/**
+ * Testi-override LLM-ajurille. Tuotantokoodi ei aseta tätä; arvo asetetaan vain
+ * `__setLlmRunnerForTests`-hookilla yksikkötesteistä, jotta koko haastattelu-flow
+ * (analysoiVastaus / muodostaKysymys / raportti / generoiVastaus) voidaan ajaa
+ * deterministisesti ilman oikeaa LLM-kutsua. Stub voi reitittää vastauksen
+ * `options.tag`:n perusteella.
+ *
+ * Override korvaa yksittäisen mallikutsun, ei uusinta- ja validointilogiikkaa:
+ * stubattu vastaus kulkee samojen `maxAttempts`- ja `validate`-sääntöjen läpi
+ * kuin oikea vastaus, jotta testit kattavat myös ne.
+ */
+type LlmRunner = (options: RunLLMOptions) => Promise<unknown | null>;
+let llmRunnerOverride: LlmRunner | null = null;
+
+/**
+ * @internal Tarkoitettu vain yksikkötestien käyttöön. Aseta `null` palauttaaksesi
+ * oikean LLM-ajurin käyttöön.
+ */
+export function __setLlmRunnerForTests(fn: LlmRunner | null): void {
+  llmRunnerOverride = fn;
+}
+
 export async function runLLMWithRetry(options: RunLLMOptions): Promise<unknown | null> {
-  const { maxAttempts: rawMaxAttempts } = options;
+  const kutsuMallia = llmRunnerOverride ?? invokeOnce;
+
+  const { maxAttempts: rawMaxAttempts, validate } = options;
   const maxAttempts = Math.max(
     1,
     Number.isFinite(rawMaxAttempts as number) ? (rawMaxAttempts as number) : 2,
@@ -193,13 +194,14 @@ export async function runLLMWithRetry(options: RunLLMOptions): Promise<unknown |
   let lastResult: unknown | null = null;
 
   while (attempt < maxAttempts) {
-    lastResult = await invokeOnce(options);
+    lastResult = await kutsuMallia(options);
 
-    if (typeof lastResult === "string") {
-      if (lastResult.trim().length > 0) {
-        return lastResult;
-      }
-    } else if (lastResult !== null && lastResult !== undefined) {
+    const kelpaa =
+      typeof lastResult === "string"
+        ? lastResult.trim().length > 0
+        : lastResult !== null && lastResult !== undefined;
+
+    if (kelpaa && (!validate || validate(lastResult))) {
       return lastResult;
     }
 

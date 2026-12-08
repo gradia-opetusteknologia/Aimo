@@ -22,8 +22,9 @@
 import { forceRefreshCheckpointer } from "../langgraph/checkpointer";
 
 export function isDbTokenExpired(error: unknown): boolean {
-  const message = String((error as any)?.message || "");
-  const code = String((error as any)?.code || "");
+  const virhe = error as { message?: unknown; code?: unknown } | null | undefined;
+  const message = String(virhe?.message || "");
+  const code = String(virhe?.code || "");
   return (
     message.includes("The access token has expired") ||
     message.includes("validate_access_token_internal") ||

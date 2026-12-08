@@ -19,9 +19,14 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import React, { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
-export default function ExternalApiDocs() {
+export const Route = createFileRoute("/api/external/docs/")({
+  component: ExternalApiDocs,
+});
+
+function ExternalApiDocs() {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {

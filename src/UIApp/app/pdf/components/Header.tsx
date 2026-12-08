@@ -20,15 +20,10 @@
  */
 
 import { Image, Text, View } from "@react-pdf/renderer";
+import type { Kaantaja } from "~/utils/ytoFormatter";
 import type { PdfStyles } from "./PdfStyles";
 
-export function Header({
-  t,
-  styles,
-}: {
-  t: (key: string, opt?: any) => string;
-  styles: PdfStyles;
-}) {
+export function Header({ t, styles }: { t: Kaantaja; styles: PdfStyles }) {
   return (
     <View style={styles.headerBlock}>
       <Text style={styles.headerTitle}>Aimo</Text>
@@ -38,12 +33,11 @@ export function Header({
 }
 export function SecondaryHeader({
   tutkintoNimi,
-  t,
   logoSrc,
   styles,
 }: {
   tutkintoNimi: string;
-  t: (key: string, opt?: any) => string;
+  t: Kaantaja;
   logoSrc?: string | null;
   styles: PdfStyles;
 }) {

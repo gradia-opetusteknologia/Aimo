@@ -54,7 +54,6 @@ export default function TyökokemusValintaView({
   const {
     control,
     watch,
-    trigger,
     handleSubmit,
     formState: { isValid, errors },
   } = useForm<{
@@ -69,6 +68,7 @@ export default function TyökokemusValintaView({
   useEffect(() => {
     onValidityChange?.(isValid);
   }, [isValid, onValidityChange]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: onSelectionChange on vanhemman inline-funktio; ilmoitetaan vain valinnan muuttuessa
   useEffect(() => {
     if (sel) onSelectionChange?.(sel === "kylla");
   }, [sel]);

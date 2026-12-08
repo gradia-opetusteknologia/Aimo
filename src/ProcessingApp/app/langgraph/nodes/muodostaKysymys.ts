@@ -20,18 +20,19 @@
  */
 
 import { randomUUID } from "node:crypto";
+import { ilmanYtoLahteita } from "@ostu/models";
 import { logger } from "@ostu/utils";
 import outdent from "outdent";
 import type { Lang } from "../../services/eperusteetService";
-import { EperusteetService } from "../../services/eperusteetService";
+import { EperusteetService, pruneRakenneByOsaamisala } from "../../services/eperusteetService";
 import { tallennaHistoria } from "../../services/interviewsService";
 import { sanitizeUserInput } from "../../utils/inputSanitization";
+import { piilotetutIdt, suodataPiilotetut } from "../historiaSuodatus";
 import { runLLMWithRetry } from "../llm";
 import { ROOLI_JA_TAVOITE_OHJAAJA } from "../prompts/common";
 import type {
   AgentinTila,
   AgentinTilaState,
-  Aihe,
   KeskusteluMerkinta,
   KeskustelunTila,
 } from "../schemas/agentinTila";
@@ -40,6 +41,12 @@ const AIHE_VALMIS = "AIHE_VALMIS";
 const MAX_PAATASON_KYSYMYSTA_PER_AIHE = 10;
 
 const stripHtmlToText = (input: string): string => sanitizeUserInput(input);
+
+/** `getTutkintoDetails`-vastauksen osa, jota päätösviestin rajaus käsittelee. */
+type TutkintoDetailsRakenteella = {
+  rakenne?: { type: string; [k: string]: unknown } | null;
+  [k: string]: unknown;
+};
 
 /**
  * Muodostaa haastattelun seuraavan assistentin viestin nykyisen tilan perusteella.
@@ -62,7 +69,7 @@ const stripHtmlToText = (input: string): string => sanitizeUserInput(input);
  * @throws Heittää vain, jos haastattelun kieli puuttuu tilasta ennen käsittelyä
  */
 export async function muodostaKysymys(state: AgentinTilaState) {
-  const threadId = String((state as any)?.threadId || "").trim();
+  const threadId = String(state.threadId || "").trim();
   logger.debug(`[${threadId}] Starting forming question`);
 
   const rawLang = state.kieli;
@@ -99,17 +106,12 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     } satisfies Partial<typeof AgentinTila.Update>;
 
     try {
-      const threadId = String((state as any)?.threadId || "").trim();
+      const threadId = String(state.threadId || "").trim();
       if (threadId) {
-        const existingHistory: any[] = Array.isArray((state as any)?.keskusteluHistoria)
-          ? ((state as any).keskusteluHistoria as any[])
-          : [];
-        const hiddenIdsArr: string[] = Array.isArray((state as any)?.hiddenMessageIds)
-          ? ((state as any).hiddenMessageIds as string[])
-          : [];
-        const hiddenIds = new Set<string>(hiddenIdsArr);
-        const historyForPersist = [...existingHistory, lopetusMerkinta].filter(
-          (m: any) => !hiddenIds.has(String(m?.id ?? "")),
+        const existingHistory = state.keskusteluHistoria ?? [];
+        const historyForPersist = suodataPiilotetut(
+          [...existingHistory, lopetusMerkinta],
+          state.hiddenMessageIds,
         );
         await tallennaHistoria(threadId, historyForPersist);
       }
@@ -122,28 +124,75 @@ export async function muodostaKysymys(state: AgentinTilaState) {
 
   const nykyinenAihe = aiheet[nykyinenAiheIndeksi];
   const tutkinnonNimi = state.tutkinnonNimi;
-  const tutkinnonYhteenveto = String((state as any).tutkinnonYhteenveto || "");
-  const tutkintoIdStr = String(state.tutkintoId);
-  const paatasonKysymyslaskuri = Number((state as any).paatasonKysymyslaskuri || 0) || 0;
-  const kysymysAiheita = Array.isArray((nykyinenAihe as any)?.kysymysAiheita)
-    ? ((nykyinenAihe as any).kysymysAiheita as string[])
+  const tutkinnonYhteenveto = String(state.tutkinnonYhteenveto || "");
+  // Lukupolku ajetaan profiilin tunnisteella; `tutkintoId` jää analytiikkaan.
+  const profiiliIdStr = String(state.profiiliId ?? state.tutkintoId);
+  // Jos opiskelija on valinnut osaamisalan, kerro siitä
+  // LLM:lle jotta kysymysten sävy ja terminologia voidaan kohdentaa esim.
+  // tarjoilijan tai kokin työtehtäviin. "Ei vielä valittu" -tilanteessa
+  // kerrotaan valinnan puuttuminen ja tarjolla olevat alat, mutta
+  // kysymyksiä ei kohdisteta yhteenkään niistä.
+  const osaamisalaNimi = String(state.osaamisalaNimi || "");
+  const osaamisalaTutkintonimike = String(state.osaamisalaTutkintonimike || "");
+  const osaamisalaVaihtoehdot: string[] = Array.isArray(state.osaamisalaVaihtoehdot)
+    ? (state.osaamisalaVaihtoehdot as string[])
     : [];
-  const painotus = Number((nykyinenAihe as any)?.painotus);
+  const osaamisalaKonteksti = osaamisalaNimi
+    ? osaamisalaTutkintonimike
+      ? `\n        - Opiskelijan valitsema osaamisala: "${osaamisalaNimi}" (${osaamisalaTutkintonimike}). Kohdista kysymysten sävy ja terminologia tähän osaamisalaan ja tutkintonimikkeeseen.`
+      : `\n        - Opiskelijan valitsema osaamisala: "${osaamisalaNimi}". Kohdista kysymysten sävy ja terminologia tähän osaamisalaan.`
+    : osaamisalaVaihtoehdot.length > 0
+      ? `\n        - Opiskelija ei ole vielä valinnut osaamisalaa. Tutkinnon osaamisalat ovat: ${osaamisalaVaihtoehdot.join(", ")}. Älä kohdista kysymyksiä yhteen osaamisalaan. Voit kysyä yleisesti, mikä suunta opiskelijaa kiinnostaa.`
+      : "";
+  // ePerusteiden yleiskuvaukset tutkinnon suorittaneen osaamisesta ja
+  // työtehtävistä antavat kysymyksiin työelämän sanastoa. Kuvaukset koskevat
+  // koko tutkintoa, joten ne eivät korvaa osaamisalakohtaista kontekstia.
+  // Pituus rajataan, koska kehote muodostetaan uudelleen jokaisella vuorolla.
+  const PERUSTE_KUVAUS_MERKKIRAJA = 1200;
+  const lyhennaPerusteKuvaus = (teksti: string): string =>
+    teksti.length > PERUSTE_KUVAUS_MERKKIRAJA
+      ? `${teksti.slice(0, PERUSTE_KUVAUS_MERKKIRAJA).trimEnd()}…`
+      : teksti;
+  const tutkinnonSuorittaneenOsaaminen = lyhennaPerusteKuvaus(
+    String(state.tutkinnonSuorittaneenOsaaminen || ""),
+  );
+  const tutkinnonTyotehtavat = lyhennaPerusteKuvaus(String(state.tutkinnonTyotehtavat || ""));
+  const onPerusteKuvauksia = Boolean(tutkinnonSuorittaneenOsaaminen || tutkinnonTyotehtavat);
+  const tutkinnonKuvausKonteksti = onPerusteKuvauksia
+    ? [
+        tutkinnonSuorittaneenOsaaminen
+          ? `\n    - ePerusteiden kuvaus siitä, mitä tutkinnon suorittanut osaa (koskee koko tutkintoa): ${tutkinnonSuorittaneenOsaaminen}`
+          : "",
+        tutkinnonTyotehtavat
+          ? `\n    - ePerusteiden kuvaus työtehtävistä, joissa tutkinnon suorittanut voi toimia: ${tutkinnonTyotehtavat}`
+          : "",
+        // Kuvaukset kertovat usein myös muiden osaamisalojen työtehtävistä
+        // (esim. ravintola-alalla sekä tarjoilijan että kokin tehtävät), joten
+        // valitun osaamisalan etusija on kerrottava eksplisiittisesti.
+        osaamisalaNimi
+          ? `\n    - Käytä kuvauksia vain työelämän sanaston ja konkreettisten esimerkkien lähteenä. Osaamisala "${osaamisalaNimi}" on ensisijainen: kuvaukset koskevat koko tutkintoa ja voivat kertoa myös muiden osaamisalojen työtehtävistä, joten poimi niistä vain tähän osaamisalaan sopivat kohdat ja ohita muut. Älä luettele kuvauksia opiskelijalle äläkä oleta, että hän osaa niissä kuvatut asiat.`
+          : "\n    - Käytä kuvauksia työelämän sanaston ja konkreettisten esimerkkien lähteenä. Kuvaukset koskevat koko tutkintoa, joten älä kohdista kysymyksiä niissä mainittuun yksittäiseen osaamisalaan. Älä luettele kuvauksia opiskelijalle äläkä oleta, että hän osaa niissä kuvatut asiat.",
+      ].join("")
+    : "";
+  const paatasonKysymyslaskuri = Number(state.paatasonKysymyslaskuri || 0) || 0;
+  const kysymysAiheita = Array.isArray(nykyinenAihe?.kysymysAiheita)
+    ? nykyinenAihe.kysymysAiheita
+    : [];
+  const painotus = Number(nykyinenAihe?.painotus);
   const painotusStr = Number.isFinite(painotus) ? (Math.round(painotus * 10) / 10).toFixed(1) : "";
 
-  const hiddenIdsArr: string[] = Array.isArray((state as any)?.hiddenMessageIds)
-    ? ((state as any).hiddenMessageIds as string[])
-    : [];
-  const hiddenIds = new Set<string>(hiddenIdsArr);
-
-  const kokoKeskusteluHistoriaCleaned = state.keskusteluHistoria
-    .filter(({ id }) => !hiddenIds.has(String(id)))
-    .map(({ id, date, status, viesti, ...rest }) => ({
+  // Hylätyt viestit (hiddenMessageIds) suodatetaan pois LLM:lle annetusta
+  // historiasta: botti ei näe hylättyä sisältöä (esim. terveystietoja) seuraavaa
+  // kysymystä muodostaessaan.
+  const hiddenIds = piilotetutIdt(state.hiddenMessageIds);
+  const kokoKeskusteluHistoriaCleaned = suodataPiilotetut(state.keskusteluHistoria, hiddenIds).map(
+    ({ id, date, status, viesti, ...rest }) => ({
       ...rest,
       viesti: stripHtmlToText(String(viesti ?? "")),
-    }));
+    }),
+  );
 
-  const nykyinenKeskustelunTila = String((state as any).keskustelunTila || "uusi_aihe");
+  const nykyinenKeskustelunTila = String(state.keskustelunTila || "uusi_aihe");
   const keskustelunTila: KeskustelunTila = state.keskusteluHistoria.some(
     (e) => e.aihe === nykyinenAihe.nimi,
   )
@@ -153,17 +202,19 @@ export async function muodostaKysymys(state: AgentinTilaState) {
   const isFollowUp = state.seuraavaKysymysTyyppi === "follow_up";
   let kehote = "";
 
+  // Haastattelussa ei kysytä ulkomaan opinnoista eikä YTO-sääntömoottorin
+  // lähdedatasta (`ytoLahteet`), joten molemmat karsitaan kehotteesta.
   const opiskelijaHaastatteluaVarten = (() => {
-    const p: any = (state as any).opiskelijaProfiili;
+    const p = state.opiskelijaProfiili;
     if (!p) return null;
     try {
-      const clone = JSON.parse(JSON.stringify(p));
+      const clone = JSON.parse(JSON.stringify(ilmanYtoLahteita(p)));
       if (clone && typeof clone === "object" && "opinnotUlkomailla" in clone) {
         delete clone.opinnotUlkomailla;
       }
       return clone;
     } catch {
-      const { opinnotUlkomailla: _omit, ...rest } = p || {};
+      const { opinnotUlkomailla: _omit, ...rest } = ilmanYtoLahteita(p) || {};
       return rest;
     }
   })();
@@ -171,9 +222,28 @@ export async function muodostaKysymys(state: AgentinTilaState) {
   const luoPaatosUpdate = async (): Promise<Partial<typeof AgentinTila.Update>> => {
     let paatosteksti = "";
     try {
-      let tutkintoDetails: any = null;
+      let tutkintoDetails: TutkintoDetailsRakenteella | null = null;
       try {
-        tutkintoDetails = await EperusteetService.getTutkintoDetails(tutkintoIdStr, kieliLang);
+        const details: unknown = await EperusteetService.getTutkintoDetails(
+          profiiliIdStr,
+          kieliLang,
+        );
+        tutkintoDetails = details as TutkintoDetailsRakenteella | null;
+        // Rajaa rakennepuu opiskelijan osaamisalavalinnan mukaan ennen kuin se
+        // annetaan päätösviestin LLM:lle. Tällöin osaamisen tason arvio ja päätösviesti vertaavat
+        // vain niihin ammattitaitovaatimuksiin, jotka kuuluvat opiskelijan
+        // osaamisalan piiriin — muiden osaamisalojen pakolliset osat
+        // eivät vaikuta. `osaamisalaKoodi == null` poistaa kaikki
+        // osaamisalakohtaiset osat ("Ei vielä valittu") tai säilyttää koko
+        // rakenteen, jos tutkinnolla ei ole osaamisaloja.
+        if (tutkintoDetails?.rakenne) {
+          const osaamisalaKoodiForPrune =
+            (state.osaamisalaKoodi as string | null | undefined) ?? null;
+          tutkintoDetails = {
+            ...tutkintoDetails,
+            rakenne: pruneRakenneByOsaamisala(tutkintoDetails.rakenne, osaamisalaKoodiForPrune),
+          };
+        }
       } catch (e) {
         logger.info(
           "muodostaKysymys: EperusteetService.getTutkintoDetails failed:",
@@ -203,9 +273,13 @@ export async function muodostaKysymys(state: AgentinTilaState) {
 
         KONTEKSTI
         - Aiheen kuvaus: ${nykyinenAihe.kuvaus}
-        - Tutkinnon yhteenveto (ohjaava teksti): ${tutkinnonYhteenveto}
+        - Tutkinnon yhteenveto (ohjaava teksti): ${tutkinnonYhteenveto}${osaamisalaKonteksti}
         - Tutkinnon tarkemmat tiedot (JSON):
-          ${JSON.stringify(tutkintoDetails)}
+          ${JSON.stringify(tutkintoDetails)}${
+            onPerusteKuvauksia
+              ? '\n        - JSONin kentät "suorittaneenOsaaminen" ja "tyotehtavatJoissaVoiToimia" ovat perusteen yleiskuvauksia koko tutkinnosta ja voivat kertoa myös muiden osaamisalojen työtehtävistä. Arvio osaamisen tasosta perustuu tutkinnon osien ammattitaitovaatimuksiin ja opiskelijan osaamisalaan, ei näihin yleiskuvauksiin.'
+              : ""
+          }
         - Koko haastattelun keskustelun historia (JSON, kaikki aiheet):
           ${JSON.stringify(kokoKeskusteluHistoriaCleaned)}
         - Viimeisin vastausanalyysi (JSON tai teksti):
@@ -247,7 +321,7 @@ export async function muodostaKysymys(state: AgentinTilaState) {
       nykyinenAiheIndeksi,
       keskusteluHistoria: [uusiMerkinta],
 
-      keskustelunTila: "lisatieto" as any,
+      keskustelunTila: "lisatieto",
       rerunMuodostaKysymys: false,
       seuraavaKysymysTyyppi: null,
       followUpStreak: 0,
@@ -263,10 +337,10 @@ export async function muodostaKysymys(state: AgentinTilaState) {
       .reverse()
       .find((m) => m.role === "user" && (aiheenNimi ? m.aihe === aiheenNimi : true));
 
-    const viimeisinIntentti = String((state as any)?.viimeisinIntentti || "")
+    const viimeisinIntentti = String(state.viimeisinIntentti || "")
       .trim()
       .toLowerCase();
-    const viimeisinAnalyysi = String((state as any)?.viimeisinAnalyysi || "");
+    const viimeisinAnalyysi = String(state.viimeisinAnalyysi || "");
     const lisatietoTeksti = viimeisinKayttajanViestiAiheessa
       ? stripHtmlToText(String(viimeisinKayttajanViestiAiheessa.viesti ?? ""))
       : "";
@@ -364,22 +438,14 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     };
 
     try {
-      const threadId = String((state as any)?.threadId || "").trim();
+      const threadId = String(state.threadId || "").trim();
       if (threadId) {
-        const existingHistory: any[] = Array.isArray((state as any)?.keskusteluHistoria)
-          ? ((state as any).keskusteluHistoria as any[])
-          : [];
-        const hiddenIdsArr2: string[] = Array.isArray((state as any)?.hiddenMessageIds)
-          ? ((state as any).hiddenMessageIds as string[])
-          : [];
-        const hiddenIds2 = new Set<string>(hiddenIdsArr2);
-
+        const existingHistory = state.keskusteluHistoria ?? [];
+        const hiddenIds2 = piilotetutIdt(state.hiddenMessageIds);
         if (viimeisinIntentti === "kayttajan_viesti_hylatty") {
           hiddenIds2.add(String(uusiMerkinta.id));
         }
-        const historyForPersist = [...existingHistory, uusiMerkinta].filter(
-          (m: any) => !hiddenIds2.has(String(m?.id ?? "")),
-        );
+        const historyForPersist = suodataPiilotetut([...existingHistory, uusiMerkinta], hiddenIds2);
 
         await tallennaHistoria(threadId, historyForPersist);
       }
@@ -394,17 +460,17 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     return await luoPaatosUpdate();
   }
 
-  const viimeisinIntenttiStr = String((state as any)?.viimeisinIntentti || "")
+  const viimeisinIntenttiStr = String(state.viimeisinIntentti || "")
     .trim()
     .toLowerCase();
-  const entryStr = String((state as any)?.entry || "")
+  const entryStr = String(state.entry || "")
     .trim()
     .toLowerCase();
   if (viimeisinIntenttiStr === "seuraava_aihe" && entryStr === "vastaa") {
     return await luoPaatosUpdate();
   }
 
-  const aiheKey = String((nykyinenAihe as any)?.key || "").trim();
+  const aiheKey = String(nykyinenAihe?.key || "").trim();
   const aiheenNakokulmaOhje =
     aiheKey === "opinnot"
       ? outdent`
@@ -497,7 +563,7 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     KONTEKSTI
     - Nykyinen aihe: ${nykyinenAihe.nimi}
     - Aiheen kuvaus: ${nykyinenAihe.kuvaus}
-    - Ohjaa kysymistä tutkinnon yhteenvedon suuntaisesti yhdessä aiheen kuvauksen kanssa: ${tutkinnonYhteenveto}
+    - Ohjaa kysymistä tutkinnon yhteenvedon suuntaisesti yhdessä aiheen kuvauksen kanssa: ${tutkinnonYhteenveto}${osaamisalaKonteksti}${tutkinnonKuvausKonteksti}
     - Tälle aiheelle määritellyt kysymysaiheet (kysymysAiheita): ${JSON.stringify(kysymysAiheita)}
     - Opiskelijan profiili (JSON, ulkomaan opinnot poistettu haastattelusta):
       ${JSON.stringify(opiskelijaHaastatteluaVarten || state.opiskelijaProfiili)}
@@ -602,12 +668,13 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     };
 
     try {
-      const threadId = String((state as any)?.threadId || "").trim();
+      const threadId = String(state.threadId || "").trim();
       if (threadId) {
-        const existingHistory: any[] = Array.isArray((state as any)?.keskusteluHistoria)
-          ? ((state as any).keskusteluHistoria as any[])
-          : [];
-        const historyForPersist = [...existingHistory, virheMerkinta];
+        const existingHistory = state.keskusteluHistoria ?? [];
+        const historyForPersist = suodataPiilotetut(
+          [...existingHistory, virheMerkinta],
+          state.hiddenMessageIds,
+        );
         await tallennaHistoria(threadId, historyForPersist);
       }
     } catch (e) {
@@ -621,9 +688,9 @@ export async function muodostaKysymys(state: AgentinTilaState) {
 
   if (seuraavaKysymys !== AIHE_VALMIS) {
     if (isFollowUp) {
-      logger.debug("Jatkokysymys: " + seuraavaKysymys);
+      logger.debug(`Jatkokysymys: ${seuraavaKysymys}`);
     } else {
-      logger.debug("Uusi kysymys: " + seuraavaKysymys);
+      logger.debug(`Uusi kysymys: ${seuraavaKysymys}`);
     }
   }
 
@@ -654,7 +721,7 @@ export async function muodostaKysymys(state: AgentinTilaState) {
     kayttajanKysymysKetjuPituus: isFollowUp ? state.kayttajanKysymysKetjuPituus || 0 : 0,
     paatasonKysymyslaskuri: nextTopLevelCounter,
 
-    ...(String((state as any)?.viimeisinIntentti || "")
+    ...(String(state.viimeisinIntentti || "")
       .trim()
       .toLowerCase() === "kayttajan_viesti_hylatty"
       ? { hiddenMessageIds: [String(uusiMerkinta.id)] }
@@ -662,25 +729,18 @@ export async function muodostaKysymys(state: AgentinTilaState) {
   } satisfies Partial<typeof AgentinTila.Update>;
 
   try {
-    const threadId = String((state as any)?.threadId || "").trim();
+    const threadId = String(state.threadId || "").trim();
     if (threadId) {
-      const existingHistory: any[] = Array.isArray((state as any)?.keskusteluHistoria)
-        ? ((state as any).keskusteluHistoria as any[])
-        : [];
-      const hiddenIdsArr: string[] = Array.isArray((state as any)?.hiddenMessageIds)
-        ? ((state as any).hiddenMessageIds as string[])
-        : [];
-      const hiddenIds = new Set<string>(hiddenIdsArr);
+      const existingHistory = state.keskusteluHistoria ?? [];
+      const hiddenIds = piilotetutIdt(state.hiddenMessageIds);
 
-      const latestIntent = String((state as any)?.viimeisinIntentti || "")
+      const latestIntent = String(state.viimeisinIntentti || "")
         .trim()
         .toLowerCase();
       if (latestIntent === "kayttajan_viesti_hylatty") {
         hiddenIds.add(String(uusiMerkinta.id));
       }
-      const historyForPersist = [...existingHistory, uusiMerkinta].filter(
-        (m: any) => !hiddenIds.has(String(m?.id ?? "")),
-      );
+      const historyForPersist = suodataPiilotetut([...existingHistory, uusiMerkinta], hiddenIds);
 
       await tallennaHistoria(threadId, historyForPersist);
     }

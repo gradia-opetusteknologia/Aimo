@@ -38,7 +38,7 @@ Keskeiset ominaisuudet:
 
 ## Arkkitehtuuri
 
-Sovellus koostuu kahdesta erillisestä Node.js-palvelusta, yhteisistä paketeista ja PostgreSQL-tietokannasta.
+Sovellus koostuu kahdesta erillisestä palvelusta (ajetaan **Bun**-ajonaikana), yhteisistä paketeista ja PostgreSQL-tietokannasta.
 
 ```
 ┌─────────────┐      HTTP       ┌──────────────────┐      SQL       ┌────────────┐
@@ -56,30 +56,46 @@ Sovellus koostuu kahdesta erillisestä Node.js-palvelusta, yhteisistä paketeist
   Käyttäjä
 ```
 
-- **UIApp** – Käyttöliittymä ja SSR-palvelin. React Router 7 + Express. Toimii BFF-roolissa selaimen suuntaan ja välittää tarvittavat kutsut ProcessingAppille.
-- **ProcessingApp** – Taustalogiikka: haastattelun tilakone (LangGraph), LLM-kutsut (Azure OpenAI / GPT-5.1), sekä sisäinen ja ulkoinen REST-API.
+- **UIApp** – Käyttöliittymä ja SSR-palvelin. TanStack Start (React 19) + Hono (Bun.serve). Toimii BFF-roolissa selaimen suuntaan ja välittää tarvittavat kutsut ProcessingAppille.
+- **ProcessingApp** – Taustalogiikka: haastattelun tilakone (LangGraph), LLM-kutsut (Azure OpenAI), sekä sisäinen ja ulkoinen REST-API. Sekin on TanStack Start -sovellus, jonka reitit ovat pääosin API-reittejä.
 - **shared/** – Yhteiset TypeScript-paketit `@ostu/models` (Zod-skeemat ja tyypit) ja `@ostu/utils` (mm. logger).
 - **PostgreSQL** – Haastattelun tilan ja LangGraphin tarkistuspisteiden tallennus.
 
+## Teknologiat
+
+| Alue | Valinta |
+| --- | --- |
+| Ajonaika ja paketinhallinta | Bun ≥ 1.4.5 |
+| Kieli | TypeScript 5.9 |
+| Sovelluskehys | TanStack Start + TanStack Router 1.x (tiedostopohjaiset reitit) |
+| UI | React 19, MUI 7, Emotion, i18next |
+| HTTP-palvelin | Hono 4 (Bun.serve) |
+| Build | Vite 8 |
+| LLM-orkestrointi | LangChain / LangGraph 1.x, Azure OpenAI |
+| Tietokanta | PostgreSQL 17, Drizzle ORM + Drizzle Kit |
+| Validointi | Zod 4 (`@ostu/models`) |
+| PDF | `@react-pdf/renderer` |
+| Lint & format | Biome 2.4 |
+| Testaus | Vitest / `bun test` (yksikkö), Playwright (integraatio) |
 
 ## Nopea aloitus
 
-Edellytyksenä Node.js ≥ 24.14 ja Docker (tai Podman) Compose.
+Edellytyksenä **Bun ≥ 1.4.5** ja Docker (tai Podman) Compose. Projekti ajetaan Bunilla – npm/pnpm/yarn on estetty: jokaisessa `package.json`:ssa on `engines`-kenttä, joka vaatii Bunin, ja `.npmrc`:n `engine-strict=true` saa npm:n kaatumaan `EBADENGINE`-virheeseen **ennen** kuin se ehtii kirjoittaa `node_modules`- tai `package-lock.json`-tiedostoja. Bun jättää nämä asetukset huomiotta. Lisävarmistuksena `preinstall`-vahti tarkistaa vielä paketinhallinnan.
 
 ```bash
 # 1. Rakenna jaetut paketit
-cd shared && npm install && npm run build && cd ..
+cd shared && bun install && bun run build && cd ..
 
 # 2. Käynnistä tietokanta
 docker compose up -d postgres
 
 # 3. Asenna ja käynnistä ProcessingApp
-cd ProcessingApp && npm install && npm run dev
+cd ProcessingApp && bun install && bun dev
 # uudessa terminaalissa:
-cd UIApp && npm install && npm run dev
+cd UIApp && bun install && bun dev
 ```
 
-UIApp on oletuksena osoitteessa <http://localhost:3001> ja ProcessingApp <http://localhost:3002>. Ennen ensimmäistä käynnistystä kopioi ja täydennä ympäristömuuttujat (`.env`) kumpaankin sovellukseen – ks. [Ympäristömuuttujat](#ympäristömuuttujat).
+UIApp on oletuksena osoitteessa <http://localhost:3001> ja ProcessingApp <http://localhost:3002>. Ennen ensimmäistä käynnistystä kopioi kummankin sovelluksen `.env.example` nimelle `.env` ja täydennä puuttuvat arvot (vähintään `OPENAI_API_KEY` ja `OPENAI_ENDPOINT`) – ks. [Ympäristömuuttujat](#ympäristömuuttujat).
 
 Koko pinon voi käynnistää myös kontitettuna:
 
@@ -89,13 +105,15 @@ docker compose up --build
 
 ## Kehitysohjeet
 
-Tarkemmat kehitysohjeet löytyvät sovelluskohtaisista README-tiedostoista ja konfiguraatioesimerkeistä.
+Tarkemmat kehitysohjeet löytyvät sovellusten `package.json`-skripteistä, ympäristömuuttujien
+esimerkeistä (`.env.example`), jaettujen mallien README:stä (`shared/models/README.md`) ja
+kontitusohjeista (`UIApp/podman-commands.md`, `ProcessingApp/podman-commands.md`).
 
 ## Repon rakenne
 
 ```
 src/
-├── UIApp/              Käyttöliittymä (React SSR + Express)
+├── UIApp/              Käyttöliittymä (TanStack Start SSR + Hono/Bun)
 ├── ProcessingApp/      Taustapalvelu (LangGraph, LLM, PostgreSQL)
 ├── shared/             Jaetut paketit (@ostu/models, @ostu/utils)
 ├── docker-compose.yml  Geneerinen paikallinen ympäristö
@@ -115,6 +133,7 @@ Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen keh
 | `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | PostgreSQL-yhteys |
 | `OPENAI_API_KEY`, `OPENAI_ENDPOINT` | LLM-palvelun API-pääsy |
 | `OPENAI_CHAT_MODEL`, `OPENAI_THINK_MODEL` | Käytettävät mallideployment-nimet |
+| `OPENAI_HIDE_API_KEY` | `true`/`1`/`yes`: piilottaa API-avaimen hallinta-UI:sta kokonaan (avainta ei lähetetä selaimelle edes muokkaustilassa). Tarkoitettu testiympäristöihin, joissa admin-oikeuksia jaetaan. Tyhjä avainkenttä tallennuksessa säilyttää nykyisen avaimen. |
 | `LANGGRAPH_CHECKPOINTER_SETUP` | Alustetaan LangGraphin checkpoint-skeema käynnistyksessä |
 | `EPERUSTEET_API_URL`, `EPERUSTEET_TOTSU_API_URL` | ePerusteet-palvelun osoitteet |
 
@@ -124,7 +143,7 @@ Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen keh
 | --- | --- |
 | `PORT` | HTTP-portti (oletus `3001`) |
 | `PROCESSING_APP_URL` | ProcessingAppin perus-URL |
-| `VITE_SHOW_*`, `VITE_ALLOW_*` | Ominaisuuslippujen oletukset buildiin |
+| `HELPER_SHOW_*`, `HELPER_ALLOW_*` | Ominaisuuslippujen ajonaikaiset oletukset (määrittelemätön = false; URL-override `?helpers=on`/`?helpers=off`) |
 
 > Älä koskaan commitoi oikeita salaisuuksia. Tuotannossa asetukset tulevat ympäristön ajonaikaisesta konfiguraatiosta ja salaisuushallinnasta.
 
@@ -133,29 +152,32 @@ Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen keh
 Repon juuressa on yhteiset laatuskriptit (Biome):
 
 ```bash
-npm run check       # lint + format-tarkistus
-npm run check:fix   # korjaa automaattisesti
-npm run format      # vain muotoilu
-npm run lint        # vain lintti
+bun run biome       # lint + format-tarkistus
+bun run biome:fix   # korjaa automaattisesti
+bun run format      # vain muotoilu
+bun run lint        # vain lintti
 ```
 
 Sovelluskohtaiset skriptit (ks. `UIApp/package.json` ja `ProcessingApp/package.json`):
 
 ```bash
-npm run dev         # kehityspalvelin
-npm run build       # tuotantobuild
-npm run start       # tuotantokäynnistys
-npm run typecheck   # TypeScript-tarkistukset
-npm run test        # Playwright-testit
+bun dev             # kehityspalvelin (Vite + Hono, bun --env-file=.env --bun run vite dev)
+bun run build       # tuotantobuild (bun --env-file=.env --bun run vite build)
+bun run start       # tuotantokäynnistys (bun ./dist/server/server.js)
+bun run typecheck   # TypeScript-tarkistukset
+bun run u-test      # yksikkötestit
+bun run i-test      # Playwright-integraatiotestit (vain UIApp)
 ```
 
-ProcessingAppissa lisäksi Drizzle-skriptit `db:generate` ja `db:migrate`.
+ProcessingAppissa lisäksi Drizzle-skriptit `db:generate` ja `db:migrate` sekä LLM-testit
+`i-test:llm-pro` / `i-test:llm-unpro`.
 
 ## Testaus ja laatu
 
 - **Lint & format:** [Biome](https://biomejs.dev/) ajetaan sekä lokaalisti (VS Code / Cursor) että skripteillä. Konfiguraatio `biome.json` on jaettu koko repolle.
-- **Yksikkö- ja API-testit:** Playwright molemmissa sovelluksissa.
-- **LLM-käyttäytymistestit:** `ProcessingApp/tests/llm.spec.ts` (`npm run test:llm-pro` / `test:llm-unpro`).
+- **Yksikkötestit:** `test/`-kansiossa. UIApp `bun run u-test` (Bunin oma test runner), ProcessingApp `bun run u-test` (Vitest).
+- **Integraatiotestit:** `tests/`-kansiossa Playwright-spekkeinä. UIApp `bun run i-test` (`tests/api.spec.ts`).
+- **LLM-käyttäytymistestit:** `ProcessingApp/tests/haastatteluLlmE2E.spec.ts` (`bun run i-test:llm-pro` / `i-test:llm-unpro`). Nämä kutsuvat oikeaa mallia, joten ne ajetaan erikseen.
 
 ## Lisenssi
 

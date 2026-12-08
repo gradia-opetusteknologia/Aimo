@@ -32,9 +32,13 @@ import {
 } from "@mui/material";
 import { visuallyHidden } from "@mui/utils";
 import type { TutkinnonAste as TutkinnonAsteType } from "@ostu/models";
-import { type SuorituksenOsuus as SuorituksenOsuusType, TutkinnonAste } from "@ostu/models";
+import {
+  MAX_ESITIETO_TEKSTIN_PITUUS,
+  type SuorituksenOsuus as SuorituksenOsuusType,
+  TutkinnonAste,
+} from "@ostu/models";
 import { useEffect, useRef } from "react";
-import { Controller, type UseFormTrigger, type UseFormWatch } from "react-hook-form";
+import { type Control, Controller, type UseFormTrigger, type UseFormWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import EntryCardBase from "~/components/opinnot/entry.card.base";
 import { onkoVuosiAlueella } from "~/utils/yearValidation";
@@ -49,6 +53,9 @@ export type AmmattiKorttiForm = {
   suorituksenOsuus?: SuorituksenOsuusType;
   jatkuuEdelleen?: boolean;
 };
+export type AmmattiLomake = {
+  items: AmmattiKorttiForm[];
+};
 export default function AmmattiKortti({
   index,
   control,
@@ -60,10 +67,10 @@ export default function AmmattiKortti({
   errorPulseToken = 0,
 }: {
   index: number;
-  control: any;
-  watch: UseFormWatch<any>;
+  control: Control<AmmattiLomake>;
+  watch: UseFormWatch<AmmattiLomake>;
   onRemove?: () => void;
-  trigger?: UseFormTrigger<any>;
+  trigger?: UseFormTrigger<AmmattiLomake>;
   autoFocus?: boolean;
   hasError?: boolean;
   errorPulseToken?: number;
@@ -86,14 +93,14 @@ export default function AmmattiKortti({
       return;
     }
     prevAloittamisvuosi.current = aloittamisvuosi;
-    if (trigger) trigger(`items.${index}.lopettamisvuosi` as any);
+    if (trigger) trigger(`items.${index}.lopettamisvuosi`);
   }, [aloittamisvuosi, trigger, index]);
   const prevJatkuu = useRef(jatkuuEdelleen);
   useEffect(() => {
     const was = !!prevJatkuu.current;
     prevJatkuu.current = jatkuuEdelleen;
     if (was && !jatkuuEdelleen && trigger) {
-      trigger(`items.${index}.lopettamisvuosi` as any);
+      trigger(`items.${index}.lopettamisvuosi`);
     }
   }, [jatkuuEdelleen, trigger, index]);
   return (
@@ -113,7 +120,7 @@ export default function AmmattiKortti({
             <span style={visuallyHidden}> ({t("common.required")})</span>
           </FormLabel>
           <Controller
-            name={`items.${index}.ammattiTutkinnonAste` as any}
+            name={`items.${index}.ammattiTutkinnonAste`}
             control={control}
             rules={{ required: t("ammatti.item.errors.aste_required") as string }}
             render={({ field, fieldState }) => (
@@ -155,7 +162,7 @@ export default function AmmattiKortti({
         </FormControl>
 
         <Controller
-          name={`items.${index}.tutkintoTaiPaaine` as any}
+          name={`items.${index}.tutkintoTaiPaaine`}
           control={control}
           rules={{ required: t("yliopisto.item.errors.required") as string }}
           render={({ field, fieldState }) => (
@@ -166,7 +173,7 @@ export default function AmmattiKortti({
               fullWidth
               required
               label={t("ammatti.item.field_name")}
-              slotProps={{ input: { inputProps: { maxLength: 1024 } } }}
+              slotProps={{ input: { inputProps: { maxLength: MAX_ESITIETO_TEKSTIN_PITUUS } } }}
               error={!!fieldState.error}
               helperText={fieldState.error?.message || " "}
             />
@@ -179,7 +186,7 @@ export default function AmmattiKortti({
             <span style={visuallyHidden}> ({t("common.required")})</span>
           </FormLabel>
           <Controller
-            name={`items.${index}.valmistui` as any}
+            name={`items.${index}.valmistui`}
             control={control}
             rules={{ required: t("yliopisto.item.errors.graduated_required") as string }}
             render={({ field, fieldState }) => (
@@ -205,7 +212,7 @@ export default function AmmattiKortti({
 
         {showValmistumisvuosi && (
           <Controller
-            name={`items.${index}.valmistumisvuosi` as any}
+            name={`items.${index}.valmistumisvuosi`}
             control={control}
             rules={{ validate: (v) => yearValidator(v) }}
             render={({ field, fieldState }) => (
@@ -232,7 +239,7 @@ export default function AmmattiKortti({
                 <span style={visuallyHidden}> ({t("common.required")})</span>
               </FormLabel>
               <Controller
-                name={`items.${index}.suorituksenOsuus` as any}
+                name={`items.${index}.suorituksenOsuus`}
                 control={control}
                 rules={{ required: t("yliopisto.item.errors.share_required") as string }}
                 render={({ field, fieldState }) => (
@@ -270,7 +277,7 @@ export default function AmmattiKortti({
 
             <Stack direction="column" spacing={1}>
               <Controller
-                name={`items.${index}.aloittamisvuosi` as any}
+                name={`items.${index}.aloittamisvuosi`}
                 control={control}
                 rules={{ validate: (v) => yearValidator(v) }}
                 render={({ field, fieldState }) => (
@@ -289,7 +296,7 @@ export default function AmmattiKortti({
               />
 
               <Controller
-                name={`items.${index}.jatkuuEdelleen` as any}
+                name={`items.${index}.jatkuuEdelleen`}
                 control={control}
                 render={({ field }) => (
                   <FormControlLabel
@@ -306,7 +313,7 @@ export default function AmmattiKortti({
 
               {!jatkuuEdelleen && (
                 <Controller
-                  name={`items.${index}.lopettamisvuosi` as any}
+                  name={`items.${index}.lopettamisvuosi`}
                   control={control}
                   rules={{
                     validate: (v) => {

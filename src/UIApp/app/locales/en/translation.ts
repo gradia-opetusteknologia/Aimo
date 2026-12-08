@@ -20,6 +20,21 @@
  */
 
 export default {
+  errors: {
+    forbidden: {
+      title: "No access",
+      body: "Your account does not have permission to use Aimo. If you believe this is a mistake, please contact your administrator. You can also sign out and try with a different account.",
+    },
+    notFound: {
+      title: "404",
+      body: "The requested page was not found.",
+    },
+    generic: {
+      title: "Something went wrong",
+      body: "An unexpected error occurred. Please try again.",
+    },
+    backToHome: "Back to home",
+  },
   preInformation: {
     basicInfoTitle: "Qualification being completed",
   },
@@ -45,6 +60,27 @@ export default {
       text: "You cannot return to the interview after the report has been created. If you want to edit information, you will need to start the interview from scratch.",
       confirm: "Save and create report",
     },
+    tallennaKysely: {
+      title: "Leave the survey?",
+      text: "Your answers are saved automatically, so you can continue an unfinished survey later from My Information.",
+      exit: "Leave",
+    },
+    tallennusEpaonnistui: {
+      title: "Saving failed",
+      text: "Your most recent changes could not be saved. You can try again or leave, in which case the latest changes will be lost. Previously saved answers are kept.",
+      exitWithoutSave: "Leave without saving",
+      retry: "Try again",
+    },
+    korvaaLuonnos: {
+      title: "Replace the existing draft?",
+      text: "You already have a saved unfinished survey. Starting a new one will permanently remove the previous draft.",
+      confirm: "Start new and replace",
+    },
+    korvaaRaportti: {
+      title: "Replace the previous report?",
+      text: "You already have a previously created report. Starting a new survey and completing it will permanently replace the previous report.",
+      confirm: "Start a new survey",
+    },
   },
   button: {
     startInterview: "Start Interview",
@@ -60,6 +96,7 @@ export default {
     step_navigation: "Page navigation",
     banner: "Header",
     main_content: "Main content",
+    adminLink: "Open the admin interface in a new tab",
   },
   status: {
     in_progress: "in progress",
@@ -69,19 +106,155 @@ export default {
   tutkinto: {
     heading: "Select qualification",
     select: "Select the qualification you are currently completing",
+    search: "Search qualification",
+    searchPlaceholder: "Type the qualification or job title name",
+    noMatches: "No qualifications match your search.",
+    noneConfigured: "No qualifications have been defined. Please contact the system administrator.",
+    voimaantulo: "In force from: {{date}}",
+    avaaEperusteet: "Open in ePerusteet",
+    avaaTotsu: "Open implementation plan",
+    reload: "Reload degrees",
+    profiiliHeading: "Profile *",
+    profiiliPlaceholder: "Select profile",
+    osaamisalaHeading: "Competence area *",
+    osaamisalaPlaceholder: "Select competence area",
+    osaamisalaNotYet: "Not selected yet",
+    tutkintonimikeHeading: "Qualification title *",
+    tutkintonimikePlaceholder: "Select qualification title",
+    tutkintonimikeNotYet: "Not selected yet",
     loading: "Loading qualifications",
     loadError:
       "Failed to load qualifications. Please try again, and if the problem persists, contact the administrator.",
     errors: {
       required: "Please select a qualification",
+      profiiliRequired: "Please select a profile",
+      osaamisalaRequired:
+        "Please select a competence area (\u201cNot selected yet\u201d is also a valid choice)",
+      tutkintonimikeRequired: "Please select a qualification title",
     },
+  },
+  aloitus: {
+    title: "Aimo - AI M\u00e4 osaan!",
+    welcome:
+      "Welcome to the Aimo application! With Aimo, you can find out what prior competence you have and how that competence relates to the qualification you are now starting.",
+    upnIntro: "You are signed in as:",
+    continue: "Continue",
+    languageGroupLabel: "Language selection",
+  },
+  omatTiedot: {
+    title: "My information",
+    startNew: "Start a new survey",
+    loadError:
+      "Could not load your information. The service may be temporarily unavailable. Please try again in a moment.",
+    cards: {
+      osaamisala: "Competence area: {{name}}",
+      luonnos: {
+        heading: "Unfinished survey",
+        updatedAt: "Updated {{date}}",
+        expiresAt: "Removed on {{date}}",
+        continue: "Continue survey",
+      },
+      raportti: {
+        heading: "Previous report",
+        createdAt: "Created {{date}}",
+        expiresAt: "Removed on {{date}}",
+        open: "Open report",
+      },
+    },
+  },
+  aloitaKysely: {
+    title: "Start the survey",
+    languageHeading: "Choose the language for the survey",
+    lockWarning:
+      "Note: when you start the survey, the language is locked for the whole survey. The report will eventually be available in all languages through automatic translations.",
+    start: "Start",
+  },
+  esitaytto: {
+    ilmoitus:
+      "Your background information has been prefilled from your previous survey. Check the information and edit it if needed.",
+    ilmoitusPaivalla:
+      "Your background information has been prefilled from your previous survey on {{paiva}}. Check the information and edit it if needed.",
+    sulje: "Close notification",
+  },
+  opintopolku: {
+    heading: "Fetch information from My Studyinfo",
+    intro:
+      'You can fetch your study records directly from <palvelu>My Studyinfo</palvelu>. Log in to the service and create a link to your own data. Copy the link into the field below and select "Fetch information". The application automatically fills in the study records available via the link. Check the information and fill in any missing details if needed.',
+    aiemminHaettu:
+      "Your study records were fetched from My Studyinfo on {{paiva}}. If they have changed since then, fetch them again.",
+    helpLink: "Instructions for creating a sharing link",
+    helpLinkUrl: "https://opintopolku.fi/oma-opintopolku/",
+    linkLabel: "My Studyinfo link",
+    linkPlaceholder: "https://opintopolku.fi/koski/opinnot/...",
+    linkValidationError:
+      "Check the link. It must start with https://opintopolku.fi/koski/opinnot/ and contain a valid identifier.",
+    fetch: "Fetch information",
+    clear: "Clear form",
+    cancel: "Cancel",
+    reportSource: "Source: My Studyinfo",
+    koulutustyyppi: {
+      peruskoulu: "Comprehensive school",
+      ammatillinenKoulutus: "Vocational education",
+      lukio: "Upper secondary school",
+      ammattikorkeakoulu: "University of applied sciences",
+      yliopisto: "University",
+    },
+    riviTila: {
+      valmistunut: "Graduated",
+      kesken: "In progress",
+      keskeytynyt: "Discontinued",
+      osittain: "Partially completed",
+    },
+    suorituksenOsuus: {
+      alle_puolet: "Less than half completed",
+      noin_puolet: "About half completed",
+      yli_puolet: "More than half completed",
+    },
+    status: {
+      loading: "Fetching information from My Studyinfo…",
+      success: {
+        title: "Information fetched successfully",
+        subTitle: "Fetched study records:",
+        skipped: "Skipped records: {{lista}}",
+      },
+      error: {
+        title: "Could not fetch the information",
+        vanhentunut:
+          "The link has expired or is invalid. Please create a new sharing link in My Studyinfo and try again.",
+        validointi:
+          "The link is not valid. Please check that you pasted the correct My Studyinfo sharing link.",
+        verkko:
+          "The information could not be fetched due to a connection problem. Please try again shortly.",
+        skeema:
+          "The data received from the service could not be read. Please try again or fill in the information manually.",
+        tuntematon:
+          "Could not fetch the information. Please try again or fill in the information manually.",
+      },
+    },
+    clearConfirm: {
+      title: "Clear the form?",
+      text: "The fetched study records will be removed and you will need to fetch them again if needed.",
+      confirm: "Clear",
+    },
+  },
+  userMenu: {
+    openMenu: "Open user menu",
+    languageHeading: "Language",
+    logout: "Sign out",
+  },
+  autosave: {
+    saved: "Saved",
+    failed: "Saving failed",
+  },
+  snackbar: {
+    logoutComingSoon: "Sign-out is simulated — this feature is not yet enabled.",
   },
   tietoja: {
     title: "Aimo - Recognition of Competence",
     p1: "Using Aimo begins with filling in the pre-information form. Carefully complete all the information about your previous education and work experience.",
-    p2: "At the next stage, Aimo interviews you and clarifies the information you have provided on the pre-information form. You cannot add to the pre-information form once you have started the interview.",
+    p2: "At the next stage, Aimo interviews you and clarifies the information you have provided on the pre-information form. You cannot add to the pre-information form once you have started the interview, but the information you have provided is saved in the Aimo application.",
     p3: "When the interview ends, Aimo creates a competence report for you. You can use the competence report to plan your study path together with your teacher. The competence report also helps you understand the structure of the qualification and identify your own strengths.",
-    p4: "When you are finished, remember to save the report to your own files and share it with your teacher according to the instructions you have received.",
+    p4: "When you are finished, remember to save the report to your own files and share it with your teacher according to the instructions you have received. Your latest report is saved in the Aimo application.",
     start: "Start",
   },
   stage: {
@@ -91,6 +264,7 @@ export default {
   },
   stageStep: {
     Aloitus: "Start",
+    SuoritettavaTutkinto: "Qualification being completed",
     Opinnot: "Studies",
     LuvatKortit: "Licences and cards",
     Työkokemus: "Work experience",
@@ -100,6 +274,8 @@ export default {
     typing: "Aimo is typing",
     topicError: "Interview topics could not be loaded.",
     suggestionError: "Failed to fetch suggestion",
+    loadError:
+      "Starting the interview failed. Please try again, and if the problem persists, contact the administrator.",
     send: "Send",
     inputPlaceholder: "Type a message...",
     inputHelp: "Press Enter to send. Shift+Enter for a new line.",
@@ -122,6 +298,7 @@ export default {
   raportti: {
     loading: {
       title: "Please wait, generating your report...",
+      titleStored: "Opening report...",
       note: "This may take around 90 seconds. Please wait; do not close or reload the page!",
     },
     errorTitle: "Something went wrong",
@@ -134,19 +311,32 @@ export default {
       title: "Done!",
       opened: "The report has been opened in a new tab.",
       reminder:
-        "Remember to save the report by opening it as a PDF and storing it. You cannot return to this view if you close or reload the window.",
+        "On this page you can explore your Aimo report. You can open the report as a PDF and save it to your own files. Your latest report is saved in the Aimo application.",
       newReport:
         "Is information missing from the report? You can create a new report by returning to the pre-information form. You will then need to restart the interview with Aimo from the beginning.",
       openReport: "Open report",
     },
     preview: "Preview (JSON)",
     back: "Go back and create a new report",
+    pdf: {
+      avaaTiedostonaTitle: "Open as file",
+      kieliLabel: "Language",
+      kieliOptions: {
+        fi: "Finnish",
+        sv: "Swedish",
+        en: "English",
+      },
+      alkuperaisenKielenHuomautus:
+        "The AI-generated analyses are translated automatically into the selected language from the original interview language ({{alkuperainenKieli}}), so individual expressions may differ slightly.",
+    },
   },
   raporttiPdf: {
     header: {
-      subtitle:
-        "Student competence in relation to qualification units and competence targets: report",
-      degree: "Qualification being completed",
+      subtitle: "Student competence in relation to qualification units and competence targets",
+      degree: "Qualification",
+      osaamisala: "Competence area",
+      osaamisalaEiValittu: "Not selected yet",
+      tutkintonimike: "Qualification title",
     },
     title: "Report",
     ostuRaporttiTitle: "Aimo Report",
@@ -155,6 +345,8 @@ export default {
       aiempi: "Prior learning",
       compared: "Competence in relation to the qualification",
     },
+    osaamisalaEiValittuHuomautus:
+      "The competence area has not been selected yet, so the report shows the mandatory qualification units of all competence areas. The student will ultimately complete the units of one competence area, so the total number of competence points exceeds the scope of the qualification.",
     legend: {
       osaamista: "competence",
       jonkinVerran: "some competence",
@@ -165,6 +357,24 @@ export default {
       osaamista: "Units with competence:",
       jonkinVerran: "Units with some competence:",
       eiTunnistettu: "Units with no recognised competence:",
+    },
+    analyysiKategoriat: {
+      tyokokemus: "Work experience",
+      opinnot: "Studies",
+      harrastukset: "Hobbies",
+    },
+    yto: {
+      lahteet: "Recognition of the common units is based on: {{lahteet}}.",
+      lahdeTyyppi: {
+        lukio: "Upper secondary studies",
+        ammatillinen_pt: "Vocational upper secondary qualification",
+      },
+      valmistui: "graduated {{vuosi}}",
+      aloitettu: "started {{vuosi}}",
+      taydennysSelite:
+        "the competence matches this sub-area, but some of the objectives remain to be completed",
+      tunnistamattaHuomautus:
+        "Aimo recognises competence related to common units only from upper secondary school studies or previous studies for a vocational upper secondary qualification, if the information has been imported via the My Studyinfo service.",
     },
     priorStudies: {
       title: "Studies",
@@ -205,6 +415,8 @@ export default {
     no: "No",
     retry: "Try again",
     required: "required",
+    opensInNewTab: "opens in a new tab",
+    eiArkaluonteisiaTietoja: "Do not enter health information or other sensitive information.",
     error: {
       generic: "Something went wrong. Please try again.",
     },
@@ -477,15 +689,17 @@ export default {
   },
   yhteenveto: {
     title: "Great! You're now ready for the interview.",
-    lead: "In the interview, Aimo will ask you additional questions. Check the information you entered on the pre-information form. The interview is planned based on the information you have provided. You cannot return to the pre-information form after starting the interview.",
+    lead: "Check the information you entered on the pre-information form. You cannot return to the pre-information form after starting the interview. The interview is planned based on the information you have provided. In the interview, Aimo will ask you additional questions.",
     cardTitle: "Summary of pre-information",
     basicInfo: "Qualification being completed",
     degree: "Qualification being completed",
+    osaamisala: "Competence area",
+    tutkintonimike: "Qualification title",
     empty: {
       degree: "No qualification selected.",
-      opinnot: "You haven't added studies.",
-      tyokokemus: "You haven't added work experience.",
-      kortit: "You haven't added licences or cards.",
+      opinnot: "The student has not added studies.",
+      tyokokemus: "The student has not added work experience.",
+      kortit: "The student has not added licences or cards.",
     },
     opinnot: "Studies",
     tyokokemus: "Work experience",

@@ -20,9 +20,11 @@
  */
 
 export enum View {
-  Koti,
-  Landing,
+  Aloitus,
+  OmatTiedot,
+  AloitaKysely,
   Tutkinto,
+  OpintopolkuHaku,
   Opinnot,
   AmmattiOpinnot,
   YliopistoOpinnot,

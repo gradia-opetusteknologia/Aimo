@@ -19,17 +19,41 @@
  * <https://www.gnu.org/licenses/>.
  */
 
-import { argbFromHex, hexFromArgb, themeFromSourceColor } from "@material/material-color-utilities";
-import { alpha, createTheme, darken, type ThemeOptions } from "@mui/material/styles";
+import {
+  argbFromHex,
+  hexFromArgb,
+  type Scheme as M3Scheme,
+  themeFromSourceColor,
+} from "@material/material-color-utilities";
+import type { ButtonProps } from "@mui/material/Button";
+import {
+  alpha,
+  createTheme,
+  darken,
+  type SxProps,
+  type Theme,
+  type ThemeOptions,
+} from "@mui/material/styles";
+import type { TextFieldProps } from "@mui/material/TextField";
 import type { CSSProperties } from "react";
 import type { CustomThemeConfig } from "~/context";
-import { defaultThemeTokens, OSTU_INVARIANT_COLORS } from "./theme.tokens";
+import { defaultThemeTokens } from "./theme.tokens";
 
-interface OstuChatBubbleStyles {
-  base: any;
-  assistant: any;
-  user: any;
+/** `sx`-tyyliobjekti ilman funktio- ja taulukkomuotoja, jotta tyylejä voi yhdistää levittämällä. */
+export type TyyliObjekti = Exclude<
+  SxProps<Theme>,
+  ReadonlyArray<unknown> | ((theme: Theme) => unknown)
+>;
+export interface OstuChatBubbleStyles {
+  base: TyyliObjekti;
+  assistant: TyyliObjekti;
+  user: TyyliObjekti;
 }
+/**
+ * `data-*`-attribuutit eivät kuulu MUI:n props-tyyppeihin, mutta variantin `props`
+ * verrataan komponentille annettuihin propseihin, joten niillä voi valita variantin.
+ */
+type DataAttribuutit = { [K in `data-${string}`]?: string };
 declare module "@mui/material/styles" {
   interface BreakpointOverrides {
     xs: true;
@@ -70,11 +94,13 @@ declare module "@mui/material/styles" {
   }
   interface TypographyVariants {
     body: CSSProperties;
+    bodyEmphasized: CSSProperties;
     mainPageTitle: CSSProperties;
     subPageTitle: CSSProperties;
   }
   interface TypographyVariantsOptions {
     body?: CSSProperties;
+    bodyEmphasized?: CSSProperties;
     mainPageTitle?: CSSProperties;
     subPageTitle?: CSSProperties;
   }
@@ -92,6 +118,7 @@ declare module "@mui/material/styles" {
 declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
     body: true;
+    bodyEmphasized: true;
     mainPageTitle: true;
     subPageTitle: true;
     displayLarge?: false;
@@ -151,8 +178,8 @@ function pickModeFromPageBackground(pageBackground: string | undefined): ColorMo
 }
 function schemeFromM3Seed(seedHex: string, mode: ColorMode): Scheme {
   const m3 = themeFromSourceColor(argbFromHex(normalizeHex(seedHex)));
-  const s: any = mode === "dark" ? (m3.schemes as any).dark : (m3.schemes as any).light;
-  const get = (k: string) => hexFromArgb(s[k]);
+  const s = mode === "dark" ? m3.schemes.dark : m3.schemes.light;
+  const get = (k: keyof ReturnType<M3Scheme["toJSON"]>) => hexFromArgb(s[k]);
   const primaryTones = m3.palettes.primary;
   const secondaryTones = m3.palettes.secondary;
   const tertiaryTones = m3.palettes.tertiary;
@@ -274,7 +301,7 @@ function schemeToThemeOptions(
     px: 2,
     py: 1.5,
     maxWidth: { handheld: "80%", desktop: "60%" },
-    "& .MuiTypography-root": { fontWeight: "300 !important" },
+    "& .MuiTypography-root": { fontWeight: "400 !important" },
   };
   const assistantBubble = {
     ...chatBubbleBase,
@@ -317,6 +344,13 @@ function schemeToThemeOptions(
         contrastText: scheme.onSecondary,
       },
       error: { main: scheme.error, contrastText: scheme.onError },
+      // Ilman tätä `severity="info"` putoaisi MUI:n omaan oletusväriin
+      // (#0288d1), joka ei ole mistään teeman tokenista johdettu eikä seuraa
+      // tenant-kohtaista väritystä. `main` otetaan `secondary`:stä eikä
+      // `secondaryContainer`:ista, koska sitä käytetään ikoniin ja
+      // outlined-variantin reunaan — säiliöväri olisi niissä lähes näkymätön.
+      // Täyttövärit tulevat säiliötokeneista MuiAlert-overridessa alempana.
+      info: { main: scheme.secondary, contrastText: scheme.onSecondary },
       background: {
         default: scheme.background,
         paper: scheme.background,
@@ -338,7 +372,7 @@ function schemeToThemeOptions(
         jonkinVerran: dotFilled,
         eiTunnistettu: dotFilled,
       },
-    } as unknown as any,
+    },
     shape: { borderRadius: 12 },
     components: {
       MuiCssBaseline: {
@@ -346,6 +380,18 @@ function schemeToThemeOptions(
           body: {
             backgroundColor: scheme.background,
             color: scheme.onSurface,
+          },
+        },
+      },
+      MuiTypography: {
+        defaultProps: {
+          // Custom-variantit eiv\u00e4t saa oletuselementti\u00e4 MUI:n defaultVariantMapping:sta,
+          // joten ne renderoituvat <span>-elementiksi (inline). Pakotetaan blokki-tageiksi.
+          variantMapping: {
+            body: "p",
+            bodyEmphasized: "p",
+            mainPageTitle: "h1",
+            subPageTitle: "h2",
           },
         },
       },
@@ -429,7 +475,8 @@ function schemeToThemeOptions(
         },
         variants: [
           {
-            props: { variant: "text", "data-nav": "previous" } as any,
+            props: { variant: "text", "data-nav": "previous" } as Partial<ButtonProps> &
+              DataAttribuutit,
             style: {
               color: primaryMain,
               boxShadow: "none",
@@ -437,7 +484,8 @@ function schemeToThemeOptions(
             },
           },
           {
-            props: { variant: "text", "data-ostu": "topbar" } as any,
+            props: { variant: "text", "data-ostu": "topbar" } as Partial<ButtonProps> &
+              DataAttribuutit,
             style: {
               minWidth: 0,
               paddingInline: "0.5rem",
@@ -460,8 +508,8 @@ function schemeToThemeOptions(
       MuiTextField: {
         variants: [
           {
-            props: { "data-ostu": "chat-input" } as any,
-            style: ({ theme }: any) => ({
+            props: { "data-ostu": "chat-input" } as Partial<TextFieldProps> & DataAttribuutit,
+            style: ({ theme }) => ({
               "& .MuiOutlinedInput-root": {
                 backgroundColor: theme.palette.background.paper,
                 borderRadius: 0.5,
@@ -495,6 +543,24 @@ function schemeToThemeOptions(
           },
         ],
       },
+      // MUI laskee `standard`-variantin täyttövärit `palette[severity].main`:sta
+      // lighten/darken-matematiikalla. Lopputulos ei vastaa Material 3:n
+      // säiliöpareja, joten info-huomautukset maalataan suoraan teeman omilla
+      // `secondaryContainer`-tokeneilla. Muut severityt jätetään MUI:n laskennan
+      // varaan, koska niille ei ole vastaavaa tokenparia.
+      MuiAlert: {
+        styleOverrides: {
+          standardInfo: {
+            backgroundColor: scheme.secondaryContainer,
+            color: scheme.onSecondaryContainer,
+            // Ikoni ja sulkupainike saavat MUI:lta oman severity-värinsä, joka
+            // riitelisi säiliön tekstivärin kanssa.
+            "& .MuiAlert-icon, & .MuiAlert-action": {
+              color: "inherit",
+            },
+          },
+        },
+      },
     },
     ostu: {
       chatBubble: {
@@ -502,10 +568,11 @@ function schemeToThemeOptions(
         assistant: assistantBubble,
         user: userBubble,
       },
-    } as any,
+    },
     typography: {
       htmlFontSize: 16,
-      fontFamily: 'Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
+      fontFamily:
+        '"Roboto Variable", Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
       h1: {
         fontSize: "2.8125rem",
         fontWeight: 400,
@@ -556,11 +623,19 @@ function schemeToThemeOptions(
       },
       body: {
         fontSize: "1rem",
-        fontWeight: 300,
+        fontWeight: 400,
         lineHeight: "1.5rem",
         letterSpacing: "0.5px",
       },
-    } as any,
+      // M3 body-large / emphasized (Figma "Static/Body Large/Weight-emphasized"):
+      // 16 px / Roboto Medium 500 / 24 px lineHeight / 0.5 px tracking.
+      bodyEmphasized: {
+        fontSize: "1rem",
+        fontWeight: 500,
+        lineHeight: "1.5rem",
+        letterSpacing: "0.5px",
+      },
+    },
   };
 }
 export type SchemeKey = keyof typeof defaultThemeTokens.schemes;

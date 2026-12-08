@@ -20,8 +20,20 @@
  */
 
 export * from "./analytics";
+export * from "./apiAvaimet";
 export * from "./common";
 export * from "./esitiedot";
 export * from "./haastattelu";
+export * from "./istunto";
+export * from "./kayttaja";
 export * from "./language";
+export * from "./llmAsetukset";
+export * from "./muutoshistoria";
+export * from "./opintopolku";
+export * from "./raportit";
+export * from "./saavutettavuusseloste";
+export * from "./teema";
+export * from "./tietopyynto";
+export * from "./tilastot";
 export * from "./tutkinnot";
+export * from "./tutkinnotAdmin";

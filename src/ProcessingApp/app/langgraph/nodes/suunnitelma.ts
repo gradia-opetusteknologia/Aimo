@@ -19,14 +19,32 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+import type { AmmatillinenKoulutus, AmmattikorkeakouluKoulutus, MuuKoulutus } from "@ostu/models";
+import { resolveLocalizedString } from "@ostu/models";
 import { logger } from "@ostu/utils";
 import outdent from "outdent";
 import { kirjaaHaastatteluAloitettu } from "../../services/analyticsService";
 import type { Lang } from "../../services/eperusteetService";
-import { EperusteetService } from "../../services/eperusteetService";
+import { EperusteetService, pruneRakenneByOsaamisala } from "../../services/eperusteetService";
 import { tallennaSuunnitelma } from "../../services/interviewsService";
 import { runLLMWithRetry } from "../llm";
-import type { AgentinTila, AgentinTilaState, Aihe } from "../schemas/agentinTila";
+import type {
+  AgentinTila,
+  AgentinTilaState,
+  Aihe,
+  OpiskelijaKoulutus,
+  OpiskelijaProfiili,
+  OpiskelijaTyokokemus,
+} from "../schemas/agentinTila";
+
+/** `getTutkintoDetails`-vastauksen kentät, joita suunnitelma käyttää. */
+type TutkintoDetailsSuunnitelmaan = {
+  nimi?: string;
+  suorittaneenOsaaminen?: unknown;
+  tyotehtavatJoissaVoiToimia?: unknown;
+  rakenne?: { type: string; [k: string]: unknown } | null;
+  [k: string]: unknown;
+};
 
 const aihePohjat: Record<Lang, Aihe[]> = {
   fi: [
@@ -110,7 +128,7 @@ const aihePohjat: Record<Lang, Aihe[]> = {
 };
 
 export async function suunnitelma(state: AgentinTilaState) {
-  const threadId = String((state as any)?.threadId || "").trim();
+  const threadId = String(state.threadId || "").trim();
   logger.info(`[${threadId}] Aloitetaan haastattelusuunnitelma`);
 
   const rawLang = state.kieli;
@@ -121,15 +139,83 @@ export async function suunnitelma(state: AgentinTilaState) {
     );
   }
   const kieliLang = rawLang as Lang;
-  const tutkintoIdStr = String(state.tutkintoId);
+  // Lukupolku ajetaan profiilin tunnisteella (profiili ratkaisee tutkinnon +
+  // TOTSU + osaamisala-/osa-/nimikevalinnat). `tutkintoId` säilyy analytiikkaa
+  // varten, mutta sitä ei käytetä konfiguraation hakuun.
+  const profiiliIdStr = String(state.profiiliId ?? state.tutkintoId);
 
   let tutkinnonNimi = "";
-  let tutkintoDetails: any = null;
+  let tutkintoDetails: TutkintoDetailsSuunnitelmaan | null = null;
+  let osaamisalaNimi = "";
+  let osaamisalaTutkintonimike = "";
+  let osaamisalaVaihtoehdot: string[] = [];
+  let tutkinnonSuorittaneenOsaaminen = "";
+  let tutkinnonTyotehtavat = "";
+  const osaamisalaKoodiState = state.osaamisalaKoodi as string | null | undefined;
+  const osaamisalaKoodi: string | null = osaamisalaKoodiState ?? null;
 
   try {
-    const details = await EperusteetService.getTutkintoDetails(tutkintoIdStr, kieliLang);
+    const haettu: unknown = await EperusteetService.getTutkintoDetails(profiiliIdStr, kieliLang);
+    const details = haettu as TutkintoDetailsSuunnitelmaan | null;
     tutkintoDetails = details;
     tutkinnonNimi = details?.nimi ?? "";
+    // Perusteen yleiskuvaukset kuljetetaan tilassa eteenpäin, jotta
+    // kysymyksenmuodostus saa työelämän sanaston käyttöönsä ilman uutta
+    // lukukierrosta. Tyhjä arvo tarkoittaa, ettei peruste sisällä tekstiä.
+    tutkinnonSuorittaneenOsaaminen = String(details?.suorittaneenOsaaminen ?? "");
+    tutkinnonTyotehtavat = String(details?.tyotehtavatJoissaVoiToimia ?? "");
+
+    // Jos opiskelija on valinnut osaamisalan, rajaa
+    // rakennepuu vain yhteisiin pakollisiin + valitun osaamisalan
+    // pakollisiin (valinnaiset säilyvät) sekä etsi osaamisalan nimi ja
+    // tutkintonimike kontekstiksi LLM:lle. Jos osaamisalaa ei ole
+    // valittu (opiskelija valitsi "Ei vielä valittu" tai tutkinnolla ei lainkaan
+    // osaamisaloja), rakenne suodattuu vain yhteisiin pakollisiin.
+    if (tutkintoDetails?.rakenne) {
+      tutkintoDetails = {
+        ...tutkintoDetails,
+        rakenne: pruneRakenneByOsaamisala(tutkintoDetails.rakenne, osaamisalaKoodi),
+      };
+    }
+    if (osaamisalaKoodi) {
+      // Hae osaamisalan nimi LocalizedString-muotoisesta listasta.
+      try {
+        const detailsLoc = await EperusteetService.getTutkintoDetailsLocalized(profiiliIdStr);
+        const oa = detailsLoc?.osaamisalat?.find?.((o) => String(o?.koodiarvo) === osaamisalaKoodi);
+        if (oa) {
+          osaamisalaNimi = resolveLocalizedString(oa.nimi, kieliLang, "fi") || "";
+        }
+        // Tutkintonimike-kytkös: löytyy `tutkintonimikkeet`-listalta
+        // mikäli `osaamisalaKoodi`-kenttä on täytettynä.
+        const tn = detailsLoc?.tutkintonimikkeet?.find?.(
+          (t) => t?.osaamisalaKoodi === osaamisalaKoodi,
+        );
+        if (tn) {
+          osaamisalaTutkintonimike = resolveLocalizedString(tn.nimi, kieliLang, "fi") || "";
+        }
+      } catch (e) {
+        logger.info(
+          "suunnitelma: osaamisala-nimen resolvointi epäonnistui:",
+          (e as Error)?.message,
+        );
+      }
+    } else {
+      // Osaamisalan valinta on tekemättä. Haastattelun rajaus pysyy yhteisissä
+      // pakollisissa osissa, mutta kerätään tarjolla olevien
+      // osaamisalojen nimet kysymyksenmuodostuksen kontekstiksi.
+      // Lista on tyhjä silloin kun tutkinnolla ei ole osaamisaloja.
+      try {
+        const detailsLoc = await EperusteetService.getTutkintoDetailsLocalized(profiiliIdStr);
+        osaamisalaVaihtoehdot = (detailsLoc?.osaamisalat ?? [])
+          .map((o) => resolveLocalizedString(o?.nimi, kieliLang, "fi") || "")
+          .filter((n) => n.trim() !== "");
+      } catch (e) {
+        logger.info(
+          "suunnitelma: osaamisalavaihtoehtojen resolvointi epäonnistui:",
+          (e as Error)?.message,
+        );
+      }
+    }
   } catch (e) {
     logger.info("suunnitelma: EperusteetService.getTutkintoDetails failed:", (e as Error)?.message);
   }
@@ -146,9 +232,20 @@ export async function suunnitelma(state: AgentinTilaState) {
 
   const aihePohja = aihePohjat[kieliLang] || aihePohjat.fi;
 
-  const deriveTutkintoKysymysAiheita = (opp: any): string[] => {
+  // Kysymysaiheet ankkuroidaan tutkinnon nimeen, jotta opiskelija tietää mihin
+  // "tutkinto" viittaa. ePerusteet-haku voi epäonnistua, jolloin nimi puuttuu ja
+  // tutkintoon viitataan yleisesti kuten harrastusaiheessa.
+  const ennenTutkintoa = (tutkinnonNimiLocal: string): string =>
+    tutkinnonNimiLocal.trim()
+      ? `ennen tutkintoa "${tutkinnonNimiLocal.trim()}"`
+      : "ennen tutkintoa jonka osaamista tunnistetaan";
+
+  const deriveTutkintoKysymysAiheita = (
+    opp: OpiskelijaProfiili,
+    tutkinnonNimiLocal: string,
+  ): string[] => {
     const result: string[] = [];
-    const koulutukset: any[] = Array.isArray(opp?.opinnot?.koulutukset)
+    const koulutukset: OpiskelijaKoulutus[] = Array.isArray(opp?.opinnot?.koulutukset)
       ? opp.opinnot.koulutukset
       : [];
 
@@ -165,26 +262,33 @@ export async function suunnitelma(state: AgentinTilaState) {
         if (tyyppi === "lukio") {
           return "";
         }
-        const nimi = String(k?.tutkintoTaiPaaine || "").trim();
-        const aste = String(k?.ammattiTutkinnonAste || "").trim();
+        // Unionin kaikki kentät valinnaisina: muu-koulutuksella on vain kuvaus,
+        // tutkintokentät ovat muilla tyypeillä.
+        const kentat: Partial<
+          Omit<AmmatillinenKoulutus, "tyyppi"> &
+            Omit<AmmattikorkeakouluKoulutus, "tyyppi"> &
+            Omit<MuuKoulutus, "tyyppi">
+        > = k;
+        const nimi = String(kentat.tutkintoTaiPaaine || "").trim();
+        const aste = String(kentat.ammattiTutkinnonAste || "").trim();
         const valmistui =
-          typeof k?.valmistui === "boolean"
-            ? k.valmistui
+          typeof kentat.valmistui === "boolean"
+            ? kentat.valmistui
               ? "valmistui: kyllä"
               : "valmistui: ei"
             : "";
         const valmistumisvuosi =
-          k?.valmistumisvuosi != null ? `valmistumisvuosi: ${k.valmistumisvuosi}` : "";
+          kentat.valmistumisvuosi != null ? `valmistumisvuosi: ${kentat.valmistumisvuosi}` : "";
         const aloittamisvuosi =
-          k?.aloittamisvuosi != null ? `aloittamisvuosi: ${k.aloittamisvuosi}` : "";
+          kentat.aloittamisvuosi != null ? `aloittamisvuosi: ${kentat.aloittamisvuosi}` : "";
         const lopettamisvuosi =
-          k?.lopettamisvuosi != null ? `lopettamisvuosi: ${k.lopettamisvuosi}` : "";
-        const suorituksenOsuus = k?.suorituksenOsuus
-          ? `suorituksen osuus: ${k.suorituksenOsuus}`
+          kentat.lopettamisvuosi != null ? `lopettamisvuosi: ${kentat.lopettamisvuosi}` : "";
+        const suorituksenOsuus = kentat.suorituksenOsuus
+          ? `suorituksen osuus: ${kentat.suorituksenOsuus}`
           : "";
 
         if (tyyppi === "muu") {
-          const kuvaus = String(k?.kuvaus || "").trim();
+          const kuvaus = String(kentat.kuvaus || "").trim();
           const parts = [
             "muu",
             kuvaus,
@@ -194,6 +298,9 @@ export async function suunnitelma(state: AgentinTilaState) {
             lopettamisvuosi,
             suorituksenOsuus,
           ].filter(Boolean);
+
+          onTutkintoonLiittyviaOpintoja = true;
+
           return `opintosuorituksia ${parts.join(", ")}`;
         }
 
@@ -217,13 +324,18 @@ export async function suunnitelma(state: AgentinTilaState) {
     result.push(...labels);
 
     if (!onTutkintoonLiittyviaOpintoja) {
-      result.push(`onko tutkintoon liittyviä opintoja`);
+      result.push(
+        `mitä opintoja tai kursseja opiskelija on suorittanut ${ennenTutkintoa(tutkinnonNimiLocal)}`,
+      );
     }
     return result;
   };
 
-  const deriveTyokokemusKysymysAiheita = (opp: any): string[] => {
-    const tx: any[] = Array.isArray(opp?.tyokokemus) ? opp.tyokokemus : [];
+  const deriveTyokokemusKysymysAiheita = (
+    opp: OpiskelijaProfiili,
+    tutkinnonNimiLocal: string,
+  ): string[] => {
+    const tx: OpiskelijaTyokokemus[] = Array.isArray(opp?.tyokokemus) ? opp.tyokokemus : [];
     const list = tx
       .filter((w) => {
         const v = String(w?.liittyyTutkintoon || "").trim();
@@ -251,23 +363,28 @@ export async function suunnitelma(state: AgentinTilaState) {
       .filter((s) => typeof s === "string" && s.trim().length > 0);
 
     if (list.length === 0) {
-      list.push(`onko tutkintoon liittyviä lyhyttä tai pitkäaikaista työkokemusta`);
+      list.push(
+        `millaista työkokemusta opiskelijalla on ${ennenTutkintoa(tutkinnonNimiLocal)}, myös lyhytaikaiset työt kiinnostavat`,
+      );
     }
 
     return list;
   };
 
-  const deriveHarrastuksetKysymysAiheita = (opp: any, tutkinnonNimiLocal: string): string[] => {
+  const deriveHarrastuksetKysymysAiheita = (
+    _opp: OpiskelijaProfiili,
+    _tutkinnonNimiLocal: string,
+  ): string[] => {
     const base = `haastattelu tutkintoon jonka osaamista tunnistetaan liittyvistä merkittävistä tai pitkäaikaisista harrastuksista ja vapaaehtoistoiminnasta; huomioi vain harrastukset joilla on osaamisen tunnistamisen kannalta selkeä merkitys, älä kysy satunnaisista tai lyhytaikaisista harrastuksista`;
     return [base];
   };
 
-  const opinnotTutkinnot = deriveTutkintoKysymysAiheita(opiskelija);
-  const tyokokemusAiheet = deriveTyokokemusKysymysAiheita(opiskelija);
+  const opinnotTutkinnot = deriveTutkintoKysymysAiheita(opiskelija, tutkinnonNimi);
+  const tyokokemusAiheet = deriveTyokokemusKysymysAiheita(opiskelija, tutkinnonNimi);
   const harrastusAiheet = deriveHarrastuksetKysymysAiheita(opiskelija, tutkinnonNimi);
 
   const enrichedAihePohjaInitial = (aihePohja || []).map((a) => {
-    const key = String((a as any)?.key || "").trim();
+    const key = String(a.key || "").trim();
     if (key === "opinnot") {
       return { ...a, kysymysAiheita: [...opinnotTutkinnot] } as Aihe;
     }
@@ -284,9 +401,29 @@ export async function suunnitelma(state: AgentinTilaState) {
 
   let tutkinnonYhteenveto = "";
   try {
+    // Jos opiskelija on valinnut osaamisalan, kerro siitä LLM:lle
+    // jotta yhteenveto kohdentuu valittuun osaamisalaan (esim.
+    // "Asiakaspalvelun osaamisala / Tarjoilija"). "Ei vielä valittu"
+    // -tilanteessa osaamisalakontekstia ei lisätä.
+    const osaamisalaKonteksti = osaamisalaNimi
+      ? osaamisalaTutkintonimike
+        ? `\n      - Opiskelijan valitsema osaamisala: "${osaamisalaNimi}" (${osaamisalaTutkintonimike}). Painota tätä osaamisalaa yhteenvedossa.`
+        : `\n      - Opiskelijan valitsema osaamisala: "${osaamisalaNimi}". Painota tätä osaamisalaa yhteenvedossa.`
+      : "";
+    // Perusteen yleiskuvaukset tulevat mukana TUTKINNON TIEDOT
+    // -JSONissa. Ohjataan LLM käyttämään niitä työelämän sanaston lähteenä ja
+    // muistutetaan, että ne koskevat koko tutkintoa eivät yhtä osaamisalaa.
+    const perusteKuvausOhje =
+      tutkinnonSuorittaneenOsaaminen || tutkinnonTyotehtavat
+        ? `\n      - Hyödynnä JSONin kenttiä "suorittaneenOsaaminen" ja "tyotehtavatJoissaVoiToimia": ne ovat ePerusteiden yleiskuvaukset siitä, mitä tutkinnon suorittanut osaa ja millaisissa työtehtävissä hän voi toimia. Poimi niistä työelämän sanastoa ja konkreettisia työtehtäviä yhteenvetoon.${
+            osaamisalaNimi
+              ? ` Valittu osaamisala on ensisijainen: kuvaukset koskevat koko tutkintoa ja voivat kertoa myös muiden osaamisalojen työtehtävistä, joten käytä niistä vain osaamisalaan "${osaamisalaNimi}" sopivat kohdat ja ohita muut.`
+              : " Kuvaukset koskevat koko tutkintoa, joten älä painota niissä mainittua yksittäistä osaamisalaa."
+          }`
+        : "";
     const kehoteYhteenveto = outdent`
       TEHTÄVÄ:
-      - Kirjoita VAIN kielellä "${kieliPrompt}" 4–6 virkkeen ytimekäs, sujuva yhteenveto tutkinnosta "${tutkinnonNimi}", sen ydinosa-alueista ja siitä, miten haastattelussa painotetaan ammatillisia tutkinnon osia, äläkä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty. Vältä listausta.
+      - Kirjoita VAIN kielellä "${kieliPrompt}" 4–6 virkkeen ytimekäs, sujuva yhteenveto tutkinnosta "${tutkinnonNimi}", sen ydinosa-alueista ja siitä, miten haastattelussa painotetaan ammatillisia tutkinnon osia, äläkä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty. Vältä listausta.${osaamisalaKonteksti}${perusteKuvausOhje}
 
       TUTKINNON TIEDOT (JSON):
         ${JSON.stringify(tutkintoDetails)}
@@ -296,7 +433,7 @@ export async function suunnitelma(state: AgentinTilaState) {
     `;
     const resY = await runLLMWithRetry({
       prompt: kehoteYhteenveto,
-      timeoutMs: 20_000,
+      timeoutMs: 30_000,
       responseType: "text",
       model: "think",
       tag: "suunnitelma_yhteenveto",
@@ -309,23 +446,20 @@ export async function suunnitelma(state: AgentinTilaState) {
   }
 
   for (const a of enrichedAihePohja) {
-    const list = Array.isArray((a as any)?.kysymysAiheita)
-      ? ((a as any).kysymysAiheita as string[])
-      : [];
-    const key = String((a as any)?.key || "");
+    const list = Array.isArray(a.kysymysAiheita) ? a.kysymysAiheita : [];
+    const key = String(a.key || "");
     const header = key
       ? `kysymysAiheita aiheelle "${a.nimi}" (key: ${key}): ${list.length}`
       : `kysymysAiheita aiheelle "${a.nimi}": ${list.length}`;
     logger.debug(header);
     for (const s of list) {
-      logger.debug(" * " + s);
+      logger.debug(` * ${s}`);
     }
   }
 
-  type PainotusItem = { key: string; painotus: number };
   const roundOneDecimal = (n: number) => Math.round(n * 10) / 10;
   const clampPainotus = (n: number) => {
-    if (!isFinite(n)) return 0.1;
+    if (!Number.isFinite(n)) return 0.1;
     const v = Math.max(0.1, Math.min(1.0, n));
     return roundOneDecimal(v);
   };
@@ -359,22 +493,24 @@ export async function suunnitelma(state: AgentinTilaState) {
     `;
     const parsedP = await runLLMWithRetry({
       prompt: kehotePainotus,
-      timeoutMs: 20_000,
+      timeoutMs: 30_000,
       responseType: "json",
       model: "think",
       tag: "suunnitelma_painotus",
     });
 
-    const list = Array.isArray(parsedP) ? (parsedP as any[]) : [];
+    const list = Array.isArray(parsedP)
+      ? (parsedP as ({ key?: unknown; painotus?: unknown } | null)[])
+      : [];
 
     if (list.length === enrichedAihePohja.length) {
-      painotusListByIndex = list.map((it) => clampPainotus(Number((it as any)?.painotus)));
+      painotusListByIndex = list.map((it) => clampPainotus(Number(it?.painotus)));
     }
 
     for (const item of list) {
       if (!item || typeof item !== "object") continue;
-      const k = String((item as any)?.key || "").trim();
-      const p = Number((item as any)?.painotus);
+      const k = String(item.key || "").trim();
+      const p = Number(item.painotus);
       if (!k) continue;
       if (!Number.isFinite(p)) continue;
       painotusByKey[k] = clampPainotus(p);
@@ -385,8 +521,8 @@ export async function suunnitelma(state: AgentinTilaState) {
     painotusListByIndex = [];
   }
 
-  for (let i = 0; i < (enrichedAihePohja as any[]).length; i++) {
-    const a = (enrichedAihePohja as any[])[i] as any;
+  for (let i = 0; i < enrichedAihePohja.length; i++) {
+    const a = enrichedAihePohja[i];
     const key = String(a?.key || "");
     let weight: number | undefined;
     if (Array.isArray(painotusListByIndex) && Number.isFinite(painotusListByIndex[i])) {
@@ -410,11 +546,13 @@ export async function suunnitelma(state: AgentinTilaState) {
   }
 
   try {
-    const threadId = String((state as any)?.threadId || "").trim();
+    const threadId = String(state.threadId || "").trim();
     if (threadId) {
       await kirjaaHaastatteluAloitettu({
         threadId,
         tutkintoId: Number(state.tutkintoId || 0),
+        profiiliId: state.profiiliId ?? null,
+        osaamisalaKoodi,
         kieli: rawLang,
       });
       await tallennaSuunnitelma(threadId, enrichedAihePohja);
@@ -429,5 +567,15 @@ export async function suunnitelma(state: AgentinTilaState) {
     keskustelunTila: "uusi_aihe",
     tutkinnonNimi: tutkinnonNimi,
     tutkinnonYhteenveto,
+    // Kuljeta osaamisalakonteksti eteenpäin kysymyksenmuodostus-
+    // ja raportti-noodeille. Kun osaamisalaa ei ole valittu, nimikentät jäävät
+    // tyhjiksi ja `osaamisalaVaihtoehdot` kertoo tarjolla olevat alat.
+    osaamisalaKoodi,
+    osaamisalaNimi,
+    osaamisalaTutkintonimike,
+    osaamisalaVaihtoehdot,
+    // Perusteen yleiskuvaukset kysymyksenmuodostuksen kontekstiksi.
+    tutkinnonSuorittaneenOsaaminen,
+    tutkinnonTyotehtavat,
   } satisfies Partial<typeof AgentinTila.Update>;
 }

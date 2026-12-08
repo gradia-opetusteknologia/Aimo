@@ -29,17 +29,22 @@ import {
   type ViestinTila,
 } from "@ostu/models";
 import { logger } from "@ostu/utils";
+import { createFileRoute } from "@tanstack/react-router";
+import { authorizeThreadAccess } from "../../../auth/serverAuth";
 import { getCheckpointer } from "../../../langgraph/checkpointer";
 import { getHaastatteluGraph } from "../../../langgraph/graphs/haastattelu";
+import type { AgentinTilaState } from "../../../langgraph/schemas/agentinTila";
 import { paivitaHaastatteluAktiivisuus } from "../../../services/analyticsService";
 import { retryOnDbTokenExpiry } from "../../../utils/dbTokenRetry";
 import { sanitizeUserInput } from "../../../utils/inputSanitization";
 
-export async function action({ request }: { request: Request }) {
-  try {
-    const body = await request.json().catch(() => ({}) as any);
-    const graph = await getHaastatteluGraph();
+export const Route = createFileRoute("/api/internal/kayttajanViesti")({
+  server: { handlers: { POST: (ctx) => action(ctx) } },
+});
 
+async function action({ request }: { request: Request }) {
+  try {
+    const body: { thread_id?: string; viesti?: unknown } = await request.json().catch(() => ({}));
     const headerThreadId = request.headers.get("x-thread-id")?.trim();
     const thread_id = headerThreadId || body.thread_id;
 
@@ -52,6 +57,9 @@ export async function action({ request }: { request: Request }) {
         headers: { "Content-Type": "application/json" },
       });
     }
+
+    const access = await authorizeThreadAccess(request, thread_id);
+    if (!access.ok) return access.response;
 
     const validationResult = VastaaKysymykseenRequest.safeParse({
       thread_id,
@@ -88,8 +96,8 @@ export async function action({ request }: { request: Request }) {
     const userTextRaw =
       typeof validatedData.viesti === "string"
         ? validatedData.viesti
-        : typeof (validatedData.viesti as any)?.viesti === "string"
-          ? (validatedData.viesti as any).viesti
+        : typeof validatedData.viesti?.viesti === "string"
+          ? validatedData.viesti.viesti
           : "";
     const userTextRawTrimmed = String(userTextRaw || "").trim();
     const userText = sanitizeUserInput(userTextRawTrimmed);
@@ -108,13 +116,13 @@ export async function action({ request }: { request: Request }) {
     const snapshot = await retryOnDbTokenExpiry(
       async () => await (await getHaastatteluGraph()).getState({ configurable: { thread_id } }),
     );
-    const values = (snapshot as any)?.values ?? {};
+    const values: Partial<AgentinTilaState> = snapshot?.values ?? {};
     const aiheet = Array.isArray(values.aiheet) ? values.aiheet : [];
-    const idxRaw = (values as any)?.nykyinenAiheIndeksi;
+    const idxRaw = values?.nykyinenAiheIndeksi;
     const idx = Number.isInteger(Number(idxRaw)) ? Number(idxRaw) : 0;
     const aiheenNimi = aiheet[idx]?.nimi ?? aiheet[idx - 1]?.nimi ?? "";
 
-    let update2: any;
+    let update2: AgentinTilaState;
     try {
       update2 = await retryOnDbTokenExpiry(
         async () =>
@@ -132,7 +140,7 @@ export async function action({ request }: { request: Request }) {
                 },
               ],
               threadId: thread_id,
-            } as any,
+            },
             { configurable: { thread_id } },
           ),
       );
@@ -152,9 +160,9 @@ export async function action({ request }: { request: Request }) {
     const hist = Array.isArray(update2.keskusteluHistoria) ? update2.keskusteluHistoria : [];
     const lastEntry = hist[hist.length - 1];
 
-    const replyAihe = String((lastEntry as any)?.aihe || "");
+    const replyAihe = String(lastEntry?.aihe || "");
 
-    const statusStr = String((lastEntry as any)?.status ?? "");
+    const statusStr = String(lastEntry?.status ?? "");
     const status: ViestinTila | undefined = [
       "jatka",
       "uusi_aihe",
@@ -175,10 +183,10 @@ export async function action({ request }: { request: Request }) {
       status,
     });
 
-    const latestIntent = String((update2 as any)?.viimeisinIntentti || "");
-    let latestAnalysis = String((update2 as any)?.viimeisinAnalyysi || "");
-    const seuraavaKysymysTyyppi = String((update2 as any)?.seuraavaKysymysTyyppi || "");
-    const keskustelunTila = String((update2 as any)?.keskustelunTila || "");
+    const latestIntent = String(update2?.viimeisinIntentti || "");
+    let latestAnalysis = String(update2?.viimeisinAnalyysi || "");
+    const seuraavaKysymysTyyppi = String(update2?.seuraavaKysymysTyyppi || "");
+    const keskustelunTila = String(update2?.keskustelunTila || "");
 
     const seuraavaToiminto: "esita_jatkokysymys" | "esita_uusi" | "seuraava_aihe" | "ei_toimintoa" =
       keskustelunTila === "uusi_aihe"
@@ -198,7 +206,7 @@ export async function action({ request }: { request: Request }) {
 
     const vastauksenAnalyysi: VastauksenAnalyysi | undefined = latestIntent
       ? {
-          intentio: latestIntent as any,
+          intentio: latestIntent as VastauksenAnalyysi["intentio"],
           analyysi: latestAnalysis,
           aihe: replyAihe,
           seuraavaToiminto,

@@ -1,0 +1,93 @@
+{
+  "jakolinkki": { "voimassaAsti": "2099-12-31" },
+  "henkilö": { "oid": "1.2.246.562.24.00000000002", "sukunimi": "Salainen" },
+  "opiskeluoikeudet": [
+    {
+      "tyyppi": { "koodiarvo": "ammatillinenkoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.010", "nimi": { "fi": "Esimerkin ammattiopisto" } },
+      "alkamispäivä": "2019-08-01",
+      "päättymispäivä": "2022-05-31",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          { "alku": "2019-08-01", "tila": { "koodiarvo": "lasna" } },
+          { "alku": "2022-05-31", "tila": { "koodiarvo": "valmistunut" } }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "ammatillinentutkinto" },
+          "vahvistus": { "päivä": "2022-05-31" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "354303", "nimi": { "fi": "Logistiikan perustutkinto" } },
+            "perusteenDiaarinumero": "OPH-9999-2022",
+            "perusteenNimi": { "fi": "Logistiikan perustutkinto" },
+            "koulutustyyppi": { "koodiarvo": "1" }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "lukiokoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.011", "nimi": { "fi": "Esimerkin lukio" } },
+      "alkamispäivä": "2015-08-01",
+      "päättymispäivä": "2018-06-02",
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          { "alku": "2015-08-01", "tila": { "koodiarvo": "lasna" } },
+          { "alku": "2018-06-02", "tila": { "koodiarvo": "valmistunut" } }
+        ]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "lukionoppimaara" },
+          "vahvistus": { "päivä": "2018-06-02" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "309902", "nimi": { "fi": "Lukion oppimäärä" } }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "korkeakoulutus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": {
+        "oid": "1.2.246.562.10.012",
+        "nimi": { "fi": "Esimerkin ammattikorkeakoulu" }
+      },
+      "alkamispäivä": "2022-09-01",
+      "tila": {
+        "opiskeluoikeusjaksot": [{ "alku": "2022-09-01", "tila": { "koodiarvo": "lasna" } }]
+      },
+      "suoritukset": [
+        {
+          "tyyppi": { "koodiarvo": "korkeakoulututkinto" },
+          "koulutusmoduuli": {
+            "tunniste": { "koodiarvo": "671112", "nimi": { "fi": "Tradenomi (AMK)" } }
+          }
+        }
+      ]
+    },
+    {
+      "tyyppi": { "koodiarvo": "perusopetus", "koodistoUri": "opiskeluoikeudentyyppi" },
+      "oppilaitos": { "oid": "1.2.246.562.10.013", "nimi": { "fi": "Mitätöity koulu" } },
+      "tila": {
+        "opiskeluoikeusjaksot": [
+          { "alku": "2014-08-01", "tila": { "koodiarvo": "lasna" } },
+          { "alku": "2015-01-01", "tila": { "koodiarvo": "mitatoity" } }
+        ]
+      },
+      "suoritukset": []
+    },
+    {
+      "tyyppi": {
+        "koodiarvo": "vapaansivistystyonkoulutus",
+        "koodistoUri": "opiskeluoikeudentyyppi",
+        "nimi": { "fi": "Vapaan sivistystyön koulutus" }
+      },
+      "oppilaitos": { "oid": "1.2.246.562.10.014", "nimi": { "fi": "Esimerkin kansalaisopisto" } },
+      "tila": {
+        "opiskeluoikeusjaksot": [{ "alku": "2021-01-01", "tila": { "koodiarvo": "lasna" } }]
+      },
+      "suoritukset": []
+    }
+  ]
+}

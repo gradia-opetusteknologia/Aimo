@@ -1,0 +1,118 @@
+{
+  "__note": "Synteettinen TYYPPI C -fixture (esim. sote/taide): osaamisala -> tutkintonimike -> Pakolliset/Valinnaiset, ja jaetut osat (Y1, Y2, V1, V2) toistuvat jokaisen osaamisalahaaran alla eri tutkinnonOsaViite-id:llä mutta samalla _tutkinnonOsa-id:llä. Käytetään vain puhtaiden funktioiden testaamiseen; EI mukana TUTKINTO_CONFIG_FIXTURE-listassa.",
+  "id": 8888888,
+  "nimi": {
+    "fi": "Tyyppi C -testitutkinto",
+    "sv": "Typ C-testexamen",
+    "en": "Type C test qualification"
+  },
+  "voimassaoloAlkaa": 1722459600000,
+  "osaamisalat": [
+    { "arvo": "6001", "nimi": { "fi": "Aalan osaamisala", "sv": "Aalas kompetensområde", "en": "Aala competence area" } },
+    { "arvo": "6002", "nimi": { "fi": "Beelan osaamisala", "sv": "Beelas kompetensområde", "en": "Beela competence area" } }
+  ],
+  "tutkintonimikkeet": [
+    { "tutkintonimikeArvo": "70001", "osaamisalaArvo": "6001", "nimi": { "fi": "Aalanimike", "sv": "Aalatitel", "en": "Aala title" } },
+    { "tutkintonimikeArvo": "70002", "osaamisalaArvo": "6002", "nimi": { "fi": "Beelanimike", "sv": "Beelatitel", "en": "Beela title" } }
+  ],
+  "tutkinnonOsat": [
+    { "id": 600, "koodiArvo": "Y1", "nimi": { "fi": "Yhteinen pakollinen 1", "sv": "Gemensam obligatorisk 1", "en": "Common mandatory 1" } },
+    { "id": 601, "koodiArvo": "Y2", "nimi": { "fi": "Yhteinen pakollinen 2", "sv": "Gemensam obligatorisk 2", "en": "Common mandatory 2" } },
+    { "id": 602, "koodiArvo": "A1", "nimi": { "fi": "Aalan pakollinen", "sv": "Aalas obligatoriska", "en": "Aala mandatory" } },
+    { "id": 603, "koodiArvo": "B1", "nimi": { "fi": "Beelan pakollinen", "sv": "Beelas obligatoriska", "en": "Beela mandatory" } },
+    { "id": 610, "koodiArvo": "V1", "nimi": { "fi": "Valinnainen 1", "sv": "Valbar 1", "en": "Optional 1" } },
+    { "id": 611, "koodiArvo": "V2", "nimi": { "fi": "Valinnainen 2", "sv": "Valbar 2", "en": "Optional 2" } },
+    { "id": 612, "koodiArvo": "V3", "nimi": { "fi": "Beelan valinnainen", "sv": "Beelas valbara", "en": "Beela optional" } },
+    { "id": 620, "koodiArvo": "YTO1", "nimi": { "fi": "Yhteinen tutkinnon osa", "sv": "Gemensam examensdel", "en": "Common unit" } }
+  ],
+  "suoritustavat": [
+    {
+      "suoritustapakoodi": "reformi",
+      "tutkinnonOsaViitteet": [
+        { "id": 700, "_tutkinnonOsa": "600", "laajuus": 20, "jarjestys": 1 },
+        { "id": 701, "_tutkinnonOsa": "601", "laajuus": 20, "jarjestys": 2 },
+        { "id": 702, "_tutkinnonOsa": "602", "laajuus": 30, "jarjestys": 3 },
+        { "id": 703, "_tutkinnonOsa": "600", "laajuus": 20, "jarjestys": 1 },
+        { "id": 704, "_tutkinnonOsa": "601", "laajuus": 20, "jarjestys": 2 },
+        { "id": 705, "_tutkinnonOsa": "603", "laajuus": 30, "jarjestys": 3 },
+        { "id": 710, "_tutkinnonOsa": "610", "laajuus": 15, "jarjestys": 4 },
+        { "id": 711, "_tutkinnonOsa": "611", "laajuus": 15, "jarjestys": 5 },
+        { "id": 712, "_tutkinnonOsa": "610", "laajuus": 15, "jarjestys": 4 },
+        { "id": 713, "_tutkinnonOsa": "611", "laajuus": 15, "jarjestys": 5 },
+        { "id": 714, "_tutkinnonOsa": "612", "laajuus": 15, "jarjestys": 6 },
+        { "id": 720, "_tutkinnonOsa": "620", "laajuus": 35, "jarjestys": 7 }
+      ],
+      "rakenne": {
+        "muodostumisSaanto": { "laajuus": { "minimi": 180, "maksimi": 180 } },
+        "osat": [
+          {
+            "nimi": { "fi": "Ammatilliset tutkinnon osat", "sv": "Yrkesinriktade examensdelar", "en": "Vocational units" },
+            "osat": [
+              {
+                "rooli": "osaamisala",
+                "nimi": { "fi": "Aalan osaamisala", "sv": "Aalas kompetensområde", "en": "Aala competence area" },
+                "osaamisala": { "osaamisalakoodiArvo": "6001" },
+                "osat": [
+                  {
+                    "nimi": { "fi": "Aalanimike", "sv": "Aalatitel", "en": "Aala title" },
+                    "osat": [
+                      {
+                        "nimi": { "fi": "Pakolliset tutkinnon osat", "sv": "Obligatoriska examensdelar", "en": "Mandatory units" },
+                        "osat": [
+                          { "_tutkinnonOsaViite": 700 },
+                          { "_tutkinnonOsaViite": 701 },
+                          { "_tutkinnonOsaViite": 702 }
+                        ]
+                      },
+                      {
+                        "nimi": { "fi": "Valinnaiset tutkinnon osat", "sv": "Valbara examensdelar", "en": "Optional units" },
+                        "osat": [
+                          { "_tutkinnonOsaViite": 710 },
+                          { "_tutkinnonOsaViite": 711 }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rooli": "osaamisala",
+                "nimi": { "fi": "Beelan osaamisala", "sv": "Beelas kompetensområde", "en": "Beela competence area" },
+                "osaamisala": { "osaamisalakoodiArvo": "6002" },
+                "osat": [
+                  {
+                    "nimi": { "fi": "Beelanimike", "sv": "Beelatitel", "en": "Beela title" },
+                    "osat": [
+                      {
+                        "nimi": { "fi": "Pakolliset tutkinnon osat", "sv": "Obligatoriska examensdelar", "en": "Mandatory units" },
+                        "osat": [
+                          { "_tutkinnonOsaViite": 703 },
+                          { "_tutkinnonOsaViite": 704 },
+                          { "_tutkinnonOsaViite": 705 }
+                        ]
+                      },
+                      {
+                        "nimi": { "fi": "Valinnaiset tutkinnon osat", "sv": "Valbara examensdelar", "en": "Optional units" },
+                        "osat": [
+                          { "_tutkinnonOsaViite": 712 },
+                          { "_tutkinnonOsaViite": 713 },
+                          { "_tutkinnonOsaViite": 714 }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nimi": { "fi": "Yhteiset tutkinnon osat", "sv": "Gemensamma examensdelar", "en": "Common units" },
+            "osat": [
+              { "_tutkinnonOsaViite": 720 }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

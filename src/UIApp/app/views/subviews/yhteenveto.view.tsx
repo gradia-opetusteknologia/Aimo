@@ -23,20 +23,20 @@ import { Box, Chip, Container, Stack, Typography, useTheme } from "@mui/material
 import type { OpiskelijaProfiili, OpiskelijaProfiiliInput } from "@ostu/models";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { clientFetch } from "~/api/fetchUtils";
+import { invokeServerFn } from "~/api/fetchUtils";
+import { tarkistaOpiskelijaFn } from "~/api/serverFns/yhteenveto";
 import ErrorState from "~/components/ErrorState";
 import { ThemedCircularProgress } from "~/components/ThemedCircularProgress";
 import type { YhteenvetoViewProps } from "~/types/view.props";
 import {
-  type MuotoiltuOsaaminenKohta,
   haeMuotoillutKortit,
-  haeMuotoiltuUlkomaanPeruskoulu,
-  haeMuotoillutUlkomaanOpinnot,
-  haeMuotoillutHarrastukset,
-  haeMuotoiltuPeruskoulu,
   haeMuotoillutOpinnot,
+  haeMuotoillutUlkomaanOpinnot,
+  haeMuotoiltuPeruskoulu,
   haeMuotoiltuTyokokemus,
+  haeMuotoiltuUlkomaanPeruskoulu,
   liittyyLabel,
+  type MuotoiltuOsaaminenKohta,
   type TFunc,
 } from "~/utils/aiempiOsaaminenFormatter";
 import { useFeatureFlags } from "~/utils/featureFlags";
@@ -69,7 +69,6 @@ function FormattedItem({
         return { ...chipBase, borderStyle: "dashed", borderColor: "green", color: "green" };
       case "saattaa_liittya":
         return { ...chipBase, borderStyle: "dashed", borderColor: "orange", color: "orange" };
-      case "ei_liity":
       default:
         return { ...chipBase, borderStyle: "dashed", borderColor: "red", color: "red" };
     }
@@ -103,10 +102,21 @@ function FormattedItem({
           )}
         </Stack>
         {item.lines.map((line, lIdx) => (
-          <Typography key={lIdx} variant="body2" color="text.secondary" sx={summaryBodySx}>
+          <Typography
+            // biome-ignore lint/suspicious/noArrayIndexKey: vain luettava, muotoiltu lista
+            key={lIdx}
+            variant="body2"
+            color="text.secondary"
+            sx={summaryBodySx}
+          >
             {line}
           </Typography>
         ))}
+        {item.lahde === "opintopolku" && (
+          <Typography variant="body2" color="text.secondary" sx={summaryBodySx}>
+            {t("opintopolku.reportSource")}
+          </Typography>
+        )}
       </Stack>
     </Stack>
   );
@@ -117,6 +127,8 @@ export default function YhteenvetoView({
   onValidityChange,
   setOpiskelijaProfiili,
   tutkintoName,
+  osaamisalaName,
+  tutkintonimikeName,
 }: YhteenvetoViewProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -147,20 +159,23 @@ export default function YhteenvetoView({
       setLoading(true);
       setError(null);
       onValidityChange?.(false);
-      const res = await clientFetch(`/api/tarkistaOpiskelija`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tutkinto_id: tutkintoId, opiskelijaProfiili }),
+      const res = await invokeServerFn(tarkistaOpiskelijaFn, {
+        data: JSON.stringify({ tutkinto_id: tutkintoId, opiskelijaProfiili }),
       });
       if (!res.ok) {
-        throw new Error(res.statusText || "Error");
+        // Taustapalvelu palauttaa `{ error, field }` -rungon, jonka BFF välittää
+        // sellaisenaan. Ilman sitä asiakasraportit jäisivät pelkän statuskoodin
+        // varaan, joten runko logitetaan ennen geneerisen virheen heittämistä.
+        const bodyText = await res.text().catch(() => "");
+        console.error("tarkistaOpiskelija: HTTP", res.status, bodyText);
+        throw new Error(`HTTP ${res.status}`);
       }
       const data: OpiskelijaProfiili = await res.json();
       setCheckedProfile(data);
       setOpiskelijaProfiili?.(data);
       onValidityChange?.(true);
-    } catch (e: any) {
-      setError(e?.message || "Tuntematon virhe");
+    } catch (e: unknown) {
+      setError((e instanceof Error && e.message) || "Tuntematon virhe");
       setCheckedProfile(opiskelijaProfiili);
       onValidityChange?.(false);
     } finally {
@@ -180,17 +195,25 @@ export default function YhteenvetoView({
     }
   }, [tutkintoId, opiskelijaProfiili, runCheck, setOpiskelijaProfiili, onValidityChange]);
   const profile = checkedProfile ?? opiskelijaProfiili;
-  const muotoiltuPeruskoulu = haeMuotoiltuPeruskoulu(profile?.opinnot?.perusKoulu, t);
+  const kenttametatiedot = profile?.kenttametatiedot;
+  const muotoiltuPeruskoulu = haeMuotoiltuPeruskoulu(
+    profile?.opinnot?.perusKoulu,
+    t,
+    kenttametatiedot,
+  );
   const ulkomaanPeruskoulu = haeMuotoiltuUlkomaanPeruskoulu(profile?.opinnot?.perusKoulu, t);
-  const muotoillutOpinnot = haeMuotoillutOpinnot(profile?.opinnot?.koulutukset ?? [], t);
-  const ulkomaanOpinnot = haeMuotoillutUlkomaanOpinnot((profile as any)?.opinnotUlkomailla, t);
+  const muotoillutOpinnot = haeMuotoillutOpinnot(
+    profile?.opinnot?.koulutukset ?? [],
+    t,
+    kenttametatiedot,
+  );
+  const ulkomaanOpinnot = haeMuotoillutUlkomaanOpinnot(profile?.opinnotUlkomailla, t);
   const hasForeignStudies =
-    (((profile as any)?.opinnotUlkomailla?.suorittanut && ulkomaanOpinnot.length > 0) ||
+    ((profile?.opinnotUlkomailla?.suorittanut && ulkomaanOpinnot.length > 0) ||
       ulkomaanPeruskoulu) ??
     false;
   const muotoiltuTyokokemus = haeMuotoiltuTyokokemus(profile?.tyokokemus ?? [], t);
   const muotoillutKortit = haeMuotoillutKortit(profile?.luvatJaKortit?.items ?? [], t);
-  const hasBasicInfo = Boolean(tutkintoId);
   if (loading) {
     return (
       <Container maxWidth="lg" sx={{ py: 6 }} role="status" aria-live="polite">
@@ -222,9 +245,9 @@ export default function YhteenvetoView({
 
         <Box
           sx={{
-            border: `1px solid ${(theme as any).palette.outlineVariant}`,
+            border: `1px solid ${theme.palette.outlineVariant}`,
             borderRadius: "12px",
-            backgroundColor: (theme as any).palette.surfaceAlt,
+            backgroundColor: theme.palette.surfaceAlt,
             p: 2,
           }}
         >
@@ -252,6 +275,20 @@ export default function YhteenvetoView({
                     </Typography>
                   )}
                 </Box>
+                {osaamisalaName && (
+                  <Box component="li">
+                    <Typography variant="body2" sx={summaryBodySx}>
+                      {t("yhteenveto.osaamisala")}: {osaamisalaName}
+                    </Typography>
+                  </Box>
+                )}
+                {tutkintonimikeName && (
+                  <Box component="li">
+                    <Typography variant="body2" sx={summaryBodySx}>
+                      {t("yhteenveto.tutkintonimike")}: {tutkintonimikeName}
+                    </Typography>
+                  </Box>
+                )}
               </Stack>
             </div>
 
@@ -271,6 +308,7 @@ export default function YhteenvetoView({
                   )}
                   {muotoillutOpinnot.map((item, idx) => (
                     <FormattedItem
+                      // biome-ignore lint/suspicious/noArrayIndexKey: vain luettava, muotoiltu lista
                       key={idx}
                       item={item}
                       idx={muotoiltuPeruskoulu ? idx + 1 : idx}
@@ -306,6 +344,7 @@ export default function YhteenvetoView({
                   )}
                   {ulkomaanOpinnot.map((item, idx) => (
                     <FormattedItem
+                      // biome-ignore lint/suspicious/noArrayIndexKey: vain luettava, muotoiltu lista
                       key={idx}
                       item={item}
                       idx={ulkomaanPeruskoulu ? idx + 1 : idx}
@@ -325,6 +364,7 @@ export default function YhteenvetoView({
                 <Stack component="ol" sx={{ listStyle: "none", m: 0, p: 0 }} spacing={1.5}>
                   {muotoillutKortit.map((item, idx) => (
                     <FormattedItem
+                      // biome-ignore lint/suspicious/noArrayIndexKey: vain luettava, muotoiltu lista
                       key={idx}
                       item={item}
                       idx={idx}
@@ -352,6 +392,7 @@ export default function YhteenvetoView({
                 <Stack component="ol" sx={{ listStyle: "none", m: 0, p: 0 }} spacing={2}>
                   {muotoiltuTyokokemus.map((item, idx) => (
                     <FormattedItem
+                      // biome-ignore lint/suspicious/noArrayIndexKey: vain luettava, muotoiltu lista
                       key={idx}
                       item={item}
                       idx={idx}

@@ -25,7 +25,7 @@ export type Reducer<T> = (left: T, right: T) => T;
 
 export const replaceReducer =
   <T>(): Reducer<T> =>
-  (left, right) =>
+  (_left, right) =>
     right;
 
 export const appendReducer =

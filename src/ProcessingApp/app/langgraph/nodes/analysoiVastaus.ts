@@ -22,10 +22,35 @@
 import { logger } from "@ostu/utils";
 import outdent from "outdent";
 import { sanitizeUserInput } from "../../utils/inputSanitization";
+import { suodataPiilotetut } from "../historiaSuodatus";
 import { runLLMWithRetry } from "../llm";
 import type { AgentinTila, AgentinTilaState } from "../schemas/agentinTila";
 
 const stripHtmlToText = (input: string): string => sanitizeUserInput(input);
+
+/**
+ * Hylätyn viestin syyluokat. Hylätyllä vuorolla kielimallin vapaamuotoinen
+ * analyysi korvataan pelkällä syyluokalla: analyysi toistaa helposti viestin
+ * yksityiskohtia (esim. diagnoosin), ja se kulkisi muuten hylkäysvastauksen
+ * kehotteeseen ja tallentuisi haastattelun välitilaan.
+ */
+const HYLKAYSSYYT = new Map<string, string>([
+  ["henkilotieto", "viesti sisältää henkilötietoja"],
+  [
+    "arkaluonteinen_tieto",
+    "viesti sisältää terveystietoja tai muita arkaluonteisia henkilötietoja",
+  ],
+  ["laiton", "viesti kuvaa laittomia asioita"],
+  ["ei_liity", "viesti ei liity osaamisen tunnistamiseen"],
+]);
+
+/** Hylätyn vuoron analyysiteksti, joka ei sisällä mitään viestin sisällöstä. */
+export function hylkayksenAnalyysi(hylkayssyy: unknown): string {
+  const syy =
+    (typeof hylkayssyy === "string" && HYLKAYSSYYT.get(hylkayssyy.trim().toLowerCase())) ||
+    "viestiä ei voida käyttää osaamisen tunnistamiseen";
+  return `Käyttäjän viesti hylättiin: ${syy}. Viestin sisältöä ei käytetä eikä toisteta.`;
+}
 
 /**
  * Tulkkaa käyttäjän viimeisimmän viestin tarkoituksen ja päättää, tarvitaanko
@@ -45,7 +70,7 @@ const stripHtmlToText = (input: string): string => sanitizeUserInput(input);
  * @throws Heittää vain, jos haastattelun kieli puuttuu tilasta ennen analyysiä
  */
 export async function analysoiVastaus(state: AgentinTilaState) {
-  const threadId = String((state as any)?.threadId || "").trim();
+  const threadId = String(state.threadId || "").trim();
   logger.debug(`[${threadId}] Starting analyzing answer`);
 
   const kieliPrompt = state.kieliPrompt;
@@ -58,7 +83,14 @@ export async function analysoiVastaus(state: AgentinTilaState) {
   const nykyinenAihe = aiheet[nykyinenAiheIndeksi] ?? aiheet[aiheet.length - 1];
 
   const aiheenNimi = nykyinenAihe?.nimi || "";
-  const aiheenHistoria = state.keskusteluHistoria.filter((m) => m.aihe === aiheenNimi);
+  // Aiemmin hylätyt viestit (hiddenMessageIds) suodatetaan pois LLM:lle annetusta
+  // historiakontekstista: botti ei näe hylättyä sisältöä (esim. terveystietoja)
+  // analyysiä tehdessään. Juuri arvioitava viesti ei ole vielä piilotettu, joten
+  // se säilyy kontekstissa.
+  const aiheenHistoria = suodataPiilotetut(
+    state.keskusteluHistoria.filter((m) => m.aihe === aiheenNimi),
+    state.hiddenMessageIds,
+  );
   const viimeinenKayttajanMerkinta = [...state.keskusteluHistoria]
     .reverse()
     .find((m) => m.role === "user" && (aiheenNimi ? m.aihe === aiheenNimi : true));
@@ -70,7 +102,7 @@ export async function analysoiVastaus(state: AgentinTilaState) {
   }
 
   const tutkinnonNimi = state.tutkinnonNimi || "";
-  const tutkinnonYhteenveto = String((state as any)?.tutkinnonYhteenveto || "");
+  const tutkinnonYhteenveto = String(state.tutkinnonYhteenveto || "");
 
   const siivottuAiheenHistoria = aiheenHistoria.map(({ id, date, role, aihe, viesti, status }) => ({
     id,
@@ -81,18 +113,7 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     status,
   }));
 
-  const cleanedFullHistory = state.keskusteluHistoria.map(
-    ({ id, date, role, aihe, viesti, status }) => ({
-      id,
-      date,
-      role,
-      aihe,
-      viesti: stripHtmlToText(String(viesti ?? "")),
-      status,
-    }),
-  );
-
-  logger.debug("Vastaus: " + viimeinenKayttajanMerkinta.viesti);
+  logger.debug(`Vastaus: ${viimeinenKayttajanMerkinta.viesti}`);
 
   const maxUserRepliesPerChain = 2;
   const maxUserQuestionsToBotPerChain = 3;
@@ -137,6 +158,7 @@ export async function analysoiVastaus(state: AgentinTilaState) {
       - Viesti ei liity mitenkään osaamisen tunnistamiseen eikä anna käytännössä mitään hyödynnettävää tietoa tähän tutkintoon liittyen (esimerkiksi pelkkää small talkia, irrallista keskustelua tai selvästi asiattomia kommentteja).
     - "kayttajan_kysymys_botille": käyttäjän viestin OLENNAINEN osa on kysymys sinulle (esim. pyytää selvennystä, kysyy mitä tarkoitat, kysyy palvelun käytöstä tai sopivasta vastauksesta), eikä kyse ole ensisijaisesti aiheen vaihtamisesta tai haastattelun lopettamisesta.
     - ÄLÄ valitse intenttiä "kayttajan_viesti_hylatty", jos viesti sisältää asiallista ja osaamiseen liittyvää tietoa, vaikka mukana olisi pieniä sivuhuomioita tai yleistä keskustelua; tällöin käytä muita intenttejä ("kysymykseen_vastattu" tai "tarvitaan_jatkokysymys").
+    - Edellinen sivuhuomiopoikkeus EI koske henkilötietoja, terveystietoja, muita arkaluonteisia henkilötietoja eikä laittomia asioita: jos viestissä on niitä sivuhuomionakin, valitse "kayttajan_viesti_hylatty", vaikka viestissä olisi myös asiallista osaamistietoa.
     - POIKKEUS: Vaikka vastaus ei varsinaisesti liittyisi tutkintoon jonka osaamista tunnistetaan, valitse intentiksi "kysymykseen_vastattu" tai "tarvitaan_jatkokysymys" jos vastaus kuitenkin voi sisältää epäsuorasti liittyvää tietoa tutkintoon liittyen.
     - Huomioi eri kielimuodot ja synonyymit, älä perusta vain täsmäfraaseihin.
     - Esimerkkifraaseja (vain ohjeeksi, ei pakollisia):
@@ -178,8 +200,10 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     PALAUTA VAIN kelvollinen JSON ilman selityksiä tai markdownia:
     {
       "intentio": "ohita_kysymys" | "seuraava_aihe" | "kysymykseen_vastattu" | "tarvitaan_jatkokysymys" | "kayttajan_viesti_hylatty" | "lopeta_haastattelu" | "kayttajan_kysymys_botille",
+      "hylkayssyy": "henkilotieto" | "arkaluonteinen_tieto" | "laiton" | "ei_liity" | null,
       "analyysi": string
     }
+    - Täytä "hylkayssyy" vain, kun intentio on "kayttajan_viesti_hylatty"; muuten null. "henkilotieto" = tunnistetiedot (nimi, osoite, puhelinnumero, henkilötunnus), "arkaluonteinen_tieto" = terveystiedot ja muut arkaluonteiset henkilötiedot, "laiton" = laittomat asiat, "ei_liity" = viesti ei liity osaamisen tunnistamiseen.
     - Kirjoita kenttään "analyysi" VAIN kielellä "${kieliPrompt}" (älä käytä mitään muuta kieltä riippumatta siitä, mitä muita kieliä on aiemmin käytetty vastauksissa tai keskustelussa), ja kirjoita AINA lyhyt perustelu/yhteenveto siitä, mitä käyttäjä kertoi suhteessa kriteereihin.
     - Huomioi koko haastattelun keskusteluhistoria: älä ehdota jatkokysymyksiä, jotka toistavat jo toisessa aiheessa kysyttyä; viittaa tarvittaessa aiempaan ja suuntaa seuraavaan käsittelemättömään osa-alueeseen.
     - Jos intentio on "seuraava_aihe" mutta käyttäjän viestissä on sisältöä, tee silti 1–2 lauseen tiivis yhteenveto sisällöstä.
@@ -198,6 +222,7 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     | "lopeta_haastattelu"
     | "kayttajan_kysymys_botille";
   let parsedIntent: AllIntent = "tarvitaan_jatkokysymys";
+  let hylkayssyy: unknown = null;
   let userAskedQuestionToBot = false;
   try {
     const parsed = await runLLMWithRetry({
@@ -209,10 +234,11 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     });
 
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      const parsedAny = parsed as any;
-      const analyysiStr = String(parsedAny?.analyysi ?? "").trim();
+      const vastaus = parsed as { analyysi?: unknown; intentio?: unknown; hylkayssyy?: unknown };
+      const analyysiStr = String(vastaus?.analyysi ?? "").trim();
       viimeisinAnalyysi = analyysiStr || "";
-      const intentioRaw = parsedAny?.intentio;
+      hylkayssyy = vastaus?.hylkayssyy;
+      const intentioRaw = vastaus?.intentio;
       const intentioStr = typeof intentioRaw === "string" ? intentioRaw.trim().toLowerCase() : "";
       const sallitutIntentiot: AllIntent[] = [
         "ohita_kysymys",
@@ -240,9 +266,13 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     viimeisinAnalyysi = "";
   }
 
+  if (parsedIntent === "kayttajan_viesti_hylatty") {
+    viimeisinAnalyysi = hylkayksenAnalyysi(hylkayssyy);
+  }
+
   const currentChainLen = Number(state.kysymysKetjuPituus || 0) || 0;
   let nextChainLen = currentChainLen;
-  const currentUserQuestionChainLen = Number((state as any).kayttajanKysymysKetjuPituus || 0) || 0;
+  const currentUserQuestionChainLen = Number(state.kayttajanKysymysKetjuPituus || 0) || 0;
   let nextUserQuestionChainLen = currentUserQuestionChainLen;
   switch (parsedIntent) {
     case "kysymykseen_vastattu":
@@ -311,13 +341,13 @@ export async function analysoiVastaus(state: AgentinTilaState) {
     nextUserQuestionChainLen = 0;
   }
 
-  logger.debug("Seuraava kysymys tyyppi: " + seuraavaKysymysTyyppi);
-  logger.debug("Viimeisin analyysi: " + viimeisinAnalyysi);
+  logger.debug(`Seuraava kysymys tyyppi: ${seuraavaKysymysTyyppi}`);
+  logger.debug(`Viimeisin analyysi: ${viimeisinAnalyysi}`);
 
   return {
     viimeisinAnalyysi,
 
-    viimeisinIntentti: parsedIntent as any,
+    viimeisinIntentti: parsedIntent,
     seuraavaKysymysTyyppi,
     followUpStreak,
     kysymysKetjuPituus: seuraavaKysymysTyyppi === "new" ? 0 : nextChainLen,

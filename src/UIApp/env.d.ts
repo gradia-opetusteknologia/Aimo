@@ -24,7 +24,7 @@
 import "react-router";
 
 declare module "react-router" {
-  interface AppLoadContext extends Map<any, any> {
+  interface AppLoadContext extends Map<unknown, unknown> {
     [key: string]: unknown;
   }
 }

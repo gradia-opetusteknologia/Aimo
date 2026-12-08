@@ -5,8 +5,36 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1776668365384,
+      "when": 1785936760871,
       "tag": "0000_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1787312943126,
+      "tag": "0001_normalisoi_entra_oid",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790070879683,
+      "tag": "0002_kayttajan_esitiedot",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793091540887,
+      "tag": "0003_tunnistusperuste",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795532583301,
+      "tag": "0004_raportin_lahdesaie",
       "breakpoints": true
     }
   ]

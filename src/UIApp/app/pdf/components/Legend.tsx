@@ -20,7 +20,7 @@
  */
 
 import { Text, View } from "@react-pdf/renderer";
-import React from "react";
+import type { Kaantaja } from "~/utils/ytoFormatter";
 import { Dot, DoubleDot, OutlineDot } from "./Dot";
 import type { PdfStyles } from "./PdfStyles";
 
@@ -40,7 +40,7 @@ export function Legend({
     jonkin_verran_osaamista: number;
     ei_tunnistettu: number;
   };
-  t: (key: string, opt?: any) => string;
+  t: Kaantaja;
   styles: PdfStyles;
 }) {
   const count = (arr?: string[]) => (Array.isArray(arr) ? arr.length : 0);
