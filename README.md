@@ -17,8 +17,7 @@ Aimo tukee opiskelijaa ja ohjaajaa tutkinnon osien **aiemman osaamisen tunnistam
 - [Ympäristömuuttujat](#ympäristömuuttujat)
 - [Skriptit](#skriptit)
 - [Testaus ja laatu](#testaus-ja-laatu)
-- [Julkaisu](#julkaisu)
-- [Dokumentaatio](#dokumentaatio)
+- [Asennus Azureen](#asennus-azureen)
 - [Lisenssi](#lisenssi)
 
 ---
@@ -83,6 +82,9 @@ Sovellus koostuu kahdesta erillisestä palvelusta (ajetaan **Bun**-ajonaikana), 
 Edellytyksenä **Bun ≥ 1.4.5** ja Docker (tai Podman) Compose. Projekti ajetaan Bunilla – npm/pnpm/yarn on estetty: jokaisessa `package.json`:ssa on `engines`-kenttä, joka vaatii Bunin, ja `.npmrc`:n `engine-strict=true` saa npm:n kaatumaan `EBADENGINE`-virheeseen **ennen** kuin se ehtii kirjoittaa `node_modules`- tai `package-lock.json`-tiedostoja. Bun jättää nämä asetukset huomiotta. Lisävarmistuksena `preinstall`-vahti tarkistaa vielä paketinhallinnan.
 
 ```bash
+# Sovelluskoodi ja sen työkalut ovat src/-kansiossa
+cd src
+
 # 1. Rakenna jaetut paketit
 cd shared && bun install && bun run build && cd ..
 
@@ -91,13 +93,13 @@ docker compose up -d postgres
 
 # 3. Asenna ja käynnistä ProcessingApp
 cd ProcessingApp && bun install && bun dev
-# uudessa terminaalissa:
-cd UIApp && bun install && bun dev
+# uudessa terminaalissa repon juuresta:
+cd src/UIApp && bun install && bun dev
 ```
 
 UIApp on oletuksena osoitteessa <http://localhost:3001> ja ProcessingApp <http://localhost:3002>. Ennen ensimmäistä käynnistystä kopioi kummankin sovelluksen `.env.example` nimelle `.env` ja täydennä puuttuvat arvot (vähintään `OPENAI_API_KEY` ja `OPENAI_ENDPOINT`) – ks. [Ympäristömuuttujat](#ympäristömuuttujat).
 
-Koko pinon voi käynnistää myös kontitettuna:
+Koko pinon voi käynnistää myös kontitettuna (`src/`-kansiosta). Kopioi ensin kummankin sovelluksen `.env.example` nimelle `.env.docker` ja tee tiedoston alussa kuvatut muutokset (mm. `NODE_ENV=production`, `PGHOST=postgres`):
 
 ```bash
 docker compose up --build
@@ -105,9 +107,7 @@ docker compose up --build
 
 ## Kehitysohjeet
 
-Tarkemmat kehitysohjeet löytyvät sovellusten `package.json`-skripteistä, ympäristömuuttujien
-esimerkeistä (`.env.example`), jaettujen mallien README:stä (`shared/models/README.md`) ja
-kontitusohjeista (`UIApp/podman-commands.md`, `ProcessingApp/podman-commands.md`).
+Tarkemmat kehitysohjeet löytyvät sovellusten `package.json`-skripteistä, ympäristömuuttujien esimerkeistä (`.env.example`), jaettujen mallien README:stä (`src/shared/models/README.md`) ja kontitusohjeista (`src/UIApp/podman-commands.md`, `src/ProcessingApp/podman-commands.md`).
 
 ## Repon rakenne
 
@@ -118,12 +118,14 @@ src/
 ├── shared/             Jaetut paketit (@ostu/models, @ostu/utils)
 ├── docker-compose.yml  Geneerinen paikallinen ympäristö
 ├── biome.json          Jaettu lint- ja format-konfiguraatio
-└── package.json        Juuren työkalut (Biome)
+└── package.json        Yhteiset työkalut (Biome)
+deploy/
+└── azure/              Azure-asennusskriptit, Bicep, SQL ja asennusohje
 ```
 
 ## Ympäristömuuttujat
 
-Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen kehitys) tai `.env.docker`-tiedostosta (Docker Compose). Alla keskeisimmät muuttujat – täysi lista löytyy sovellusten README-tiedostoista ja `.env`-esimerkeistä.
+Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen kehitys) tai `.env.docker`-tiedostosta (Docker Compose). Alla keskeisimmät muuttujat – täysi lista löytyy sovellusten `.env.example`-tiedostoista.
 
 **ProcessingApp**
 
@@ -149,7 +151,7 @@ Kumpikin sovellus lukee asetuksensa omasta `.env`-tiedostostaan (paikallinen keh
 
 ## Skriptit
 
-Repon juuressa on yhteiset laatuskriptit (Biome):
+`src/`-kansiossa on yhteiset laatuskriptit (Biome):
 
 ```bash
 bun run biome       # lint + format-tarkistus
@@ -158,7 +160,7 @@ bun run format      # vain muotoilu
 bun run lint        # vain lintti
 ```
 
-Sovelluskohtaiset skriptit (ks. `UIApp/package.json` ja `ProcessingApp/package.json`):
+Sovelluskohtaiset skriptit (ks. `src/UIApp/package.json` ja `src/ProcessingApp/package.json`):
 
 ```bash
 bun dev             # kehityspalvelin (Vite + Hono, bun --env-file=.env --bun run vite dev)
@@ -169,15 +171,18 @@ bun run u-test      # yksikkötestit
 bun run i-test      # Playwright-integraatiotestit (vain UIApp)
 ```
 
-ProcessingAppissa lisäksi Drizzle-skriptit `db:generate` ja `db:migrate` sekä LLM-testit
-`i-test:llm-pro` / `i-test:llm-unpro`.
+ProcessingAppissa lisäksi Drizzle-skriptit `db:generate` ja `db:migrate` sekä LLM-testit `i-test:llm-pro` / `i-test:llm-unpro`.
 
 ## Testaus ja laatu
 
-- **Lint & format:** [Biome](https://biomejs.dev/) ajetaan sekä lokaalisti (VS Code / Cursor) että skripteillä. Konfiguraatio `biome.json` on jaettu koko repolle.
+- **Lint & format:** [Biome](https://biomejs.dev/) ajetaan sekä lokaalisti (VS Code / Cursor) että skripteillä. Konfiguraatio `src/biome.json` on jaettu kaikelle sovelluskoodille.
 - **Yksikkötestit:** `test/`-kansiossa. UIApp `bun run u-test` (Bunin oma test runner), ProcessingApp `bun run u-test` (Vitest).
 - **Integraatiotestit:** `tests/`-kansiossa Playwright-spekkeinä. UIApp `bun run i-test` (`tests/api.spec.ts`).
-- **LLM-käyttäytymistestit:** `ProcessingApp/tests/haastatteluLlmE2E.spec.ts` (`bun run i-test:llm-pro` / `i-test:llm-unpro`). Nämä kutsuvat oikeaa mallia, joten ne ajetaan erikseen.
+- **LLM-käyttäytymistestit:** `src/ProcessingApp/tests/haastatteluLlmE2E.spec.ts` (`bun run i-test:llm-pro` / `i-test:llm-unpro`). Nämä kutsuvat oikeaa mallia, joten ne ajetaan erikseen.
+
+## Asennus Azureen
+
+Aimo asennetaan oppilaitoksen omaan Azure-tilaukseen PowerShell-skripteillä ja Bicepillä. Asennus- ja ylläpito-ohje on tiedostossa [`deploy/azure/README.md`](deploy/azure/README.md). Valmiit konttikuvat julkaistaan [GitHub-releaseina](https://github.com/gradia-opetusteknologia/Aimo/releases).
 
 ## Lisenssi
 

@@ -1,0 +1,12 @@
+# Sovelluskoodin säännöt ovat tiedostossa src/.gitignore. Tämä kattaa repon juuren ja
+# asennusskriptit.
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Python bytecode cache
+__pycache__/
+*.pyc

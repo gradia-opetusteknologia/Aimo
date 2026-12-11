@@ -1,5 +1,5 @@
 {
-  "__note": "Synteettinen TEST-only fixture vaiheen 2 osaamisala-laajennusta varten (TR-2.3 + TR-2.6). EI saa lähettää tuotantoon eikä app/eperusteet -hakemistoon. Kattaa: (a) >2 osaamisalaa, (b) tutkintonimikkeen osaamisalaArvo täytettynä, (c) yksittäisten kielten puuttuminen (vain fi tietyissä kentissä), (d) leaf-tason pakollinen=true ristiriidassa rakenneryhmän kanssa (varmistaa että rakennepohjainen päättely voittaa).",
+  "__note": "Synteettinen TEST-only fixture osaamisalojen ja tutkintonimikkeiden jäsentämisen testeille. EI saa lähettää tuotantoon eikä app/eperusteet -hakemistoon. Kattaa: (a) >2 osaamisalaa, (b) tutkintonimikkeen osaamisalaArvo täytettynä, (c) yksittäisten kielten puuttuminen (vain fi tietyissä kentissä), (d) leaf-tason pakollinen=true ristiriidassa rakenneryhmän kanssa (varmistaa että rakennepohjainen päättely voittaa).",
   "id": 9999999,
   "nimi": {
     "fi": "Synteettinen perustutkinto (test fixture)",
@@ -156,7 +156,7 @@
                     "tunniste": "viite-valinnainen-1",
                     "_tutkinnonOsaViite": "40004",
                     "pakollinen": true,
-                    "__note_pakollinen_true": "Leaf-tason pakollinen=true on tarkoituksellisesti ristiriidassa parent-ryhmän 'Valinnaiset' kanssa. Parserin TR-2.6 c sääntö valitsee rakenneryhmän nojalla 'valinnainen' eikä leaf-flagiä.",
+                    "__note_pakollinen_true": "Leaf-tason pakollinen=true on tarkoituksellisesti ristiriidassa parent-ryhmän 'Valinnaiset' kanssa. Parseri valitsee rakenneryhmän nojalla 'valinnainen' eikä leaf-flagiä.",
                     "nimi": { "fi": "Valinnainen osa A" }
                   }
                 ]

@@ -15,7 +15,7 @@ pnpm-lock.yaml
 # Eperusteet cache JSON files
 ProcessingApp/app/eperusteet/*.json
 
-# Python bytecode cache (from apply_license_header.py and similar tools)
+# Python bytecode cache
 __pycache__/
 *.pyc
 
